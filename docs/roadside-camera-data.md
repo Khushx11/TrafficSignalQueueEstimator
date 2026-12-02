@@ -127,3 +127,23 @@ separate footage and reference coverage.
 
 Download only the Run 108 files using
 `python3 scripts/download_roadside.py data/local/roadside-108 --run 108`.
+
+## Held-out real-video benchmark gate
+
+Use `--require-held-out-real` on the evaluator when running an independently
+annotated unassisted test. Include the development intersections used for
+configuration, the SHA-256 of each original recording and the recording identity
+on all rows. A numeric test label also needs `queue_tail_visible: true` and
+an `annotation_source` identifying the independent evidence. For rows whose
+queue tail cannot be seen, use a null reference. Evaluation reports coverage
+with abstentions retained in the eligible denominator.
+
+The local US DOT uploads are controlled scenarios at one physical site. The
+scenario track files do not independently annotate natural queue tails.
+Peachtree was used in development. The Sathorn dataset publishes manual
+queue measurements and sensor-derived traffic series as separate collections,
+which do not provide matched test video and frame-level queue labels.
+See the [Sathorn data paper](https://www.nature.com/articles/s41597-022-01448-6).
+The [TUMTraf Intersection dataset](https://innovation-mobility.com/en/project-providentia/a9-dataset/)
+has synchronized roadside imagery and 3D tracks and requires registration.
+Its tracks would still need queue-tail visibility and phase checks.

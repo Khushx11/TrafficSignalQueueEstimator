@@ -44,6 +44,32 @@ def validate_split(records):
         raise ValueError("Intersection split overlap: " + ", ".join(leaked))
 
 
+def validate_real_holdout(records, selected):
+    """Require source and annotation evidence before labelling a run held-out real video."""
+    development = {row["intersection"] for row in records if row["split"] == "development"}
+    if not development:
+        raise ValueError("Record the development intersections for holdout verification.")
+    if any(row["split"] != "test" or row["intersection"] in development for row in selected):
+        raise ValueError("A real holdout requires test intersections outside development.")
+    by_recording = {}
+    for row in records:
+        digest = row.get("video_sha256")
+        if (not isinstance(digest, str) or len(digest) != 64 or
+                any(char not in "0123456789abcdef" for char in digest)):
+            raise ValueError("Every recording needs a lowercase video SHA-256.")
+        identity = (row["recording"], row["intersection"], row["split"])
+        if by_recording.setdefault(digest, identity) != identity:
+            raise ValueError("The same video appears under multiple cohort or recording identities.")
+    if not any(row["reference"] is not None for row in selected):
+        raise ValueError("No independently labelled test rows are eligible for scoring.")
+    for row in selected:
+        count = row["reference"]
+        if count is not None and (type(count) is not int or count < 0 or
+                                  row.get("queue_tail_visible") is not True or
+                                  not row.get("annotation_source")):
+            raise ValueError("Exact queue counts require independent source and full queue visibility.")
+
+
 def cycle_peaks(rows):
     """Report peak error for fully covered, independently verified lane cycles."""
     groups = defaultdict(list)
