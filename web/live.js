@@ -251,3 +251,61 @@ document.addEventListener("fullscreenchange", () => {
 window.addEventListener("resize", draw);
 window.addEventListener("pagehide", stop);
 refreshCalibration();
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+for (const control of document.querySelectorAll(".controls > button, .controls > a, #welcome-start")) {
+  let animation, pointer;
+  function reflect(event) {
+    const bounds = control.getBoundingClientRect();
+    control.style.setProperty("--touch-x", `${100 * (event.clientX - bounds.left) / bounds.width}%`);
+    control.style.setProperty("--touch-y", `${100 * (event.clientY - bounds.top) / bounds.height}%`);
+  }
+  function press() {
+    if (reduceMotion.matches || control.disabled) return;
+    animation?.cancel();
+    control.dataset.glassPressed = "";
+    animation = control.animate([
+      {transform: "scale(1)"},
+      {transform: "scale(1.06, .94)"},
+      {transform: "scale(1.025, .97)"},
+    ], {duration: 170, easing: "ease-out", fill: "forwards"});
+  }
+  function release() {
+    if (!control.hasAttribute("data-glass-pressed")) return;
+    const shape = getComputedStyle(control).transform;
+    delete control.dataset.glassPressed;
+    animation?.cancel();
+    if (reduceMotion.matches) return;
+    animation = control.animate([
+      {transform: shape},
+      {transform: "scale(.98, 1.055)", offset: .28},
+      {transform: "scale(1.014, .985)", offset: .61},
+      {transform: "scale(1)"},
+    ], {duration: 420, easing: "ease-out"});
+  }
+  control.addEventListener("pointerdown", event => {
+    if (event.button !== 0) return;
+    pointer = event.pointerId;
+    reflect(event);
+    press();
+  });
+  control.addEventListener("pointermove", event => {
+    if (pointer === event.pointerId) reflect(event);
+  });
+  for (const type of ["pointerup", "pointercancel", "pointerleave"]) {
+    control.addEventListener(type, event => {
+      if (pointer !== event.pointerId) return;
+      pointer = undefined;
+      release();
+    });
+  }
+  for (const [type, action] of [["keydown", press], ["keyup", release]]) {
+    control.addEventListener(type, event => {
+      if (event.repeat || !["Enter", " "].includes(event.key)) return;
+      control.style.removeProperty("--touch-x");
+      control.style.removeProperty("--touch-y");
+      action();
+    });
+  }
+  control.addEventListener("blur", release);
+}
