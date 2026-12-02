@@ -115,3 +115,32 @@ cp runs/mixed-traffic-five/weights/best.pt runs/mixed-traffic-five/weights/mixed
 - [Original four-checkpoint comparison](../results/mixed-model-comparison.json)
 - [Five-epoch mixed comparison](../results/mixed-five-comparison.json)
 - [Reserved training manifest and checkpoint digests](../results/mixed-detector-training.json)
+
+## Matched signal-policy benchmark
+
+Run `node scripts/benchmark_policies.js` to reproduce the [raw policy benchmark](../results/signal-policy-benchmark.json).
+It runs 12 matched seeds per load for 30 minutes each across light, balanced,
+asymmetric, pedestrian-surge and oversaturated demand. Fixed-time uses a
+round-robin 18-second green. Vehicle-actuated service skips empty
+approaches and ends green on an empty queue after eight seconds.
+Queue-aware service chooses the fullest waiting approach and uses a
+queue-based green of 8–36 seconds. Its pedestrian-protected variant can
+bring a pending walk forward at a clearance boundary after 45 seconds.
+The trigger can be exceeded during an active phase.
+
+Delay is accumulated waiting time through the run horizon, including
+the wait already accumulated by unserved arrivals. The output reports
+mean observed delay, longest observed waits, peak queues, backlog, and
+approach-seconds with demand held upstream of modelled lane storage.
+This last measure is a spillback proxy. The demand, lane capacities and
+discharge rate are synthetic. The model does not simulate upstream
+junction interactions or movement conflicts.
+
+Under balanced demand, protected queue-aware service reduced median
+observed vehicle delay from 125.6 to 78.2 seconds and pedestrian delay
+from 47.9 to 37.4 seconds versus fixed-time. Under pedestrian surge,
+it reduced pedestrian delay from 50.6 to 30.8 seconds, while vehicle
+delay rose from 212.6 to 230.7 seconds. Under asymmetric demand it
+improved both delay metrics in 11 of 12 paired trials, while median
+spillback exposure rose from 1,690.5 to 2,140 approach-seconds.
+The calibrated-network comparison remains open.
