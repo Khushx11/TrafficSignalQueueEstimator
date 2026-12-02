@@ -1,0 +1,43 @@
+const {test, expect} = require("@playwright/test");
+
+test.use({permissions: ["camera"]});
+
+test("viewport monitor calibrates a lane and renders a live result", async ({page}) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const source = document.createElement("canvas");
+      source.width = 640;
+      source.height = 480;
+      const context = source.getContext("2d");
+      setInterval(() => context.fillRect(0, 0, source.width, source.height), 50);
+      return source.captureStream(20);
+    };
+  });
+  await page.route("**/live-frame", route => route.fulfill({
+    json: {state: "estimate", count: 11, tracks: []},
+  }));
+  await page.setViewportSize({width: 1100, height: 720});
+  await page.goto("/live.html");
+  await expect(page.locator("video")).toHaveCSS("height", "720px");
+  await page.locator("#welcome-start").click();
+  await expect.poll(() => page.locator("video").evaluate(video => video.videoWidth)).toBe(640);
+  await page.getByRole("button", {name: "Calibrate"}).click();
+  const overlay = page.locator("#overlay");
+  for (const [x, y] of [[250, 500], [600, 500], [550, 280], [300, 280]]) {
+    await overlay.click({position: {x, y}});
+  }
+  await expect(page.locator("#mark-step")).toContainText("Enter the measured");
+  await page.getByRole("button", {name: "Undo point"}).click();
+  await expect(page.locator("#mark-step")).toContainText("remaining upstream");
+  await overlay.click({position: {x: 300, y: 280}});
+  await page.getByLabel("Lane width").fill("4");
+  await page.getByLabel("Visible depth").fill("30");
+  await page.getByRole("button", {name: "Done"}).click();
+  await expect(page.locator("#queue")).toHaveText("11");
+  await expect(page.locator("#priority")).toContainText("recommend this approach");
+  await page.getByRole("button", {name: "Display"}).click();
+  await page.getByRole("checkbox", {name: "Queue and priority"}).uncheck();
+  await expect(page.locator("#queue-panel")).toBeHidden();
+  await page.getByRole("button", {name: "Stop camera"}).click();
+  await expect(page.getByRole("heading", {name: "Start the live feed"})).toBeVisible();
+});

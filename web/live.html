@@ -2,28 +2,58 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Live Intersection Monitor</title>
 <link rel="stylesheet" href="live.css">
 <script src="live.js" defer></script>
 </head>
 <body>
-<header><h1>Live Intersection Monitor</h1><a href="/">Recording workspace</a></header>
-<main>
-<section>
-<div class="stage"><video id="camera" autoplay playsinline muted></video><canvas id="overlay" aria-hidden="true"></canvas></div>
-<div class="buttons"><button id="start">Start camera</button><button id="stop" disabled>Stop camera</button><button id="reset">Clear lane marks</button></div>
-<p id="status" role="status">Camera off.</p>
-</section>
-<aside>
-<h2>Configure one approach</h2>
-<p>With the camera fixed, click each end of the stop line, then the upstream corners in reverse side order to outline one lane.</p>
-<label>Lane width (m)<input id="width" type="number" min="1" max="15" step="0.1" required></label>
-<label>Visible lane depth (m)<input id="depth" type="number" min="5" max="150" step="0.1" required></label>
-<label>Priority threshold (vehicles)<input id="threshold" type="number" min="1" step="1" value="10"></label>
-<p><strong id="queue">Uncertain</strong><br>Estimated queue</p>
-<p id="priority" aria-live="polite">Simulation only · awaiting evidence.</p>
-</aside>
+<main id="monitor" class="stage">
+  <video id="camera" autoplay playsinline muted></video>
+  <canvas id="overlay" tabindex="0" aria-label="Lane calibration. Move the marker with arrow keys and press Enter to place it." hidden></canvas>
+  <header class="identity panel">
+    <h1>Intersection Monitor</h1>
+    <p id="status" role="status">Camera off</p>
+  </header>
+  <section id="welcome">
+    <h2>Start the live feed</h2>
+    <p>Use a fixed camera view to mark a lane and monitor its queue.</p>
+    <button id="welcome-start" class="primary" type="button">Start camera</button>
+  </section>
+  <section id="queue-panel" class="queue panel" aria-label="Queue and priority">
+    <span class="label">Lane queue</span>
+    <strong id="queue">Uncertain</strong>
+    <p id="priority" aria-live="polite">Simulation only · awaiting evidence.</p>
+  </section>
+  <div class="controls" aria-label="Monitor controls">
+    <button id="start" class="primary" type="button">Start camera</button>
+    <button id="stop" type="button" hidden disabled>Stop camera</button>
+    <button id="calibrate" type="button" aria-expanded="false" aria-controls="setup">Calibrate</button>
+    <button id="display" type="button" aria-expanded="false" aria-controls="view-settings">Display</button>
+    <button id="fullscreen" type="button" hidden>Fullscreen</button>
+    <a href="/">Recordings</a>
+  </div>
+  <section id="setup" class="drawer panel" aria-labelledby="setup-title" hidden>
+    <h2 id="setup-title">Lane calibration</h2>
+    <p id="mark-step" aria-live="polite"></p>
+    <div class="row">
+      <button id="undo" type="button" disabled>Undo point</button>
+      <button id="reset" type="button" disabled>Clear points</button>
+    </div>
+    <div class="fields">
+      <label>Lane width (m)<input id="width" type="number" min="1" max="15" step="0.1" required></label>
+      <label>Visible depth (m)<input id="depth" type="number" min="5" max="150" step="0.1" required></label>
+      <label>Priority threshold (vehicles)<input id="threshold" type="number" min="1" step="1" value="10"></label>
+    </div>
+    <button id="done" type="button">Done</button>
+  </section>
+  <section id="view-settings" class="drawer panel" aria-labelledby="display-title" hidden>
+    <h2 id="display-title">Display</h2>
+    <label><input id="show-tracks" type="checkbox" checked> Vehicle tracks</label>
+    <label><input id="show-lane" type="checkbox" checked> Lane and stop line</label>
+    <label><input id="show-queue" type="checkbox" checked> Queue and priority</label>
+  </section>
+  <p id="view-error" class="panel" role="alert" hidden></p>
 </main>
 </body>
 </html>

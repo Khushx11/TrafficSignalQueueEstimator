@@ -5,11 +5,29 @@ const video = byId("camera");
 const overlay = byId("overlay");
 const image = document.createElement("canvas");
 const points = [];
+const monitor = byId("monitor");
+let marker = [.5, .5];
+const markSteps = [
+  "Place the first stop-line endpoint.",
+  "Place the other stop-line endpoint.",
+  "Place the upstream corner on the same side as the last point.",
+  "Place the remaining upstream corner.",
+  "Enter the measured lane dimensions and choose the priority threshold."
+];
+
+function refreshCalibration() {
+  byId("mark-step").textContent = stream ? markSteps[points.length] : "Start the camera to place lane points.";
+  byId("undo").disabled = byId("reset").disabled = points.length === 0;
+  const marking = !!stream && !byId("setup").hidden && points.length < 4;
+  monitor.classList.toggle("calibrating", !!stream && !byId("setup").hidden);
+  overlay.tabIndex = marking ? 0 : -1;
+}
 let stream, session, timer, request, starting = false;
 let frameTime = -1;
 let tracks = [], freshAt = 0, aboveSince = 0, generation = 0;
 
 function invalidate() {
+  refreshCalibration();
   generation++;
   request?.abort();
   tracks = [];
@@ -21,7 +39,9 @@ function invalidate() {
 }
 
 function view() {
-  const scale = Math.min(overlay.width / video.videoWidth, overlay.height / video.videoHeight);
+  if (!video.videoWidth || !video.videoHeight) return {w: 0, h: 0, x: 0, y: 0};
+  const fit = monitor.classList.contains("calibrating") ? Math.min : Math.max;
+  const scale = fit(overlay.width / video.videoWidth, overlay.height / video.videoHeight);
   const w = video.videoWidth * scale || 0;
   const h = video.videoHeight * scale || 0;
   return {w, h, x: (overlay.width - w) / 2, y: (overlay.height - h) / 2};
@@ -34,8 +54,23 @@ function draw() {
   const {w, h, x, y} = view();
   ctx.strokeStyle = "#7eedcb";
   ctx.lineWidth = 2;
-  for (const {box: [l, t, r, b]} of tracks) ctx.strokeRect(x + l*w, y + t*h, (r-l)*w, (b-t)*h);
-  if (!points.length) return;
+  if (byId("show-tracks").checked) for (const {box: [l, t, r, b]} of tracks) ctx.strokeRect(x + l*w, y + t*h, (r-l)*w, (b-t)*h);
+  if (document.activeElement === overlay && w && h) {
+    const mx = x + marker[0] * w, my = y + marker[1] * h;
+    ctx.beginPath();
+    ctx.moveTo(mx - 8, my);
+    ctx.lineTo(mx + 8, my);
+    ctx.moveTo(mx, my - 8);
+    ctx.lineTo(mx, my + 8);
+    ctx.stroke();
+  }
+  if (!points.length || (!byId("show-lane").checked && byId("setup").hidden)) return;
+  points.forEach(([u, v]) => {
+    ctx.beginPath();
+    ctx.arc(x + u * w, y + v * h, 4, 0, 2 * Math.PI);
+    ctx.fillStyle = "#8ce5ca";
+    ctx.fill();
+  });
   ctx.beginPath();
   points.forEach(([u, v], i) => i ? ctx.lineTo(x + u*w, y + v*h) : ctx.moveTo(x + u*w, y + v*h));
   if (points.length === 4) ctx.closePath();
@@ -57,7 +92,9 @@ function stop() {
   video.srcObject = null;
   points.length = 0;
   invalidate();
-  byId("start").disabled = false;
+  byId("welcome").hidden = byId("start").hidden = false;
+  overlay.hidden = byId("stop").hidden = true;
+  byId("start").disabled = byId("welcome-start").disabled = false;
   byId("stop").disabled = true;
   byId("status").textContent = "Camera off.";
 }
@@ -124,15 +161,19 @@ async function sample() {
 byId("start").addEventListener("click", async () => {
   if (stream || starting) return;
   starting = true;
-  byId("start").disabled = true;
+  byId("start").disabled = byId("welcome-start").disabled = true;
   try {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera access requires localhost or trusted HTTPS.");
     stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: "environment"}}, audio: false});
     session = crypto.randomUUID();
     video.srcObject = stream;
     stream.getVideoTracks().forEach(track => track.addEventListener("ended", stop, {once: true}));
+    byId("welcome").hidden = byId("start").hidden = true;
+    overlay.hidden = byId("stop").hidden = false;
     byId("stop").disabled = false;
-    byId("status").textContent = "Camera on. Mark the stop line and lane corners.";
+    refreshCalibration();
+    draw();
+    byId("status").textContent = "Camera on · open Calibrate to mark a lane.";
     timer = setInterval(sample, 300);
   } catch (error) {
     stop();
@@ -145,12 +186,68 @@ byId("stop").addEventListener("click", stop);
 byId("reset").addEventListener("click", () => { points.length = 0; invalidate(); });
 for (const id of ["width", "depth", "threshold"]) byId(id).addEventListener("input", invalidate);
 video.addEventListener("resize", () => { points.length = 0; invalidate(); });
-overlay.addEventListener("click", event => {
-  if (!stream || points.length === 4 || !video.videoWidth) return;
-  const {w, h, x, y} = view();
-  const u = (event.offsetX - x) / w, v = (event.offsetY - y) / h;
-  if (u >= 0 && u <= 1 && v >= 0 && v <= 1) points.push([u, v]);
+function setDrawer(id) {
+  for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"]]) {
+    byId(panel).hidden = id !== panel;
+    byId(button).setAttribute("aria-expanded", String(id === panel));
+  }
+  refreshCalibration();
+  draw();
+}
+
+function placePoint(u, v) {
+  if (!stream || byId("setup").hidden || points.length === 4 || !video.videoWidth) return;
+  if (u < 0 || u > 1 || v < 0 || v > 1) return;
+  points.push([u, v]);
   invalidate();
+  if (points.length === 4 && document.activeElement === overlay) byId("width").focus();
+}
+
+byId("welcome-start").addEventListener("click", () => byId("start").click());
+byId("calibrate").addEventListener("click", () => setDrawer(byId("setup").hidden ? "setup" : null));
+byId("display").addEventListener("click", () => setDrawer(byId("view-settings").hidden ? "view-settings" : null));
+byId("done").addEventListener("click", () => {
+  setDrawer(null);
+  byId("calibrate").focus();
+});
+byId("undo").addEventListener("click", () => { points.pop(); invalidate(); });
+for (const id of ["show-tracks", "show-lane"]) byId(id).addEventListener("change", draw);
+byId("show-queue").addEventListener("change", event => { byId("queue-panel").hidden = !event.target.checked; });
+
+overlay.addEventListener("click", event => {
+  const {w, h, x, y} = view();
+  if (w && h) placePoint((event.offsetX - x) / w, (event.offsetY - y) / h);
+});
+overlay.addEventListener("focus", draw);
+overlay.addEventListener("blur", draw);
+overlay.addEventListener("keydown", event => {
+  const direction = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[event.key];
+  if (direction) {
+    event.preventDefault();
+    marker = marker.map((value, i) => Math.max(0, Math.min(1, value + direction[i] * (event.shiftKey ? .05 : .005))));
+    draw();
+  } else if (event.key === "Enter") {
+    event.preventDefault();
+    placePoint(...marker);
+  }
+});
+
+const fullscreen = byId("fullscreen");
+fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await monitor.requestFullscreen();
+    byId("view-error").hidden = true;
+  } catch {
+    byId("view-error").textContent = "Fullscreen is unavailable in this browser window.";
+    byId("view-error").hidden = false;
+  }
+});
+document.addEventListener("fullscreenchange", () => {
+  fullscreen.textContent = document.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
+  draw();
 });
 window.addEventListener("resize", draw);
 window.addEventListener("pagehide", stop);
+refreshCalibration();

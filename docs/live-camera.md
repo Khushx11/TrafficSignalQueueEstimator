@@ -6,7 +6,7 @@ With the repository's Python environment and YOLO checkpoint available, start th
 .venv/bin/python scripts/serve.py --weights data/local/yolo11n.pt
 ```
 
-Open http://127.0.0.1:8000/live.html on the computer running the server. Start the camera and grant browser permission. Use a fixed view. Click the two stop-line ends, then the two upstream corners in perimeter order. Enter the measured width and visible depth of the lane and choose a vehicle-count threshold.
+Open http://127.0.0.1:8000/live.html on the computer running the server. Start the camera and grant browser permission. Use a fixed view. Open **Calibrate** and click the two stop-line ends, then the two upstream corners in perimeter order. Enter the measured width and visible depth of the lane and choose a vehicle-count threshold. Use **Display** to show or hide overlays. **Fullscreen** is available where the browser supports it. You can also focus the calibration canvas, move its marker with the arrow keys and press Enter to place a point.
 
 The page sends sampled JPEG frames to the local process, which runs vehicle detection, ByteTrack and the existing queue estimator. The live endpoint does not persist frames. Only a count estimate at or above the threshold for at least 1.5 seconds can trigger the simulated recommendation. A lower bound or uncertain count withholds priority. A stale result expires.
 
