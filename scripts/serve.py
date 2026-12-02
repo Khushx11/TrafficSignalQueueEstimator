@@ -14,21 +14,26 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from traffic_queue.consensus import combine
+from live_camera import LiveCamera
 
 MAX_BYTES = 150 * 1024 * 1024
 
 
 class Workspace(SimpleHTTPRequestHandler):
-    def __init__(self, *args, weights, **kwargs):
+    def __init__(self, *args, weights, live_camera, **kwargs):
+        self.live_camera = live_camera
         self.weights = weights
         super().__init__(*args, directory=str(ROOT / "web"), **kwargs)
 
     def do_POST(self):
-        if self.path != "/analyze":
+        if self.path not in {"/analyze", "/live-frame"}:
             self.send_error(404)
             return
         if self.headers.get("Origin") != f"http://127.0.0.1:{self.server.server_port}":
             self.send_error(403)
+            return
+        if self.path == "/live-frame":
+            self.handle_live_frame()
             return
         try:
             size = int(self.headers.get("Content-Length", "0"))
@@ -84,6 +89,28 @@ class Workspace(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
 
+    def handle_live_frame(self):
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 500_000:
+                raise ValueError("Camera frame exceeds the upload limit")
+            data = json.loads(unquote(self.headers["X-Live-Layout"]))
+            state = self.live_camera.analyze(data["session"], data["points"], data["width"], data["depth"],
+                                             self.rfile.read(size))
+            body = json.dumps(state, allow_nan=False).encode()
+        except (ValueError, TypeError, KeyError, AttributeError):
+            self.send_error(400, "Invalid camera frame or lane layout")
+            return
+        except (OSError, RuntimeError, ImportError):
+            self.send_error(503, "The local model is unavailable")
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weights", type=Path, required=True)
@@ -97,7 +124,7 @@ def main():
     if not all(path.is_file() for path in checkpoints):
         parser.error("Checkpoint file does not exist")
     with ThreadingHTTPServer(("127.0.0.1", args.port),
-                             partial(Workspace, weights=checkpoints)) as server:
+                             partial(Workspace, weights=checkpoints, live_camera=LiveCamera(checkpoints[0]))) as server:
         print(f"http://127.0.0.1:{server.server_port}", flush=True)
         server.serve_forever()
 

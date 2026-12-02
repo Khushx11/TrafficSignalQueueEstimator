@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Intersection Monitor</title>
+<link rel="stylesheet" href="live.css">
+<script src="live.js" defer></script>
+</head>
+<body>
+<header><h1>Live Intersection Monitor</h1><a href="/">Recording workspace</a></header>
+<main>
+<section>
+<div class="stage"><video id="camera" autoplay playsinline muted></video><canvas id="overlay" aria-hidden="true"></canvas></div>
+<div class="buttons"><button id="start">Start camera</button><button id="stop" disabled>Stop camera</button><button id="reset">Clear lane marks</button></div>
+<p id="status" role="status">Camera off.</p>
+</section>
+<aside>
+<h2>Configure one approach</h2>
+<p>With the camera fixed, click each end of the stop line, then the upstream corners in reverse side order to outline one lane.</p>
+<label>Lane width (m)<input id="width" type="number" min="1" max="15" step="0.1" required></label>
+<label>Visible lane depth (m)<input id="depth" type="number" min="5" max="150" step="0.1" required></label>
+<label>Priority threshold (vehicles)<input id="threshold" type="number" min="1" step="1" value="10"></label>
+<p><strong id="queue">Uncertain</strong><br>Estimated queue</p>
+<p id="priority" aria-live="polite">Simulation only · awaiting evidence.</p>
+</aside>
+</main>
+</body>
+</html>
