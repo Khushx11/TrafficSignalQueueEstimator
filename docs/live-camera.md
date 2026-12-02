@@ -43,3 +43,9 @@ Each code expires after two minutes, can be redeemed once and is limited to six 
 Right-click or long-press a lane label for Inspect, Rename, Edit threshold and Hide. Restore hidden labels under **Display**. On touch devices, tap the sheet handle to cycle between compact, medium and large, or drag it. Dragging down from compact closes the sheet.
 
 To run the pairing acceptance test against a configured server, use `QUEUE_PAIR_MONITOR=http://127.0.0.1:8020/live.html npm test -- phone.spec.js`, adjusting the port as needed.
+
+### Physical-device and field acceptance
+
+Transfer only the public certificate of the local test CA to the phone if you use one. Keep private keys on the Mac and outside version control. The phone OS requires the owner to approve camera access and certificate trust. Once paired, check that the preview advances, calibration points line up after changing viewport size, and stopping the phone removes the source on the Mac.
+
+For field validation, use permission-cleared fixed footage from the same camera and compare against independently annotated per-lane queue counts. Record camera position, lane geometry, light-cycle coverage and visibility. Use [the annotation protocol](annotation.md) and report error and coverage together. A successful phone connection verifies transport. Queue accuracy requires count labels from real footage.

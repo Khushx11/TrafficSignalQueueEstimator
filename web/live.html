@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Live Intersection Monitor</title>
+<title>Traffic Signal Queue Estimator · Live Monitor</title>
 <link rel="stylesheet" href="live.css">
 <script src="priority.js" defer></script>
 <script src="live.js" defer></script>
@@ -16,6 +16,8 @@
   <canvas id="disconnected-frame" aria-hidden="true" hidden></canvas>
   <img id="review-frame" alt="Recorded evidence frame" hidden>
   <canvas id="overlay" tabindex="0" aria-label="Lane calibration. Move the marker with arrow keys and press Enter to place it." hidden></canvas>
+  <p class="project-mark">Traffic Signal Queue Estimator</p>
+  <p class="creator-mark">Khush Maru</p>
   <header class="status-row" aria-label="Monitor status">
     <button id="source-pill" class="panel" type="button"><span class="status-dot"></span><span id="source-name">Camera off</span></button>
     <span id="health" class="panel" role="status">Offline</span>

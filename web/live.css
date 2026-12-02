@@ -250,3 +250,40 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
   .drawer[data-detent="medium"] { max-height: 52dvh; }
   .drawer[data-detent="large"] { max-height: min(75dvh, calc(100% - 135px)); }
 }
+
+/* Project and author marks float independently of the monitor controls. */
+.project-mark, .creator-mark {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  color: #e8f0f8;
+  background: #101922ed;
+  border: 1px solid #536472;
+  border-radius: 999px;
+  padding: 3px 9px;
+  pointer-events: none;
+}
+.project-mark {
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  translate: -50%;
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .015em;
+}
+.creator-mark {
+  bottom: max(6px, env(safe-area-inset-bottom));
+  left: max(var(--frame-gap), env(safe-area-inset-left));
+  font-size: .7rem;
+}
+.status-row { top: calc(max(8px, env(safe-area-inset-top)) + 31px); }
+#paused { top: calc(max(8px, env(safe-area-inset-top)) + 84px); }
+.queue { bottom: calc(max(var(--frame-gap), env(safe-area-inset-bottom)) + 16px); }
+.stage:is(.focus-view, .chrome-hidden) > :is(.project-mark, .creator-mark) { visibility: hidden; }
+@media (max-width: 700px) and (orientation: portrait) {
+  #paused { top: calc(max(8px, env(safe-area-inset-top)) + 133px); }
+  .queue { bottom: calc(max(var(--frame-gap), env(safe-area-inset-bottom)) + 136px); }
+  #monitor-toggle, .dock { bottom: calc(max(var(--frame-gap), env(safe-area-inset-bottom)) + 10px); }
+  .controls { bottom: calc(max(var(--frame-gap), env(safe-area-inset-bottom)) + 73px); }
+}
