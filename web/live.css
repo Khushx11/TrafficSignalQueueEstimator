@@ -133,7 +133,7 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
   .controls > button::after, .controls > a::after, #welcome-start::after { display: none; }
 }
 
-#camera-device, #lane-select {
+#camera-device, #lane-select, #approach {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -147,3 +147,8 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 #camera-settings a { color: var(--accent); }
 
 #other-queues { margin: .2rem 0 .5rem; padding: 0; list-style: none; font-size: .82rem; max-height: 24dvh; overflow: auto; }
+
+#phase-settings label { display: block; }
+#walk-length { width: 5rem; }
+#cycle-list { padding-left: 1.5rem; font-size: .85rem; }
+#cycle-list:empty { display: none; }

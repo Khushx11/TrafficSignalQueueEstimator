@@ -13,7 +13,7 @@ const laneLabel = index => `Lane ${index + 1}`;
 function currentLane() {
   return {id: laneId(activeLane), points: [...points],
     width: byId("width").valueAsNumber, depth: byId("depth").valueAsNumber,
-    threshold: byId("threshold").valueAsNumber};
+    threshold: byId("threshold").valueAsNumber, approach: byId("approach").value};
 }
 
 function ready(lane) {
@@ -33,6 +33,7 @@ function loadLane(index) {
   for (const field of ["width", "depth", "threshold"]) {
     byId(field).value = Number.isFinite(lane?.[field]) ? lane[field] : field === "threshold" ? 10 : "";
   }
+  byId("approach").value = lane?.approach || "";
   const selector = byId("lane-select");
   selector.replaceChildren(...lanes.map((_, i) => new Option(laneLabel(i), String(i))));
   selector.value = String(index);
@@ -66,6 +67,17 @@ function refreshCalibration() {
 }
 let stream, session, timer, request, starting = false;
 let frameTime = -1;
+let liveApproaches = [];
+
+function clearApproaches() {
+  liveApproaches = [];
+  byId("approach-counts").textContent = "Waiting for fresh queue evidence.";
+}
+
+function clearCycle() {
+  byId("cycle-list").replaceChildren();
+  byId("cycle-status").textContent = "";
+}
 let tracks = [], freshAt = 0, aboveSince = new Map(), generation = 0;
 
 function invalidate() {
@@ -76,6 +88,8 @@ function invalidate() {
   frameTime = -1;
   freshAt = 0;
   aboveSince.clear();
+  clearApproaches();
+  clearCycle();
   byId("other-queues").hidden = true;
   byId("queue").textContent = "Uncertain";
   byId("priority").textContent = "Simulation only · awaiting evidence.";
@@ -175,18 +189,31 @@ function show(state) {
     return [row];
   }));
   otherQueues.hidden = !otherQueues.childElementCount;
-  const candidates = [];
-  for (const lane of laneLayouts().filter(ready)) {
-    const result = states[lane.id];
+  const groups = new Map();
+  laneLayouts().forEach((lane, index) => {
+    const name = lane?.approach || laneLabel(index);
+    const group = groups.get(name) || {name, minimum: 0, incomplete: false, eligible: false};
+    const id = laneId(index);
+    const result = ready(lane) ? states[id] : undefined;
+    group.minimum += result?.count ?? 0;
+    group.incomplete ||= result?.state !== "estimate";
     if (result?.state === "estimate" && Number.isInteger(lane.threshold) &&
         lane.threshold > 0 && result.count >= lane.threshold) {
-      if (!aboveSince.has(lane.id)) aboveSince.set(lane.id, now);
-      if (now - aboveSince.get(lane.id) >= 1500) candidates.push({id: lane.id, count: result.count});
-    } else aboveSince.delete(lane.id);
-  }
-  candidates.sort((a, b) => b.count - a.count);
-  byId("priority").textContent = candidates.length
-    ? `Simulation only · recommend ${laneLabel(Number(candidates[0].id.slice(5)) - 1)} next.`
+      if (!aboveSince.has(id)) aboveSince.set(id, now);
+      group.eligible ||= now - aboveSince.get(id) >= 1500;
+    } else aboveSince.delete(id);
+    groups.set(name, group);
+  });
+  liveApproaches = [...groups.values()].map(group => ({
+    ...group, priorityEligible: group.eligible && !group.incomplete,
+  }));
+  byId("approach-counts").textContent = liveApproaches.map(group =>
+    `${group.name} · ${group.incomplete ? group.minimum ? group.minimum + "+" : "unknown" : group.minimum}`
+  ).join(" / ");
+  const candidate = liveApproaches.filter(group => group.priorityEligible)
+    .sort((a, b) => b.minimum - a.minimum)[0];
+  byId("priority").textContent = candidate
+    ? `Simulation only · recommend ${candidate.name} next.`
     : "Simulation only · no priority recommendation.";
   byId("status").textContent = `Live · ${tracks.length} vehicle tracks in marked lanes`;
   draw();
@@ -196,6 +223,7 @@ async function sample() {
   if (freshAt && performance.now() - freshAt > 2500) {
     freshAt = 0;
     aboveSince.clear();
+    clearApproaches();
     byId("other-queues").hidden = true;
     tracks = [];
     byId("queue").textContent = "Uncertain";
@@ -291,10 +319,10 @@ byId("use-camera").addEventListener("click", () => {
 navigator.mediaDevices?.addEventListener("devicechange", () => refreshCameras());
 byId("stop").addEventListener("click", stop);
 byId("reset").addEventListener("click", () => { points.length = 0; invalidate(); });
-for (const id of ["width", "depth", "threshold"]) byId(id).addEventListener("input", invalidate);
+for (const id of ["width", "depth", "threshold", "approach"]) byId(id).addEventListener("input", invalidate);
 video.addEventListener("resize", resetLanes);
 function setDrawer(id) {
-  for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"], ["source", "camera-settings"]]) {
+  for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"], ["source", "camera-settings"], ["phases", "phase-settings"]]) {
     byId(panel).hidden = id !== panel;
     byId(button).setAttribute("aria-expanded", String(id === panel));
   }
@@ -311,6 +339,30 @@ function placePoint(u, v) {
 }
 
 byId("welcome-start").addEventListener("click", () => byId("start").click());
+byId("phases").addEventListener("click", () => setDrawer(byId("phase-settings").hidden ? "phase-settings" : null));
+for (const id of ["walk-call", "walk-length"]) byId(id).addEventListener("input", clearCycle);
+byId("build-cycle").addEventListener("click", () => {
+  clearCycle();
+  const status = byId("cycle-status");
+  const requested = byId("walk-call").checked;
+  const metres = byId("walk-length").valueAsNumber;
+  if (requested && !(metres >= 1 && metres <= 100)) {
+    status.textContent = "Enter a crossing length from 1 to 100 metres.";
+    return;
+  }
+  if (!liveApproaches.length || performance.now() - freshAt > 2500) {
+    status.textContent = "Wait for a fresh result from a calibrated camera.";
+    return;
+  }
+  const crossings = requested ? [{name: "Pedestrian crossing", walk: 7, clearance: Math.ceil(metres)}] : [];
+  const timeline = planIntersection(liveApproaches, crossings);
+  status.textContent = "Simulation snapshot · one vehicle approach at a time.";
+  byId("cycle-list").replaceChildren(...timeline.map(phase => {
+    const row = document.createElement("li");
+    row.textContent = `${phase.start} s · ${phase.label} · ${phase.reason} (${phase.seconds} s)`;
+    return row;
+  }));
+});
 byId("source").addEventListener("click", () => {
   const open = byId("camera-settings").hidden;
   setDrawer(open ? "camera-settings" : null);

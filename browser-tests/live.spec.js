@@ -41,6 +41,7 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   await overlay.click({position: {x: 300, y: 280}});
   await page.getByLabel("Lane width").fill("4");
   await page.getByLabel("Visible depth").fill("30");
+  await page.getByLabel("Approach", {exact: true}).selectOption("North");
   await page.getByRole("button", {name: "Add lane"}).click();
   const submitted = page.waitForRequest(request => {
     const layout = request.headers()["x-live-layout"];
@@ -51,10 +52,23 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   }
   await page.getByLabel("Lane width").fill("4");
   await page.getByLabel("Visible depth").fill("30");
+  await page.getByLabel("Approach", {exact: true}).selectOption("North");
   await page.getByRole("button", {name: "Done"}).click();
   await submitted;
   await expect(page.locator("#queue")).toHaveText("14");
-  await expect(page.locator("#priority")).toContainText("recommend Lane 2")
+  await expect(page.locator("#priority")).toContainText("recommend North");
+  await page.getByRole("button", {name: "Phases", exact: true}).click();
+  await expect(page.locator("#approach-counts")).toHaveText("North · 25");
+  await page.getByLabel("Pedestrian crossing request").check();
+  await page.getByRole("button", {name: "Preview cycle"}).click();
+  await expect(page.locator("#cycle-list li")).toHaveText([
+    "0 s · Pedestrian crossing · Walk (7 s)",
+    "7 s · Pedestrian crossing · Pedestrian clearance (14 s)",
+    "21 s · All red · Separation (2 s)",
+    "23 s · North · Queue threshold reached (35 s)",
+    "58 s · North · Amber (3 s)",
+    "61 s · All red · Separation (2 s)",
+  ]);
   await expect(page.locator("#other-queues")).toContainText("Lane 1 · 11");
   await page.getByRole("button", {name: "Display"}).click();
   await page.getByRole("checkbox", {name: "Queue and priority"}).uncheck();

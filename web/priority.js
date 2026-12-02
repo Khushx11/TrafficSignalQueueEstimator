@@ -1,11 +1,12 @@
 "use strict";
 
 function planIntersection(approaches, crossings, threshold) {
-  const hasDemand = approaches.some(item => item.minimum >= threshold);
+  const qualifies = item => item.priorityEligible ?? (item.minimum >= threshold);
+  const hasDemand = approaches.some(qualifies);
   const order = approaches.map((item, index) => ({...item, index}));
   if (hasDemand) {
-    order.sort((a, b) => Number(b.minimum >= threshold) - Number(a.minimum >= threshold)
-      || (a.minimum >= threshold ? b.minimum - a.minimum : 0) || a.index - b.index);
+    order.sort((a, b) => Number(qualifies(b)) - Number(qualifies(a))
+      || (qualifies(a) ? b.minimum - a.minimum : 0) || a.index - b.index);
   }
 
   const timeline = [];
@@ -22,7 +23,7 @@ function planIntersection(approaches, crossings, threshold) {
     add("All red", 2, "Separation");
   }
   for (const approach of order) {
-    const priority = approach.minimum >= threshold;
+    const priority = qualifies(approach);
     add(approach.name, priority ? Math.min(35, 12 + approach.minimum) : 12,
         priority ? "Queue threshold reached" : "Regular service");
     add(approach.name, 3, "Amber");

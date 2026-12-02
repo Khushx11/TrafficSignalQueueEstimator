@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Live Intersection Monitor</title>
 <link rel="stylesheet" href="live.css">
+<script src="priority.js" defer></script>
 <script src="live.js" defer></script>
 </head>
 <body>
@@ -31,6 +32,7 @@
     <button id="stop" type="button" hidden disabled>Stop camera</button>
     <button id="source" type="button" aria-expanded="false" aria-controls="camera-settings">Source</button>
     <button id="calibrate" type="button" aria-expanded="false" aria-controls="setup">Calibrate</button>
+    <button id="phases" type="button" aria-expanded="false" aria-controls="phase-settings">Phases</button>
     <button id="display" type="button" aria-expanded="false" aria-controls="view-settings">Display</button>
     <button id="fullscreen" type="button" hidden>Fullscreen</button>
     <a href="/">Recordings</a>
@@ -59,11 +61,24 @@
       <button id="reset" type="button" disabled>Clear points</button>
     </div>
     <div class="fields">
+      <div><label for="approach">Approach</label><select id="approach">
+        <option value="">Independent lane</option>
+        <option>North</option><option>East</option><option>South</option><option>West</option>
+      </select></div>
       <label>Lane width (m)<input id="width" type="number" min="1" max="15" step="0.1" required></label>
       <label>Visible depth (m)<input id="depth" type="number" min="5" max="150" step="0.1" required></label>
       <label>Priority threshold (vehicles)<input id="threshold" type="number" min="1" step="1" value="10"></label>
     </div>
     <button id="done" type="button">Done</button>
+  </section>
+  <section id="phase-settings" class="drawer panel" aria-labelledby="phase-title" hidden>
+    <h2 id="phase-title">Intersection simulation</h2>
+    <p id="approach-counts">Waiting for fresh queue evidence.</p>
+    <label><input id="walk-call" type="checkbox"> Pedestrian crossing request</label>
+    <label>Crossing length (m) <input id="walk-length" type="number" min="1" max="100" value="14"></label>
+    <button id="build-cycle" type="button">Preview cycle</button>
+    <p id="cycle-status" role="status"></p>
+    <ol id="cycle-list"></ol>
   </section>
   <section id="view-settings" class="drawer panel" aria-labelledby="display-title" hidden>
     <h2 id="display-title">Display</h2>
