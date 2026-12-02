@@ -1,0 +1,123 @@
+{
+  "split": "test",
+  "heldout_reference_checks_requested": true,
+  "join_clock": "playback",
+  "mode": "unassisted",
+  "empty_lane": {
+    "eligible": 0,
+    "estimated": 0,
+    "coverage": null,
+    "mae": null,
+    "bias": null,
+    "lower_bounds": 0,
+    "invalid_lower_bounds": 0
+  },
+  "nonempty_lane": {
+    "eligible": 9,
+    "estimated": 6,
+    "coverage": 0.6666666666666666,
+    "mae": 1,
+    "bias": -1,
+    "lower_bounds": 0,
+    "invalid_lower_bounds": 0
+  },
+  "overall": {
+    "eligible": 9,
+    "estimated": 6,
+    "coverage": 0.6666666666666666,
+    "mae": 1,
+    "bias": -1,
+    "lower_bounds": 0,
+    "invalid_lower_bounds": 0
+  },
+  "cycle_peak": {
+    "cycles": 0,
+    "scored_cycles": 0,
+    "mae": null
+  },
+  "intersection": {
+    "Jackson Hole Town Square": {
+      "eligible": 9,
+      "estimated": 6,
+      "coverage": 0.6666666666666666,
+      "mae": 1,
+      "bias": -1,
+      "lower_bounds": 0,
+      "invalid_lower_bounds": 0
+    }
+  },
+  "occlusion": {
+    "clear-tail": {
+      "eligible": 9,
+      "estimated": 6,
+      "coverage": 0.6666666666666666,
+      "mae": 1,
+      "bias": -1,
+      "lower_bounds": 0,
+      "invalid_lower_bounds": 0
+    }
+  },
+  "phase": {
+    "(unknown)": {
+      "eligible": 9,
+      "estimated": 6,
+      "coverage": 0.6666666666666666,
+      "mae": 1,
+      "bias": -1,
+      "lower_bounds": 0,
+      "invalid_lower_bounds": 0
+    }
+  },
+  "error_vs_coverage": [
+    {
+      "threshold": 0,
+      "eligible": 9,
+      "estimated": 6,
+      "coverage": 0.6666666666666666,
+      "mae": 1,
+      "bias": -1,
+      "lower_bounds": 0,
+      "invalid_lower_bounds": 0
+    },
+    {
+      "threshold": 0.25,
+      "eligible": 9,
+      "estimated": 6,
+      "coverage": 0.6666666666666666,
+      "mae": 1,
+      "bias": -1,
+      "lower_bounds": 0,
+      "invalid_lower_bounds": 0
+    },
+    {
+      "threshold": 0.5,
+      "eligible": 9,
+      "estimated": 6,
+      "coverage": 0.6666666666666666,
+      "mae": 1,
+      "bias": -1,
+      "lower_bounds": 0,
+      "invalid_lower_bounds": 0
+    },
+    {
+      "threshold": 0.75,
+      "eligible": 9,
+      "estimated": 6,
+      "coverage": 0.6666666666666666,
+      "mae": 1,
+      "bias": -1,
+      "lower_bounds": 0,
+      "invalid_lower_bounds": 0
+    },
+    {
+      "threshold": 1,
+      "eligible": 9,
+      "estimated": 0,
+      "coverage": 0.0,
+      "mae": null,
+      "bias": null,
+      "lower_bounds": 0,
+      "invalid_lower_bounds": 0
+    }
+  ]
+}

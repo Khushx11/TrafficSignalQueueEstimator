@@ -147,3 +147,36 @@ See the [Sathorn data paper](https://www.nature.com/articles/s41597-022-01448-6)
 The [TUMTraf Intersection dataset](https://innovation-mobility.com/en/project-providentia/a9-dataset/)
 has synchronized roadside imagery and 3D tracks and requires registration.
 Its tracks would still need queue-tail visibility and phase checks.
+
+### Jackson Hole held-out queue pilot
+
+The publisher's September 9 recording in [Dataset for Traffic Evaluation](https://doi.org/10.5281/zenodo.14041920)
+shows a fixed camera at Jackson Hole Town Square, separate from Peachtree
+development. Use the original file `2024-09-09 15-17-01.mp4` and verify the
+SHA-256 in the [reference rows](../data/jackson-holdout-reference.json).
+The filename and on-screen clock differ, so this experiment uses playback time.
+
+Before inference, visual review of consecutive source frames counted one
+stationary vehicle at playback seconds 8–10 and two at seconds 15–20 in a
+single marked lane. The visible road continued upstream beyond the observed
+tail. The nine samples are correlated within one event. This pilot uses
+one visual annotation pass and has no audited full-cycle boundaries, phase
+labels or surveyed ground distances.
+
+The unassisted pixel-space tracking baseline estimated six of nine samples
+(**66.7% coverage**). All six estimates were one vehicle low, yielding
+**1.00 vehicle MAE** and **−1.00 vehicle mean bias** on emitted estimates.
+The other three samples were uncertain. No cycle peak was scored.
+
+```sh
+mkdir -p runs
+python scripts/calibrate.py configs/jackson-holdout.json runs/jackson-camera.json
+python scripts/infer.py 'data/local/zenodo-holdout/2024-09-09 15-17-01.mp4' \
+  runs/jackson-camera.json runs/jackson-predictions.json \
+  --recording jackson-20240909 --weights data/local/yolo11n.pt \
+  --method tracking --max-frames 660 --approach-crop
+python scripts/evaluate.py data/jackson-holdout-reference.json \
+  runs/jackson-predictions.json --require-held-out-real
+```
+
+[Measured results](../results/jackson-held-out-queue-pilot.json)
