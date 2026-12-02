@@ -11,6 +11,29 @@ from calibrate import calibrate
 from infer import VEHICLE_CLASSES
 
 
+def lane_geometry(points, width, depth, w, h):
+    if len(points) != 4 or any(len(point) != 2 or any(
+            not isinstance(v, (int, float)) or not 0 <= v <= 1 for v in point) for point in points):
+        raise ValueError("Mark four image corners")
+    if not all(isinstance(v, (int, float)) and isfinite(v) for v in (width, depth)) or not (
+            1 <= width <= 15 and 5 <= depth <= 150):
+        raise ValueError("Enter measured lane width and visible depth")
+    turns = []
+    for i, a in enumerate(points):
+        b, c = points[(i + 1) % 4], points[(i + 2) % 4]
+        turns.append((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]))
+    if not (all(v > 1e-5 for v in turns) or all(v < -1e-5 for v in turns)):
+        raise ValueError("Mark a convex lane polygon in order")
+    corners = [(x * w, y * h) for x, y in points]
+    stop = tuple((a + b) / 2 for a, b in zip(*corners[:2]))
+    end = tuple((a + b) / 2 for a, b in zip(*corners[2:]))
+    layout = calibrate({"image_anchors": corners,
+                        "ground_anchors": [[0, 0], [width, 0], [width, depth], [0, depth]],
+                        "lanes": [{"id": "lane", "polygon": corners, "stop": stop, "visible_end": end}],
+                        "provenance": "operator live calibration"})
+    return corners, layout["image_to_ground"]
+
+
 class LiveCamera:
     def __init__(self, weights):
         self.weights = weights
@@ -18,7 +41,7 @@ class LiveCamera:
         self.key = None
         self.last = None
 
-    def analyze(self, session, points, width, depth, jpeg):
+    def analyze(self, session, points, width, depth, jpeg, lanes=None):
         import cv2
         import numpy as np
         from ultralytics import YOLO
@@ -26,37 +49,26 @@ class LiveCamera:
         now = monotonic()
         if not isinstance(session, str) or not 1 <= len(session) <= 64:
             raise ValueError("Invalid camera session")
-        if len(points) != 4 or any(len(point) != 2 or any(
-                not isinstance(v, (int, float)) or not 0 <= v <= 1 for v in point) for point in points):
-            raise ValueError("Mark four image corners")
-        if not all(isinstance(v, (int, float)) and isfinite(v) for v in (width, depth)) or not (
-                1 <= width <= 15 and 5 <= depth <= 150):
-            raise ValueError("Enter measured lane width and visible depth")
-        turns = []
-        for i, a in enumerate(points):
-            b, c = points[(i + 1) % 4], points[(i + 2) % 4]
-            turns.append((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]))
-        if not (all(v > 1e-5 for v in turns) or all(v < -1e-5 for v in turns)):
-            raise ValueError("Mark a convex lane polygon in order")
         if jpeg[:2] != b"\xff\xd8":
             raise ValueError("Expected a JPEG frame")
         frame = cv2.imdecode(np.frombuffer(jpeg, dtype=np.uint8), cv2.IMREAD_COLOR)
         if frame is None or max(frame.shape[:2]) > 960:
             raise ValueError("Expected a camera frame no larger than 960 pixels per side")
         h, w = frame.shape[:2]
-        key = (session, tuple(map(tuple, points)), width, depth, w, h)
+        legacy = lanes is None
+        if legacy:
+            lanes = [{"id": "lane", "points": points, "width": width, "depth": depth}]
+        if not isinstance(lanes, list) or not 1 <= len(lanes) <= 8:
+            raise ValueError("Configure one to eight lanes")
+        ids = [lane["id"] for lane in lanes]
+        if not all(isinstance(value, str) and 1 <= len(value) <= 32 for value in ids) or len(set(ids)) != len(ids):
+            raise ValueError("Lane IDs must be unique")
+        key = (session, lanes, w, h)
         with self.lock:
             if key != self.key or self.last is None or now - self.last > 4:
-                corners = [(x * w, y * h) for x, y in points]
-                stop = ((corners[0][0] + corners[1][0]) / 2, (corners[0][1] + corners[1][1]) / 2)
-                end = ((corners[2][0] + corners[3][0]) / 2, (corners[2][1] + corners[3][1]) / 2)
-                layout = calibrate({"image_anchors": corners,
-                                    "ground_anchors": [[0, 0], [width, 0], [width, depth], [0, depth]],
-                                    "lanes": [{"id": "lane", "polygon": corners, "stop": stop, "visible_end": end}],
-                                    "provenance": "operator live calibration"})
-                self.matrix = layout["image_to_ground"]
-                self.corners = corners
-                self.estimator = QueueEstimator({"lane": depth}, recovery=0)
+                self.geometry = {lane["id"]: lane_geometry(lane["points"], lane["width"], lane["depth"], w, h)
+                                 for lane in lanes}
+                self.estimator = QueueEstimator({lane["id"]: lane["depth"] for lane in lanes}, recovery=0)
                 self.history = {}
                 self.model = YOLO(str(self.weights))
                 self.key = key
@@ -69,20 +81,24 @@ class LiveCamera:
                     label = result.names[category]
                     x1, y1, x2, y2 = box
                     point = ((x1 + x2) / 2, y2)
-                    if label not in VEHICLE_CLASSES or not contains(self.corners, point):
+                    if label not in VEHICLE_CLASSES:
                         continue
-                    _, distance = project(point, self.matrix)
-                    history = self.history.get(identity, deque())
+                    matches = [lane for lane, (corners, _) in self.geometry.items() if contains(corners, point)]
+                    if len(matches) != 1:
+                        continue
+                    lane = matches[0]
+                    _, distance = project(point, self.geometry[lane][1])
+                    history = self.history.get((identity, lane), deque())
                     history.append((now, distance))
                     while now - history[0][0] > 1.5:
                         history.popleft()
                     elapsed = now - history[0][0]
                     speed = abs(distance - history[0][1]) / elapsed if elapsed >= 0.4 else float("inf")
-                    current[identity] = history
+                    current[identity, lane] = history
                     length = 12 if label in {"bus", "truck", "large vehicle"} else 4.5
-                    observations.append(Observation(identity, "lane", distance, speed, length))
-                    overlays.append({"id": identity, "box": [x1 / w, y1 / h, x2 / w, y2 / h]})
+                    observations.append(Observation(identity, lane, distance, speed, length))
+                    overlays.append({"id": identity, "lane": lane, "box": [x1 / w, y1 / h, x2 / w, y2 / h]})
             self.history = current
             self.last = now
-            state = self.estimator.update(now, observations)["lane"]
-            return {**state, "tracks": overlays}
+            states = self.estimator.update(now, observations)
+            return {**(states["lane"] if legacy else {"lanes": states}), "tracks": overlays}

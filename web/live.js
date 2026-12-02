@@ -5,6 +5,45 @@ const video = byId("camera");
 const overlay = byId("overlay");
 const image = document.createElement("canvas");
 const points = [];
+const lanes = [null];
+let activeLane = 0;
+const laneId = index => `lane-${index + 1}`;
+const laneLabel = index => `Lane ${index + 1}`;
+
+function currentLane() {
+  return {id: laneId(activeLane), points: [...points],
+    width: byId("width").valueAsNumber, depth: byId("depth").valueAsNumber,
+    threshold: byId("threshold").valueAsNumber};
+}
+
+function ready(lane) {
+  return !!lane && lane.points.length === 4 && lane.width >= 1 && lane.width <= 15 &&
+    lane.depth >= 5 && lane.depth <= 150;
+}
+
+function laneLayouts() {
+  return lanes.map((lane, index) => index === activeLane ? currentLane() :
+    lane && {...lane, id: laneId(index)});
+}
+
+function loadLane(index) {
+  activeLane = index;
+  const lane = lanes[index];
+  points.splice(0, points.length, ...(lane?.points || []));
+  for (const field of ["width", "depth", "threshold"]) {
+    byId(field).value = Number.isFinite(lane?.[field]) ? lane[field] : field === "threshold" ? 10 : "";
+  }
+  const selector = byId("lane-select");
+  selector.replaceChildren(...lanes.map((_, i) => new Option(laneLabel(i), String(i))));
+  selector.value = String(index);
+  invalidate();
+}
+
+function resetLanes() {
+  lanes.splice(0, lanes.length, null);
+  loadLane(0);
+}
+
 const monitor = byId("monitor");
 let marker = [.5, .5];
 const markSteps = [
@@ -17,6 +56,9 @@ const markSteps = [
 
 function refreshCalibration() {
   byId("mark-step").textContent = stream ? markSteps[points.length] : "Start the camera to place lane points.";
+  byId("add-lane").disabled = !stream || lanes.length >= 8 || !ready(currentLane());
+  byId("remove-lane").disabled = lanes.length === 1;
+  byId("queue-label").textContent = lanes.length === 1 ? "Lane queue" : `${laneLabel(activeLane)} queue`;
   byId("undo").disabled = byId("reset").disabled = points.length === 0;
   const marking = !!stream && !byId("setup").hidden && points.length < 4;
   monitor.classList.toggle("calibrating", !!stream && !byId("setup").hidden);
@@ -24,7 +66,7 @@ function refreshCalibration() {
 }
 let stream, session, timer, request, starting = false;
 let frameTime = -1;
-let tracks = [], freshAt = 0, aboveSince = 0, generation = 0;
+let tracks = [], freshAt = 0, aboveSince = new Map(), generation = 0;
 
 function invalidate() {
   refreshCalibration();
@@ -32,7 +74,9 @@ function invalidate() {
   request?.abort();
   tracks = [];
   frameTime = -1;
-  freshAt = aboveSince = 0;
+  freshAt = 0;
+  aboveSince.clear();
+  byId("other-queues").hidden = true;
   byId("queue").textContent = "Uncertain";
   byId("priority").textContent = "Simulation only · awaiting evidence.";
   draw();
@@ -64,7 +108,15 @@ function draw() {
     ctx.lineTo(mx, my + 8);
     ctx.stroke();
   }
-  if (!points.length || (!byId("show-lane").checked && byId("setup").hidden)) return;
+  if (!byId("show-lane").checked && byId("setup").hidden) return;
+  laneLayouts().forEach((lane, index) => {
+    if (lane?.points.length) drawLane(ctx, lane.points, {w, h, x, y}, index);
+  });
+}
+
+function drawLane(ctx, points, {w, h, x, y}, index) {
+  ctx.strokeStyle = "#7eedcb";
+  ctx.lineWidth = index === activeLane ? 2 : 1;
   points.forEach(([u, v]) => {
     ctx.beginPath();
     ctx.arc(x + u * w, y + v * h, 4, 0, 2 * Math.PI);
@@ -73,7 +125,16 @@ function draw() {
   });
   ctx.beginPath();
   points.forEach(([u, v], i) => i ? ctx.lineTo(x + u*w, y + v*h) : ctx.moveTo(x + u*w, y + v*h));
-  if (points.length === 4) ctx.closePath();
+  if (points.length === 4) {
+    ctx.closePath();
+    const [u, v] = points.reduce(([a, b], [px, py]) => [a + px / 4, b + py / 4], [0, 0]);
+    ctx.font = "600 14px system-ui";
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#0b1117";
+    ctx.strokeText(laneLabel(index), x + u*w, y + v*h);
+    ctx.fillText(laneLabel(index), x + u*w, y + v*h);
+    ctx.strokeStyle = "#7eedcb";
+  }
   ctx.stroke();
   if (points.length > 1) {
     ctx.strokeStyle = "#ffd277";
@@ -90,8 +151,7 @@ function stop() {
   stream?.getTracks().forEach(track => track.stop());
   stream = undefined;
   video.srcObject = null;
-  points.length = 0;
-  invalidate();
+  resetLanes();
   byId("welcome").hidden = byId("start").hidden = false;
   overlay.hidden = byId("stop").hidden = true;
   byId("start").disabled = byId("welcome-start").disabled = false;
@@ -103,33 +163,48 @@ function show(state) {
   const now = performance.now();
   freshAt = now;
   tracks = state.tracks;
-  const threshold = byId("threshold").valueAsNumber;
-  byId("queue").textContent = state.count === null ? "Uncertain" :
-    String(state.count) + (state.state === "lower_bound" ? "+" : "");
-  const exceeds = state.state === "estimate" && Number.isInteger(threshold) && threshold > 0 && state.count >= threshold;
-  aboveSince = exceeds ? aboveSince || now : 0;
-  byId("priority").textContent = aboveSince && now - aboveSince >= 1500
-    ? "Simulation only · recommend this approach next."
+  const states = state.lanes;
+  const format = result => result?.count == null ? "Uncertain" :
+    String(result.count) + (result.state === "lower_bound" ? "+" : "");
+  byId("queue").textContent = format(states[laneId(activeLane)]);
+  const otherQueues = byId("other-queues");
+  otherQueues.replaceChildren(...lanes.flatMap((_, index) => {
+    if (index === activeLane) return [];
+    const row = document.createElement("li");
+    row.textContent = `${laneLabel(index)} · ${format(states[laneId(index)])}`;
+    return [row];
+  }));
+  otherQueues.hidden = !otherQueues.childElementCount;
+  const candidates = [];
+  for (const lane of laneLayouts().filter(ready)) {
+    const result = states[lane.id];
+    if (result?.state === "estimate" && Number.isInteger(lane.threshold) &&
+        lane.threshold > 0 && result.count >= lane.threshold) {
+      if (!aboveSince.has(lane.id)) aboveSince.set(lane.id, now);
+      if (now - aboveSince.get(lane.id) >= 1500) candidates.push({id: lane.id, count: result.count});
+    } else aboveSince.delete(lane.id);
+  }
+  candidates.sort((a, b) => b.count - a.count);
+  byId("priority").textContent = candidates.length
+    ? `Simulation only · recommend ${laneLabel(Number(candidates[0].id.slice(5)) - 1)} next.`
     : "Simulation only · no priority recommendation.";
-  byId("status").textContent = "Live · " + tracks.length + " vehicle tracks in the marked lane";
+  byId("status").textContent = `Live · ${tracks.length} vehicle tracks in marked lanes`;
   draw();
 }
 
 async function sample() {
   if (freshAt && performance.now() - freshAt > 2500) {
-    freshAt = aboveSince = 0;
+    freshAt = 0;
+    aboveSince.clear();
+    byId("other-queues").hidden = true;
     tracks = [];
     byId("queue").textContent = "Uncertain";
     byId("priority").textContent = "Simulation only · camera result expired.";
     draw();
   }
-  if (!stream || request || points.length !== 4 || video.readyState < 2) return;
-  const width = byId("width").valueAsNumber;
-  const depth = byId("depth").valueAsNumber;
-  if (!(width >= 1 && width <= 15 && depth >= 5 && depth <= 150)) {
-    byId("status").textContent = "Enter the measured lane width and visible depth.";
-    return;
-  }
+  if (!stream || request || video.readyState < 2) return;
+  const layouts = laneLayouts().filter(ready).map(({id, points, width, depth}) => ({id, points, width, depth}));
+  if (!layouts.length) return;
   if (video.currentTime === frameTime) return;
   frameTime = video.currentTime;
   const revision = generation;
@@ -143,7 +218,7 @@ async function sample() {
     const body = await new Promise(resolve => image.toBlob(resolve, "image/jpeg", 0.8));
     if (revision !== generation || !body) return;
     const response = await fetch("/live-frame", {method: "POST", body, signal: request.signal,
-      headers: {"X-Live-Layout": encodeURIComponent(JSON.stringify({session, points, width, depth}))}});
+      headers: {"X-Live-Layout": encodeURIComponent(JSON.stringify({session, lanes: layouts}))}});
     if (!response.ok) throw new Error("Camera analysis failed. Check the lane marks and local server.");
     const state = await response.json();
     if (revision === generation) show(state);
@@ -217,7 +292,7 @@ navigator.mediaDevices?.addEventListener("devicechange", () => refreshCameras())
 byId("stop").addEventListener("click", stop);
 byId("reset").addEventListener("click", () => { points.length = 0; invalidate(); });
 for (const id of ["width", "depth", "threshold"]) byId(id).addEventListener("input", invalidate);
-video.addEventListener("resize", () => { points.length = 0; invalidate(); });
+video.addEventListener("resize", resetLanes);
 function setDrawer(id) {
   for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"], ["source", "camera-settings"]]) {
     byId(panel).hidden = id !== panel;
@@ -243,6 +318,20 @@ byId("source").addEventListener("click", () => {
 });
 byId("calibrate").addEventListener("click", () => setDrawer(byId("setup").hidden ? "setup" : null));
 byId("display").addEventListener("click", () => setDrawer(byId("view-settings").hidden ? "view-settings" : null));
+byId("lane-select").addEventListener("change", event => {
+  lanes[activeLane] = currentLane();
+  loadLane(Number(event.target.value));
+});
+byId("add-lane").addEventListener("click", () => {
+  lanes[activeLane] = currentLane();
+  lanes.push(null);
+  loadLane(lanes.length - 1);
+});
+byId("remove-lane").addEventListener("click", () => {
+  lanes.splice(activeLane, 1);
+  loadLane(Math.min(activeLane, lanes.length - 1));
+  session = crypto.randomUUID();
+});
 byId("done").addEventListener("click", () => {
   setDrawer(null);
   byId("calibrate").focus();

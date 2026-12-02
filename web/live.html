@@ -21,8 +21,9 @@
     <button id="welcome-start" class="primary" type="button">Start camera</button>
   </section>
   <section id="queue-panel" class="queue panel" aria-label="Queue and priority">
-    <span class="label">Lane queue</span>
+    <span class="label" id="queue-label">Lane queue</span>
     <strong id="queue">Uncertain</strong>
+    <ul id="other-queues" aria-label="Other lane queues" hidden></ul>
     <p id="priority" aria-live="polite">Simulation only · awaiting evidence.</p>
   </section>
   <div class="controls" aria-label="Monitor controls">
@@ -47,6 +48,11 @@
   </section>
   <section id="setup" class="drawer panel" aria-labelledby="setup-title" hidden>
     <h2 id="setup-title">Lane calibration</h2>
+    <div class="row">
+      <label>Editing lane <select id="lane-select"><option value="0">Lane 1</option></select></label>
+      <button id="add-lane" type="button" disabled>Add lane</button>
+      <button id="remove-lane" type="button" disabled>Remove lane</button>
+    </div>
     <p id="mark-step" aria-live="polite"></p>
     <div class="row">
       <button id="undo" type="button" disabled>Undo point</button>

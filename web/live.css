@@ -133,7 +133,7 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
   .controls > button::after, .controls > a::after, #welcome-start::after { display: none; }
 }
 
-#camera-device {
+#camera-device, #lane-select {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -145,3 +145,5 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
   font: inherit;
 }
 #camera-settings a { color: var(--accent); }
+
+#other-queues { margin: .2rem 0 .5rem; padding: 0; list-style: none; font-size: .82rem; max-height: 24dvh; overflow: auto; }

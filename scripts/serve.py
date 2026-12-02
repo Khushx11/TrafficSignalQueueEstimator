@@ -95,8 +95,8 @@ class Workspace(SimpleHTTPRequestHandler):
             if not 0 < size <= 500_000:
                 raise ValueError("Camera frame exceeds the upload limit")
             data = json.loads(unquote(self.headers["X-Live-Layout"]))
-            state = self.live_camera.analyze(data["session"], data["points"], data["width"], data["depth"],
-                                             self.rfile.read(size))
+            state = self.live_camera.analyze(data["session"], data.get("points"), data.get("width"), data.get("depth"),
+                                             self.rfile.read(size), lanes=data.get("lanes"))
             body = json.dumps(state, allow_nan=False).encode()
         except (ValueError, TypeError, KeyError, AttributeError):
             self.send_error(400, "Invalid camera frame or lane layout")

@@ -20,7 +20,10 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
     };
   });
   await page.route("**/live-frame", route => route.fulfill({
-    json: {state: "estimate", count: 11, tracks: []},
+    json: {lanes: {
+      "lane-1": {state: "estimate", count: 11},
+      "lane-2": {state: "estimate", count: 14},
+    }, tracks: []},
   }));
   await page.setViewportSize({width: 1100, height: 720});
   await page.goto("/live.html");
@@ -38,9 +41,21 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   await overlay.click({position: {x: 300, y: 280}});
   await page.getByLabel("Lane width").fill("4");
   await page.getByLabel("Visible depth").fill("30");
+  await page.getByRole("button", {name: "Add lane"}).click();
+  const submitted = page.waitForRequest(request => {
+    const layout = request.headers()["x-live-layout"];
+    return layout && JSON.parse(decodeURIComponent(layout)).lanes.length === 2;
+  });
+  for (const [x, y] of [[660, 245], [930, 245], [880, 160], [690, 160]]) {
+    await overlay.click({position: {x, y}});
+  }
+  await page.getByLabel("Lane width").fill("4");
+  await page.getByLabel("Visible depth").fill("30");
   await page.getByRole("button", {name: "Done"}).click();
-  await expect(page.locator("#queue")).toHaveText("11");
-  await expect(page.locator("#priority")).toContainText("recommend this approach");
+  await submitted;
+  await expect(page.locator("#queue")).toHaveText("14");
+  await expect(page.locator("#priority")).toContainText("recommend Lane 2")
+  await expect(page.locator("#other-queues")).toContainText("Lane 1 · 11");
   await page.getByRole("button", {name: "Display"}).click();
   await page.getByRole("checkbox", {name: "Queue and priority"}).uncheck();
   await expect(page.locator("#queue-panel")).toBeHidden();
