@@ -16,7 +16,10 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
       source.height = 480;
       const context = source.getContext("2d");
       setInterval(() => context.fillRect(0, 0, source.width, source.height), 50);
-      return source.captureStream(20);
+      const capture = source.captureStream(20);
+      window.activeMockTrack = capture.getVideoTracks()[0];
+      window.activeMockTrack.getSettings = () => ({deviceId: constraints.video.deviceId?.exact || "local"});
+      return capture;
     };
   });
   await page.route("**/live-frame", route => route.fulfill({
@@ -25,6 +28,7 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
       "lane-2": {state: "estimate", count: 14},
     }, tracks: []},
   }));
+  page.on("dialog", dialog => dialog.accept());
   await page.setViewportSize({width: 1100, height: 720});
   await page.goto("/live.html");
   await expect(page.locator("video")).toHaveCSS("height", "720px");
@@ -38,7 +42,7 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   await expect(page.locator("#mark-step")).toContainText("Enter the measured");
   await page.getByRole("button", {name: "Undo point"}).click();
   await expect(page.locator("#mark-step")).toContainText("remaining upstream");
-  await overlay.click({position: {x: 300, y: 280}});
+  await page.getByRole("button", {name: "Redo point"}).click();
   await page.getByLabel("Lane width").fill("4");
   await page.getByLabel("Visible depth").fill("30");
   await page.getByLabel("Approach", {exact: true}).selectOption("North");
@@ -47,17 +51,17 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
     const layout = request.headers()["x-live-layout"];
     return layout && JSON.parse(decodeURIComponent(layout)).lanes.length === 2;
   });
-  for (const [x, y] of [[660, 245], [930, 245], [880, 160], [690, 160]]) {
+  for (const [x, y] of [[610, 245], [690, 245], [680, 160], [620, 160]]) {
     await overlay.click({position: {x, y}});
   }
   await page.getByLabel("Lane width").fill("4");
   await page.getByLabel("Visible depth").fill("30");
   await page.getByLabel("Approach", {exact: true}).selectOption("North");
-  await page.getByRole("button", {name: "Done"}).click();
+  await page.getByRole("button", {name: "Save layout"}).click();
   await submitted;
   await expect(page.locator("#queue")).toHaveText("14");
   await expect(page.locator("#priority")).toContainText("recommend North");
-  await page.getByRole("button", {name: "Phases", exact: true}).click();
+  await page.getByRole("button", {name: "Intersection", exact: true}).click();
   await expect(page.locator("#approach-counts")).toHaveText("North · 25");
   await page.getByLabel("Pedestrian crossing request").check();
   await page.getByRole("button", {name: "Preview cycle"}).click();
@@ -70,6 +74,25 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
     "61 s · All red · Separation (2 s)",
   ]);
   await expect(page.locator("#other-queues")).toContainText("Lane 1 · 11");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", {name: "Lane 2 · 14 vehicles"}).click();
+  await expect(page.locator("#inspect-count")).toHaveText("14 vehicles");
+  await expect(page.locator("#inspect-reason")).toContainText("eligible");
+  await page.getByRole("button", {name: "Review", exact: true}).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", {name: "Export JSON"}).click();
+  expect((await download).suggestedFilename()).toBe("traffic-session.json");
+  await page.locator("#review-events button").first().click();
+  await expect(page.locator("#review-frame")).toBeVisible();
+  await page.getByRole("button", {name: "Return live"}).click();
+  await expect(page.locator("#review-frame")).toBeHidden();
+  await page.route("**/live-frame", route => route.abort());
+  await expect(page.locator("#paused")).toBeVisible({timeout: 6500});
+  await expect(page.locator("#freshness")).toContainText("Analysis stale");
+  await page.evaluate(() => window.activeMockTrack.dispatchEvent(new Event("ended")));
+  await expect(page.locator("#health")).toHaveText("Reconnecting");
+  await expect(page.locator("#health")).toHaveText("Poor");
+  await expect(page.getByRole("button", {name: /Lane 2 · Uncertain/})).toBeVisible();
   await page.getByRole("button", {name: "Display"}).click();
   await page.getByRole("checkbox", {name: "Queue and priority"}).uncheck();
   await expect(page.locator("#queue-panel")).toBeHidden();
@@ -82,4 +105,22 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   await expect(page.locator("#queue")).toHaveText("Uncertain");
   await page.getByRole("button", {name: "Stop camera"}).click();
   await expect(page.getByRole("heading", {name: "Start the live feed"})).toBeVisible();
+});
+
+
+test.describe("touch monitor", () => {
+  test.use({hasTouch: true, isMobile: true});
+  test("permission denial is visible in portrait and landscape", async ({page}) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => { throw new DOMException("Denied", "NotAllowedError"); };
+  });
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto("/live.html");
+  await page.getByRole("button", {name: "Start monitoring"}).tap();
+  await expect(page.locator("#view-error")).toContainText("Camera access is off");
+  await expect(page.locator("#health")).toHaveText("Offline");
+  await page.setViewportSize({width: 844, height: 390});
+  await expect(page.locator("video")).toHaveCSS("height", "390px");
+  await expect(page.locator("#monitor-toggle")).toBeInViewport();
+});
 });

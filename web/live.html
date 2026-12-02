@@ -7,15 +7,22 @@
 <link rel="stylesheet" href="live.css">
 <script src="priority.js" defer></script>
 <script src="live.js" defer></script>
+<script src="live-evidence.js" defer></script>
 </head>
 <body>
 <main id="monitor" class="stage">
   <video id="camera" autoplay playsinline muted></video>
+  <canvas id="disconnected-frame" aria-hidden="true" hidden></canvas>
+  <img id="review-frame" alt="Recorded evidence frame" hidden>
   <canvas id="overlay" tabindex="0" aria-label="Lane calibration. Move the marker with arrow keys and press Enter to place it." hidden></canvas>
-  <header class="identity panel">
-    <h1>Intersection Monitor</h1>
-    <p id="status" role="status">Camera off</p>
+  <header class="status-row" aria-label="Monitor status">
+    <button id="source-pill" class="panel" type="button"><span class="status-dot"></span><span id="source-name">Camera off</span></button>
+    <span id="health" class="panel" role="status">Offline</span>
+    <span id="freshness" class="panel">Analysis idle</span>
   </header>
+  <p id="paused" class="panel" role="alert" hidden>Video live · Analysis paused</p>
+  <p id="status" class="sr-only" role="status">Camera off</p>
+  <div id="lane-labels" aria-label="Inspect lanes"></div>
   <section id="welcome">
     <h2>Start the live feed</h2>
     <p>Use a fixed camera view to mark a lane and monitor its queue.</p>
@@ -25,18 +32,55 @@
     <span class="label" id="queue-label">Lane queue</span>
     <strong id="queue">Uncertain</strong>
     <ul id="other-queues" aria-label="Other lane queues" hidden></ul>
+    <p id="total-queue"></p>
     <p id="priority" aria-live="polite">Simulation only · awaiting evidence.</p>
   </section>
   <div class="controls" aria-label="Monitor controls">
-    <button id="start" class="primary" type="button">Start camera</button>
-    <button id="stop" type="button" hidden disabled>Stop camera</button>
-    <button id="source" type="button" aria-expanded="false" aria-controls="camera-settings">Source</button>
-    <button id="calibrate" type="button" aria-expanded="false" aria-controls="setup">Calibrate</button>
-    <button id="phases" type="button" aria-expanded="false" aria-controls="phase-settings">Phases</button>
-    <button id="display" type="button" aria-expanded="false" aria-controls="view-settings">Display</button>
-    <button id="fullscreen" type="button" hidden>Fullscreen</button>
-    <a href="/">Recordings</a>
+    <button id="start" aria-label="Start camera" class="primary" type="button">Start camera</button>
+    <button id="stop" aria-label="Stop camera" type="button" hidden disabled>Stop camera</button>
+    <button id="source" aria-label="Source" data-symbol="◉" title="Camera source" type="button" aria-expanded="false" aria-controls="camera-settings">Source</button>
+    <button id="calibrate" aria-label="Calibrate" data-symbol="⌖" title="Calibrate (C)" type="button" aria-expanded="false" aria-controls="setup">Calibrate</button>
+    <button id="display" aria-label="Display" data-symbol="◫" title="Overlays (O)" type="button" aria-expanded="false" aria-controls="view-settings">Display</button>
+    <button id="fullscreen" aria-label="Fullscreen" data-symbol="⛶" title="Fullscreen (F)" type="button" hidden>Fullscreen</button>
+    <button id="pair" aria-label="Phone" data-symbol="▣" title="Phone camera" type="button" aria-controls="pair-settings" aria-expanded="false">Phone</button>
+    <button id="settings" aria-label="Settings" data-symbol="⚙" title="Settings" type="button" aria-controls="monitor-settings" aria-expanded="false">Settings</button>
   </div>
+  <button id="monitor-toggle" type="button">Start monitoring</button>
+  <button id="restore" type="button" hidden>Restore controls</button>
+  <button id="expand-controls" type="button" hidden>Controls</button>
+  <nav class="dock" aria-label="Analysis">
+    <button id="phases" type="button" aria-expanded="false" aria-controls="phase-settings">Intersection</button>
+    <button id="review" type="button" aria-expanded="false" aria-controls="review-settings">Review</button>
+  </nav>
+  <section id="pair-settings" class="drawer panel" hidden>
+    <h2>Phone camera</h2><p>On Mac, connect a nearby iPhone through Continuity Camera and select it as the video input.</p>
+    <button id="pair-source" type="button">Choose video input</button>
+    <a href="https://support.apple.com/en-au/102546" target="_blank" rel="noopener noreferrer">Continuity Camera setup</a>
+  </section>
+  <section id="monitor-settings" class="drawer panel" hidden>
+    <h2>Monitor settings</h2>
+    <label>Freshness limit (seconds) <input id="fresh-limit" type="number" min="1" max="10" value="2.5" step=".5"></label>
+    <p id="model-version">Model checkpoint appears after analysis.</p>
+    <p>Distance units · metres</p>
+    <a href="/">Recording workspace</a>
+  </section>
+  <section id="lane-inspector" class="drawer panel" hidden>
+    <h2 id="inspect-title">Lane evidence</h2>
+    <strong id="inspect-count"></strong>
+    <p id="inspect-evidence"></p>
+    <label>Threshold <output id="inspect-value"></output><input id="inspect-threshold" type="range" min="1" max="100" list="threshold-ticks"></label>
+    <datalist id="threshold-ticks"><option value="1"><option value="10"><option value="25"><option value="50"><option value="100"></datalist>
+    <button id="apply-threshold" type="button">Apply threshold</button>
+    <h3>Last 60 seconds</h3><canvas id="sparkline" width="300" height="64" aria-label="Recent lane queue trend"></canvas>
+    <p id="inspect-reason"></p>
+  </section>
+  <section id="review-settings" class="drawer panel" hidden>
+    <h2>Session review</h2>
+    <label>Evidence replay <input id="review-seek" type="range" min="0" max="0" value="0" disabled></label>
+    <p id="review-position">Waiting for results.</p>
+    <div class="row"><button id="review-live" type="button">Return live</button><button id="export-json" type="button">Export JSON</button><button id="export-csv" type="button">Export CSV</button></div>
+    <ol id="review-events" aria-label="Queue events"></ol>
+  </section>
   <section id="camera-settings" class="drawer panel" aria-labelledby="source-title" hidden>
     <h2 id="source-title">Camera source</h2>
     <label for="camera-device">Video input</label>
@@ -57,6 +101,7 @@
     </div>
     <p id="mark-step" aria-live="polite"></p>
     <div class="row">
+      <button id="redo" type="button" disabled>Redo point</button>
       <button id="undo" type="button" disabled>Undo point</button>
       <button id="reset" type="button" disabled>Clear points</button>
     </div>
@@ -69,10 +114,13 @@
       <label>Visible depth (m)<input id="depth" type="number" min="5" max="150" step="0.1" required></label>
       <label>Priority threshold (vehicles)<input id="threshold" type="number" min="1" step="1" value="10"></label>
     </div>
-    <button id="done" type="button">Done</button>
+    <label>Lane name <input id="lane-name" maxlength="32" placeholder="Lane name"></label>
+    <div class="row"><button id="done" type="button">Save layout</button><button id="cancel-layout" type="button">Cancel</button></div>
+    <p id="layout-feedback" role="status"></p>
   </section>
   <section id="phase-settings" class="drawer panel" aria-labelledby="phase-title" hidden>
     <h2 id="phase-title">Intersection simulation</h2>
+    <ul id="coverage-list" aria-label="Approach coverage"></ul>
     <p id="approach-counts">Waiting for fresh queue evidence.</p>
     <label><input id="walk-call" type="checkbox"> Pedestrian crossing request</label>
     <label>Crossing length (m) <input id="walk-length" type="number" min="1" max="100" value="14"></label>
@@ -83,7 +131,11 @@
   <section id="view-settings" class="drawer panel" aria-labelledby="display-title" hidden>
     <h2 id="display-title">Display</h2>
     <label><input id="show-tracks" type="checkbox" checked> Vehicle tracks</label>
-    <label><input id="show-lane" type="checkbox" checked> Lane and stop line</label>
+    <label><input id="show-lane" type="checkbox" checked> Lane boundaries</label>
+    <label><input id="show-ids" type="checkbox" checked> Track IDs</label>
+    <label><input id="show-stop" type="checkbox" checked> Stop lines</label>
+    <label><input id="show-tail" type="checkbox" checked> Queue tails</label>
+    <label><input id="show-labels" type="checkbox" checked> Lane labels</label>
     <label><input id="show-queue" type="checkbox" checked> Queue and priority</label>
   </section>
   <p id="view-error" class="panel" role="alert" hidden></p>

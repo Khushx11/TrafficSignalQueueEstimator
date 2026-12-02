@@ -101,4 +101,5 @@ class LiveCamera:
             self.history = current
             self.last = now
             states = self.estimator.update(now, observations)
-            return {**(states["lane"] if legacy else {"lanes": states}), "tracks": overlays}
+            return {"inference_ms": round((monotonic() - now) * 1000), "model": self.weights.name,
+                    **(states["lane"] if legacy else {"lanes": states}), "tracks": overlays}

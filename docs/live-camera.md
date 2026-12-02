@@ -1,21 +1,21 @@
-# Live camera prototype
+# Live intersection monitor
 
-With the repository's Python environment and YOLO checkpoint available, start the app from the repository root.
+Run the workspace from the project root with the Python environment and a local YOLO checkpoint.
 
 ```bash
 .venv/bin/python scripts/serve.py --weights data/local/yolo11n.pt
 ```
 
-Open http://127.0.0.1:8000/live.html on the computer running the server. Start the camera and grant browser permission. Use a fixed view. Open **Calibrate** and click the two stop-line ends, then the two upstream corners in perimeter order. Enter the measured width and visible depth of the lane and choose a vehicle-count threshold. Select **Add lane** to calibrate another lane and use the lane selector to edit existing lanes. Vehicles whose ground point falls in overlapping lane polygons are excluded from both counts. Each lane has its own threshold. Assign lanes to a named approach when they share an entry direction. The **Phases** drawer sums the configured lane counts by approach. An approach can receive simulated priority when every configured lane has a count estimate and at least one lane has sustained its own threshold. Use **Display** to show or hide overlays. **Fullscreen** is available where the browser supports it. You can also focus the calibration canvas, move its marker with the arrow keys and press Enter to place a point.
+Open [the local monitor](http://127.0.0.1:8000/live.html). For an iPhone feed, enable [Continuity Camera](https://support.apple.com/en-au/102546), keep the phone locked and nearby or connect it over USB, then choose it under **Source**. The selector also lists USB webcams and other browser-visible video inputs. Continuity handles the connection between the iPhone and the Mac. The inference server listens on loopback.
 
-The page sends sampled JPEG frames to the local process, which runs vehicle detection, ByteTrack and the existing queue estimator. The live endpoint does not persist frames. Only a count estimate at or above the threshold for at least 1.5 seconds can trigger the simulated recommendation. A lower bound or uncertain count withholds priority. A stale result expires.
+## Interaction specification
 
-The prototype handles up to eight lanes in one local camera view. It provides simulation advice only. Standalone phone streaming, movement conflict modelling and real-world queue accuracy are separate milestones. Replay benchmarking remains available through the main workspace.
+- **Status and controls.** The video covers the viewport. The top row keeps camera identity, health, model processing delay and result age visible. The feed click collapses controls. The desktop rail is on the left, touch landscape moves it to the right, and portrait places it above the bottom dock. Escape closes drawers. Space starts or stops monitoring, F opens fullscreen, C opens calibration and O opens display settings. Interactive controls keep their standard keyboard behaviour.
+- **Calibration.** Open **Calibrate** and mark the stop-line ends, then the two upstream corners in perimeter order. Calibration fits the entire source frame to expose every corner. Use the canvas with touch, a pointer or arrow keys and Enter. Enter measured dimensions, a lane name, a threshold and an optional approach. Undo and redo work on the current lane's points. Save up to eight lanes per camera in this browser. Changing sources restores that camera's saved layout if available. Frames and exports use normalized geometry.
+- **Inspection.** Tap a lane label to see the count state, calibration dimensions, evidence track IDs, the threshold and recent history. The tail band follows the last visible queued track. The count remains uncertain when evidence cannot support an estimate. The inspector explains lower bounds, insufficient evidence and thresholds. The estimate score is a heuristic.
+- **Intersection.** Configured approaches aggregate their lanes. Unmapped compass approaches show no camera coverage. A simulated priority request requires fresh estimates for each configured lane of an approach and at least one lane meeting its threshold for 1.5 seconds. Preview a cycle with optional manually requested pedestrian walk and clearance, followed by one vehicle approach per phase. The durations are illustrative.
+- **Review.** The browser retains up to 180 sampled evidence images in memory during the page session, at approximately one per second while results arrive. The scrubber and event list select an evidence image. CSV and JSON export count evidence with camera and lane IDs, timestamps, count state, threshold and checkpoint name. The server does not persist the uploaded live frames.
 
-## Use an iPhone as the camera on Mac
+## Verification and scope
 
-Enable [Continuity Camera](https://support.apple.com/en-au/102546) on a compatible iPhone and Mac signed in to the same Apple Account. Keep the phone nearby, locked and mounted securely, or connect by USB and trust the Mac if prompted.
-
-Open the monitor on the Mac, allow browser access to a camera, then open **Source**. Refresh the list if needed, choose the iPhone video input and select **Use camera**. Confirm the view and recalibrate the lane after changing cameras. The same selector works for other video inputs exposed by the operating system, including USB webcams. The inference server remains on the Mac's loopback address.
-
-Select **Preview cycle** to generate a simulation snapshot from fresh queue results. A manual crossing request adds an exclusive walk and clearance ahead of vehicle service. Vehicle approaches run one at a time with amber and all-red separation. Timing is illustrative and the preview has no signal controller integration.
+Run `npm test -- live.spec.js priority.spec.js` for the browser workflows and `python3 -m unittest discover -s tests` for the estimator tests. Browser tests use simulated inputs. Pairing through Continuity Camera requires actual Apple hardware. The app implements a simulated cycle preview and requires real intersection data to establish field counting accuracy.

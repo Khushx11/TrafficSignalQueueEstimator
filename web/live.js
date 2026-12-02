@@ -5,15 +5,34 @@ const video = byId("camera");
 const overlay = byId("overlay");
 const image = document.createElement("canvas");
 const points = [];
+const redoPoints = [];
+let cameraKey = "", cameraName = "", cameraState = "offline", reconnectTimer;
+let lastResult = 0, lastLatency = null;
+let latestStates = {};
+const freshnessLimit = () => Math.max(1, Math.min(10, byId("fresh-limit").valueAsNumber || 2.5)) * 1000;
+const layoutKey = () => `traffic-monitor-layout-v1:${cameraKey}`;
+
+function savedLayout() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(layoutKey()));
+    return Array.isArray(saved) && saved.length ? saved : [null];
+  } catch { return [null]; }
+}
+
+function restoreLayout() {
+  lanes.splice(0, lanes.length, ...savedLayout());
+  loadLane(0);
+}
+
 const lanes = [null];
 let activeLane = 0;
 const laneId = index => `lane-${index + 1}`;
-const laneLabel = index => `Lane ${index + 1}`;
+const laneLabel = index => (index === activeLane ? byId("lane-name").value.trim() : lanes[index]?.name) || `Lane ${index + 1}`;
 
 function currentLane() {
   return {id: laneId(activeLane), points: [...points],
     width: byId("width").valueAsNumber, depth: byId("depth").valueAsNumber,
-    threshold: byId("threshold").valueAsNumber, approach: byId("approach").value};
+    name: byId("lane-name").value.trim(), threshold: byId("threshold").valueAsNumber, approach: byId("approach").value};
 }
 
 function ready(lane) {
@@ -33,6 +52,8 @@ function loadLane(index) {
   for (const field of ["width", "depth", "threshold"]) {
     byId(field).value = Number.isFinite(lane?.[field]) ? lane[field] : field === "threshold" ? 10 : "";
   }
+  redoPoints.length = 0;
+  byId("lane-name").value = lane?.name || "";
   byId("approach").value = lane?.approach || "";
   const selector = byId("lane-select");
   selector.replaceChildren(...lanes.map((_, i) => new Option(laneLabel(i), String(i))));
@@ -60,6 +81,7 @@ function refreshCalibration() {
   byId("add-lane").disabled = !stream || lanes.length >= 8 || !ready(currentLane());
   byId("remove-lane").disabled = lanes.length === 1;
   byId("queue-label").textContent = lanes.length === 1 ? "Lane queue" : `${laneLabel(activeLane)} queue`;
+  byId("redo").disabled = !redoPoints.length;
   byId("undo").disabled = byId("reset").disabled = points.length === 0;
   const marking = !!stream && !byId("setup").hidden && points.length < 4;
   monitor.classList.toggle("calibrating", !!stream && !byId("setup").hidden);
@@ -86,12 +108,15 @@ function invalidate() {
   request?.abort();
   tracks = [];
   frameTime = -1;
-  freshAt = 0;
+  freshAt = lastResult = 0;
+  latestStates = {};
   aboveSince.clear();
   clearApproaches();
   clearCycle();
   byId("other-queues").hidden = true;
+  renderInspector();
   byId("queue").textContent = "Uncertain";
+  byId("total-queue").textContent = "";
   byId("priority").textContent = "Simulation only · awaiting evidence.";
   draw();
 }
@@ -112,7 +137,52 @@ function draw() {
   const {w, h, x, y} = view();
   ctx.strokeStyle = "#7eedcb";
   ctx.lineWidth = 2;
-  if (byId("show-tracks").checked) for (const {box: [l, t, r, b]} of tracks) ctx.strokeRect(x + l*w, y + t*h, (r-l)*w, (b-t)*h);
+  for (const {id, box: [l, t, r, b]} of tracks) {
+    if (byId("show-tracks").checked) {
+      ctx.beginPath();
+      ctx.roundRect(x + l*w, y + t*h, (r-l)*w, (b-t)*h, 4);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#111a23";
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+    }
+    if (byId("show-ids").checked) {
+      const left = x + l*w, top = y + t*h;
+      ctx.fillStyle = "#111a23";
+      ctx.fillRect(left, top - 17, 46, 17);
+      ctx.fillStyle = "#fff";
+      ctx.font = "12px system-ui";
+      ctx.fillText(`#${id}`, left + 4, top - 4);
+    }
+  }
+  if (loupePoint && monitor.classList.contains("calibrating") && video.readyState >= 2) {
+    const [px, py] = loupePoint;
+    const u = (px - x) / w, v = (py - y) / h;
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (u >= 0 && u <= 1 && v >= 0 && v <= 1) {
+      const cx = Math.max(44, Math.min(overlay.width - 44, px));
+      const cy = py > 122 ? py - 70 : py + 70;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, 41, 0, Math.PI * 2);
+      ctx.clip();
+      const sw = Math.min(44, vw), sh = Math.min(44, vh);
+      ctx.drawImage(video, Math.max(0, Math.min(vw - sw, u*vw - sw/2)),
+        Math.max(0, Math.min(vh - sh, v*vh - sh/2)), sw, sh, cx - 41, cy - 41, 82, 82);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#fff";
+      ctx.beginPath();
+      ctx.moveTo(cx - 9, cy);
+      ctx.lineTo(cx + 9, cy);
+      ctx.moveTo(cx, cy - 9);
+      ctx.lineTo(cx, cy + 9);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+  ctx.strokeStyle = "#84baff";
   if (document.activeElement === overlay && w && h) {
     const mx = x + marker[0] * w, my = y + marker[1] * h;
     ctx.beginPath();
@@ -122,62 +192,100 @@ function draw() {
     ctx.lineTo(mx, my + 8);
     ctx.stroke();
   }
-  if (!byId("show-lane").checked && byId("setup").hidden) return;
+  if (!w || !h) { renderLaneLabels(); return; }
   laneLayouts().forEach((lane, index) => {
     if (lane?.points.length) drawLane(ctx, lane.points, {w, h, x, y}, index);
   });
+  renderLaneLabels();
 }
 
 function drawLane(ctx, points, {w, h, x, y}, index) {
-  ctx.strokeStyle = "#7eedcb";
-  ctx.lineWidth = index === activeLane ? 2 : 1;
-  points.forEach(([u, v]) => {
-    ctx.beginPath();
-    ctx.arc(x + u * w, y + v * h, 4, 0, 2 * Math.PI);
-    ctx.fillStyle = "#8ce5ca";
-    ctx.fill();
-  });
-  ctx.beginPath();
-  points.forEach(([u, v], i) => i ? ctx.lineTo(x + u*w, y + v*h) : ctx.moveTo(x + u*w, y + v*h));
-  if (points.length === 4) {
-    ctx.closePath();
-    const [u, v] = points.reduce(([a, b], [px, py]) => [a + px / 4, b + py / 4], [0, 0]);
-    ctx.font = "600 14px system-ui";
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = "#0b1117";
-    ctx.strokeText(laneLabel(index), x + u*w, y + v*h);
-    ctx.fillText(laneLabel(index), x + u*w, y + v*h);
-    ctx.strokeStyle = "#7eedcb";
+  const pixel = ([u, v]) => [x + u*w, y + v*h];
+  if (points.length === 4 && byId("show-tail").checked && freshAt) {
+    const tail = tailPoint(index);
+    if (tail) {
+      const [a, b] = points.slice(0, 2).map(pixel);
+      const [tx, ty] = pixel(tail);
+      const gradient = ctx.createLinearGradient((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, tx, ty);
+      gradient.addColorStop(0, "#ffbb574d");
+      gradient.addColorStop(1, "#ffbb5710");
+      ctx.beginPath();
+      ctx.moveTo(...a);
+      ctx.lineTo(...b);
+      ctx.lineTo(tx + (b[0] - a[0]) / 3, ty + (b[1] - a[1]) / 3);
+      ctx.lineTo(tx - (b[0] - a[0]) / 3, ty - (b[1] - a[1]) / 3);
+      ctx.closePath();
+      ctx.fillStyle = gradient;
+      ctx.fill();
+    }
   }
-  ctx.stroke();
-  if (points.length > 1) {
+  if (byId("show-lane").checked || monitor.classList.contains("calibrating")) {
+    ctx.beginPath();
+    points.map(pixel).forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+    if (points.length === 4) ctx.closePath();
+    ctx.strokeStyle = "#111a23";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.strokeStyle = index === inspectedLane ? "#84baff" : "#ffffffb3";
+    ctx.lineWidth = index === inspectedLane ? 2 : 1;
+    ctx.stroke();
+  }
+  if (points.length > 1 && (byId("show-stop").checked || monitor.classList.contains("calibrating"))) {
     ctx.strokeStyle = "#ffd277";
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(x + points[0][0]*w, y + points[0][1]*h);
-    ctx.lineTo(x + points[1][0]*w, y + points[1][1]*h);
+    ctx.moveTo(...pixel(points[0]));
+    ctx.lineTo(...pixel(points[1]));
     ctx.stroke();
   }
+  if (monitor.classList.contains("calibrating") && index === activeLane) points.map(pixel).forEach(([px, py], i) => {
+    ctx.fillStyle = "#122031";
+    ctx.beginPath();
+    ctx.arc(px, py, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.font = "600 12px system-ui";
+    ctx.fillText(String(i + 1), px - 3, py + 4);
+  });
 }
 
 function stop() {
+  clearTimeout(reconnectTimer);
+  cameraState = "offline";
+  byId("disconnected-frame").hidden = true;
+  cameraName = "";
   clearInterval(timer);
   stream?.getTracks().forEach(track => track.stop());
   stream = undefined;
   video.srcObject = null;
   resetLanes();
+  renderCoverage();
   byId("welcome").hidden = byId("start").hidden = false;
   overlay.hidden = byId("stop").hidden = true;
   byId("start").disabled = byId("welcome-start").disabled = false;
   byId("stop").disabled = true;
   byId("status").textContent = "Camera off.";
+  updateStatus();
+}
+
+function layoutTotalLabel(total, counts, configured) {
+  if (counts.length < configured || counts.some(result => result.state !== "estimate")) {
+    return total ? `Visible lanes · at least ${total} queued` : "Visible lanes · incomplete count";
+  }
+  return `Visible lanes · ${total} queued`;
 }
 
 function show(state) {
   const now = performance.now();
-  freshAt = now;
+  freshAt = lastResult = now;
+  lastLatency = state.inference_ms ?? null;
+  latestStates = state.lanes;
+  if (state.model) byId("model-version").textContent = `Model · ${state.model}`;
   tracks = state.tracks;
   const states = state.lanes;
+  const counts = Object.values(states);
+  const total = counts.reduce((sum, result) => sum + (result.count ?? 0), 0);
+  byId("total-queue").textContent = layoutTotalLabel(total, counts, lanes.length);
   const format = result => result?.count == null ? "Uncertain" :
     String(result.count) + (result.state === "lower_bound" ? "+" : "");
   byId("queue").textContent = format(states[laneId(activeLane)]);
@@ -215,19 +323,27 @@ function show(state) {
   byId("priority").textContent = candidate
     ? `Simulation only · recommend ${candidate.name} next.`
     : "Simulation only · no priority recommendation.";
-  byId("status").textContent = `Live · ${tracks.length} vehicle tracks in marked lanes`;
+  renderCoverage();
+  recordEvidence(state);
+  renderInspector();
+  updateStatus();
   draw();
 }
 
 async function sample() {
-  if (freshAt && performance.now() - freshAt > 2500) {
+  updateStatus();
+  if (freshAt && performance.now() - freshAt > freshnessLimit()) {
     freshAt = 0;
     aboveSince.clear();
     clearApproaches();
     byId("other-queues").hidden = true;
     tracks = [];
     byId("queue").textContent = "Uncertain";
-    byId("priority").textContent = "Simulation only · camera result expired.";
+    byId("total-queue").textContent = "";
+    byId("priority").textContent = "Withheld · analysis result expired.";
+    clearCycle();
+    renderCoverage();
+    renderInspector();
     draw();
   }
   if (!stream || request || video.readyState < 2) return;
@@ -245,14 +361,14 @@ async function sample() {
     image.getContext("2d").drawImage(video, 0, 0, image.width, image.height);
     const body = await new Promise(resolve => image.toBlob(resolve, "image/jpeg", 0.8));
     if (revision !== generation || !body) return;
+    const sentAt = performance.now();
     const response = await fetch("/live-frame", {method: "POST", body, signal: request.signal,
       headers: {"X-Live-Layout": encodeURIComponent(JSON.stringify({session, lanes: layouts}))}});
     if (!response.ok) throw new Error("Camera analysis failed. Check the lane marks and local server.");
     const state = await response.json();
-    if (revision === generation) show(state);
+    if (revision === generation && performance.now() - sentAt <= freshnessLimit()) show(state);
   } catch (error) {
     if (revision === generation) {
-      invalidate();
       byId("status").textContent = error.name === "AbortError" ? "Camera analysis timed out." : error.message;
     }
   } finally {
@@ -284,6 +400,8 @@ async function startCamera() {
   if (stream || starting) return;
   starting = true;
   byId("start").disabled = byId("welcome-start").disabled = byId("use-camera").disabled = true;
+  cameraState = "connecting";
+  updateStatus();
   try {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera access requires localhost or trusted HTTPS.");
     const selected = cameraDevice.value;
@@ -291,19 +409,47 @@ async function startCamera() {
     stream = await navigator.mediaDevices.getUserMedia({video: constraints, audio: false});
     session = crypto.randomUUID();
     video.srcObject = stream;
-    stream.getVideoTracks().forEach(track => track.addEventListener("ended", stop, {once: true}));
+    const track = stream.getVideoTracks()[0];
+    cameraKey = track.getSettings().deviceId || selected || "default";
+    cameraName = track.label || cameraDevice.selectedOptions[0]?.textContent || "Camera";
+    cameraState = "live";
+    restoreLayout();
+    track.addEventListener("ended", () => {
+      const frozen = byId("disconnected-frame");
+      if (video.readyState >= 2) {
+        frozen.width = video.videoWidth;
+        frozen.height = video.videoHeight;
+        frozen.getContext("2d").drawImage(video, 0, 0);
+      } else frozen.width = 0;
+      stop();
+      frozen.hidden = !frozen.width;
+      byId("welcome").hidden = !!frozen.width;
+      cameraState = "disconnected";
+      byId("status").textContent = "Camera disconnected · Reconnecting";
+      byId("view-error").textContent = "Camera disconnected · Reconnecting";
+      byId("view-error").hidden = false;
+      updateStatus();
+      reconnectTimer = setTimeout(startCamera, 1200);
+    }, {once: true});
+    byId("disconnected-frame").hidden = true;
     byId("welcome").hidden = byId("start").hidden = true;
     overlay.hidden = byId("stop").hidden = false;
     byId("stop").disabled = false;
     refreshCalibration();
+    renderCoverage();
     draw();
     byId("status").textContent = "Camera on · open Calibrate to mark a lane.";
     timer = setInterval(sample, 300);
-    const track = stream.getVideoTracks()[0];
+    updateStatus();
+    byId("view-error").hidden = true;
     await refreshCameras(track.getSettings().deviceId || selected);
   } catch (error) {
     stop();
-    byId("status").textContent = error.message;
+    const message = error.name === "NotAllowedError"
+      ? "Camera access is off. Enable it in browser settings, then retry." : error.message;
+    byId("status").textContent = message;
+    byId("view-error").textContent = message;
+    byId("view-error").hidden = false;
   } finally {
     starting = false;
     byId("use-camera").disabled = false;
@@ -317,15 +463,19 @@ byId("use-camera").addEventListener("click", () => {
   startCamera();
 });
 navigator.mediaDevices?.addEventListener("devicechange", () => refreshCameras());
-byId("stop").addEventListener("click", stop);
+byId("stop").addEventListener("click", () => {
+  if (stream && confirm("Stop monitoring this camera?")) stop();
+});
 byId("reset").addEventListener("click", () => { points.length = 0; invalidate(); });
-for (const id of ["width", "depth", "threshold", "approach"]) byId(id).addEventListener("input", invalidate);
-video.addEventListener("resize", resetLanes);
+for (const id of ["width", "depth", "threshold", "approach", "lane-name"]) byId(id).addEventListener("input", invalidate);
+video.addEventListener("resize", draw);
 function setDrawer(id) {
-  for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"], ["source", "camera-settings"], ["phases", "phase-settings"]]) {
+  for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"], ["source", "camera-settings"], ["phases", "phase-settings"], ["pair", "pair-settings"], ["settings", "monitor-settings"], ["review", "review-settings"]]) {
     byId(panel).hidden = id !== panel;
     byId(button).setAttribute("aria-expanded", String(id === panel));
   }
+  byId("lane-inspector").hidden = id !== "lane-inspector";
+  if (id !== "review-settings" && replayFrame) seekFrame(null);
   refreshCalibration();
   draw();
 }
@@ -334,6 +484,7 @@ function placePoint(u, v) {
   if (!stream || byId("setup").hidden || points.length === 4 || !video.videoWidth) return;
   if (u < 0 || u > 1 || v < 0 || v > 1) return;
   points.push([u, v]);
+  redoPoints.length = 0;
   invalidate();
   if (points.length === 4 && document.activeElement === overlay) byId("width").focus();
 }
@@ -350,7 +501,7 @@ byId("build-cycle").addEventListener("click", () => {
     status.textContent = "Enter a crossing length from 1 to 100 metres.";
     return;
   }
-  if (!liveApproaches.length || performance.now() - freshAt > 2500) {
+  if (!liveApproaches.length || performance.now() - freshAt > freshnessLimit()) {
     status.textContent = "Wait for a fresh result from a calibrated camera.";
     return;
   }
@@ -385,16 +536,45 @@ byId("remove-lane").addEventListener("click", () => {
   session = crypto.randomUUID();
 });
 byId("done").addEventListener("click", () => {
+  if (!laneLayouts().every(ready) || !stream) {
+    byId("layout-feedback").textContent = "Mark four points and enter dimensions for every lane before saving.";
+    return;
+  }
+  try { localStorage.setItem(layoutKey(), JSON.stringify(laneLayouts())); }
+  catch { byId("layout-feedback").textContent = "Browser storage is unavailable."; return; }
   setDrawer(null);
   byId("calibrate").focus();
 });
-byId("undo").addEventListener("click", () => { points.pop(); invalidate(); });
-for (const id of ["show-tracks", "show-lane"]) byId(id).addEventListener("change", draw);
+byId("undo").addEventListener("click", () => { redoPoints.push(points.pop()); invalidate(); });
+byId("redo").addEventListener("click", () => { points.push(redoPoints.pop()); invalidate(); });
+byId("cancel-layout").addEventListener("click", () => { restoreLayout(); setDrawer(null); });
+for (const id of ["show-tracks", "show-lane", "show-ids", "show-stop", "show-tail", "show-labels"]) byId(id).addEventListener("change", draw);
 byId("show-queue").addEventListener("change", event => { byId("queue-panel").hidden = !event.target.checked; });
 
-overlay.addEventListener("click", event => {
+let loupePoint = null;
+let markingPointer = null;
+overlay.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || points.length === 4) return;
+  markingPointer = event.pointerId;
+  overlay.setPointerCapture(event.pointerId);
+  loupePoint = [event.offsetX, event.offsetY];
+  draw();
+});
+overlay.addEventListener("pointermove", event => {
+  if (event.pointerId !== markingPointer) return;
+  loupePoint = [event.offsetX, event.offsetY];
+  draw();
+});
+overlay.addEventListener("pointerup", event => {
+  if (event.pointerId !== markingPointer) return;
+  markingPointer = loupePoint = null;
   const {w, h, x, y} = view();
   if (w && h) placePoint((event.offsetX - x) / w, (event.offsetY - y) / h);
+  draw();
+});
+overlay.addEventListener("pointercancel", () => {
+  markingPointer = loupePoint = null;
+  draw();
 });
 overlay.addEventListener("focus", draw);
 overlay.addEventListener("blur", draw);
@@ -411,11 +591,12 @@ overlay.addEventListener("keydown", event => {
 });
 
 const fullscreen = byId("fullscreen");
-fullscreen.hidden = !document.fullscreenEnabled;
+
 fullscreen.addEventListener("click", async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
-    else await monitor.requestFullscreen();
+    else if (document.fullscreenEnabled) await monitor.requestFullscreen();
+    else setFocusView(true);
     byId("view-error").hidden = true;
   } catch {
     byId("view-error").textContent = "Fullscreen is unavailable in this browser window.";
@@ -424,6 +605,7 @@ fullscreen.addEventListener("click", async () => {
 });
 document.addEventListener("fullscreenchange", () => {
   fullscreen.textContent = document.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
+  setFocusView(!!document.fullscreenElement);
   draw();
 });
 window.addEventListener("resize", draw);

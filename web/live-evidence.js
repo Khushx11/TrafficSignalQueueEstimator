@@ -1,0 +1,288 @@
+"use strict";
+
+let inspectedLane = -1;
+const laneButtons = new Map();
+const samples = [];
+const events = [];
+const previous = new Map();
+let replayFrame = null;
+
+function updateStatus() {
+  const age = lastResult ? (performance.now() - lastResult) / 1000 : null;
+  const stale = age !== null && age * 1000 > freshnessLimit();
+  const paused = cameraState === "live" && (stale || (lastResult === 0 && laneLayouts().some(ready)));
+  const state = {
+    offline: ["Offline", ""],
+    connecting: ["Connecting", "warn"],
+    disconnected: ["Reconnecting", "bad"],
+    live: paused ? ["Poor", "warn"] : age === null ? ["Video live", "good"] :
+      lastLatency > 500 ? ["Fair", "warn"] : ["Excellent", "good"],
+  }[cameraState];
+  monitor.dataset.camera = cameraState;
+  byId("source-name").textContent = cameraName || "Camera off";
+  const health = byId("health");
+  if (health.textContent !== state[0]) health.textContent = state[0];
+  health.dataset.tone = state[1];
+  byId("freshness").textContent = stale ? `Analysis stale · ${age.toFixed(1)} s` :
+    age === null ? "Analysis idle" :
+    `${lastLatency === null ? "Delay unavailable" : lastLatency + " ms"} · ${age.toFixed(1)} s ago`;
+  byId("freshness").dataset.tone = stale ? "warn" : "";
+  byId("paused").hidden = !paused;
+  byId("monitor-toggle").textContent = stream ? "Stop monitoring" : "Start monitoring";
+  byId("monitor-toggle").dataset.active = String(!!stream);
+  byId("monitor-toggle").disabled = cameraState === "connecting";
+}
+
+function displayCount(result) {
+  if (lastResult && !freshAt) return `Stale · ${((performance.now() - lastResult) / 1000).toFixed(1)} s`;
+  if (result?.state === "lower_bound") return `${result.count}+ vehicles · beyond view`;
+  if (result?.count == null) return "Uncertain · insufficient evidence";
+  return result.count ? `${result.count} ${result.count === 1 ? "vehicle" : "vehicles"}` : "No vehicles";
+}
+
+function tailPoint(index) {
+  const ids = latestStates[laneId(index)]?.visible_ids;
+  if (!ids?.length) return null;
+  const track = tracks.find(item => item.lane === laneId(index) && item.id === ids.at(-1));
+  return track ? [(track.box[0] + track.box[2]) / 2, track.box[3]] : null;
+}
+
+function renderLaneLabels() {
+  const root = byId("lane-labels");
+  root.hidden = !stream || !byId("show-labels").checked;
+  const {w, h, x, y} = view();
+  const active = new Set();
+  laneLayouts().forEach((lane, index) => {
+    if (lane?.points.length !== 4 || !w || !h) return;
+    active.add(index);
+    let button = laneButtons.get(index);
+    if (!button) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.addEventListener("click", () => inspectLane(index));
+      button.addEventListener("contextmenu", event => { event.preventDefault(); inspectLane(index); });
+      root.append(button);
+      laneButtons.set(index, button);
+    }
+    const anchor = tailPoint(index) || lane.points.slice(0, 2)
+      .reduce(([a, b], [u, v]) => [a + u / 2, b + v / 2], [0, 0]);
+    button.style.left = `${Math.max(86, Math.min(root.clientWidth - 86, x + anchor[0] * w))}px`;
+    button.style.top = `${Math.max(100, Math.min(root.clientHeight - 76, y + anchor[1] * h))}px`;
+    const result = latestStates[lane.id];
+    button.textContent = `${laneLabel(index)} · ${displayCount(result)}`;
+    button.dataset.tone = result?.state === "estimate" && freshAt ? "" : "warn";
+    button.setAttribute("aria-pressed", String(index === inspectedLane && !byId("lane-inspector").hidden));
+  });
+  for (const [index, button] of laneButtons) {
+    if (!active.has(index)) { button.remove(); laneButtons.delete(index); }
+  }
+}
+
+function inspectLane(index) {
+  inspectedLane = index;
+  byId("inspect-threshold").value = laneLayouts()[index]?.threshold || 10;
+  byId("inspect-value").value = byId("inspect-threshold").value;
+  setDrawer("lane-inspector");
+  renderInspector();
+}
+
+function renderInspector() {
+  if (byId("lane-inspector").hidden || inspectedLane < 0) return;
+  const lane = laneLayouts()[inspectedLane];
+  if (!lane) { setDrawer(null); return; }
+  const result = latestStates[lane.id];
+  const ids = freshAt ? result?.visible_ids ?? [] : [];
+  byId("inspect-title").textContent = laneLabel(inspectedLane);
+  byId("inspect-count").textContent = displayCount(result);
+  const score = freshAt && result?.state === "estimate" && Number.isFinite(result.confidence)
+    ? ` · heuristic confidence ${Math.round(result.confidence * 100)}%` : "";
+  const age = freshAt ? ` · updated ${((performance.now() - freshAt) / 1000).toFixed(1)} s ago` : "";
+  byId("inspect-evidence").textContent = `${lane.width || "—"} m wide · ${lane.depth || "—"} m visible · ${ids.length ? "Queued tracks " + ids.map(id => "#" + id).join(", ") : "No verified queue tracks"}${score}${age}`;
+  const group = liveApproaches.find(item => item.name === (lane.approach || laneLabel(inspectedLane)));
+  byId("inspect-reason").textContent = !freshAt ? "Withheld · waiting for fresh analysis." :
+    result?.state === "lower_bound" ? "Withheld · the queue extends beyond the calibrated view." :
+    result?.state !== "estimate" ? "Withheld · evidence is insufficient for a count." :
+    group?.incomplete ? "Withheld · another lane in this approach has incomplete evidence." :
+    group?.priorityEligible ? "Approach eligible for simulated priority. Check Intersection for phase order." :
+    result.count >= lane.threshold ? "Withheld · the queue has not sustained its threshold for 1.5 seconds." :
+    "Withheld · the count is below the lane threshold.";
+  const canvas = byId("sparkline");
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const end = Date.now();
+  const rows = samples.filter(frame => frame.camera === cameraKey && frame.time >= end - 60000)
+    .flatMap(frame => frame.rows.filter(row => row.lane === lane.id));
+  const max = Math.max(lane.threshold || 1, ...rows.map(row => row.count ?? 0));
+  const px = time => ((time - end + 60000) / 60000) * canvas.width;
+  const py = count => canvas.height - 4 - count / max * (canvas.height - 8);
+  ctx.beginPath();
+  ctx.strokeStyle = "#ffd277";
+  ctx.moveTo(0, py(lane.threshold || 1));
+  ctx.lineTo(canvas.width, py(lane.threshold || 1));
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.strokeStyle = "#84baff";
+  let connected = false;
+  for (const row of rows) {
+    if (row.count === null || row.state !== "estimate") { connected = false; continue; }
+    if (connected) ctx.lineTo(px(row.time), py(row.count));
+    else ctx.moveTo(px(row.time), py(row.count));
+    connected = true;
+  }
+  ctx.stroke();
+}
+
+function renderCoverage() {
+  const root = byId("coverage-list");
+  root.replaceChildren(...["North", "East", "South", "West"].map(name => {
+    const row = document.createElement("li");
+    const assigned = laneLayouts().filter(lane => lane?.approach === name && ready(lane));
+    const group = liveApproaches.find(item => item.name === name);
+    row.textContent = !assigned.length ? `${name} · No camera coverage` :
+      `${name} · ${assigned.length} lane${assigned.length === 1 ? "" : "s"} · ${group && !group.incomplete ? "Count available" : "Incomplete evidence"}`;
+    row.classList.toggle("uncovered", !assigned.length);
+    return row;
+  }));
+}
+
+function recordEvidence(state) {
+  const time = Date.now();
+  const last = samples.at(-1);
+  if (last && last.camera === cameraKey && time - last.time < 850) return;
+  const rows = laneLayouts().filter(ready).map(lane => {
+    const result = state.lanes[lane.id];
+    return {time, timestamp: new Date(time).toISOString(), camera: cameraKey, lane: lane.id,
+      label: lane.name || lane.id, state: result?.state || "uncertain", count: result?.count ?? null,
+      threshold: lane.threshold, model: state.model ?? null};
+  });
+  const frame = {time, camera: cameraKey, rows, preview: image.toDataURL("image/jpeg", .45)};
+  samples.push(frame);
+  if (samples.length > 180) {
+    samples.shift();
+    while (events.length && events[0].frame.time < samples[0].time) events.shift();
+  }
+  for (const row of rows) {
+    const key = `${cameraKey}:${row.lane}`;
+    const prior = previous.get(key);
+    previous.set(key, row);
+    const message = row.state === "uncertain" && prior?.state !== "uncertain" ? "became uncertain" :
+      row.state === "lower_bound" && prior?.state !== "lower_bound" ? "queue extends beyond view" :
+      row.state === "estimate" && row.count >= row.threshold &&
+        (prior?.state !== "estimate" || prior.count < row.threshold) ? "crossed the threshold" :
+      prior?.state === "estimate" && row.state === "estimate" && row.count < prior.count ? "queue count fell" : "";
+    if (message) events.push({frame, label: `${row.label} · ${message}`});
+  }
+  if (!byId("review-settings").hidden && !replayFrame) renderReview();
+}
+
+function renderReview() {
+  const slider = byId("review-seek");
+  slider.disabled = !samples.length;
+  slider.max = Math.max(0, samples.length - 1);
+  slider.value = replayFrame ? Math.max(0, samples.indexOf(replayFrame)) : slider.max;
+  byId("review-position").textContent = replayFrame
+    ? `${new Date(replayFrame.time).toLocaleTimeString()} · ${replayFrame.rows.map(row => `${row.label}: ${row.count ?? "uncertain"}`).join(" / ")}`
+    : samples.length ? "Live · scrub to inspect an evidence frame." : "Waiting for results.";
+  byId("review-events").replaceChildren(...events.slice(-30).reverse().map(event => {
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = `${new Date(event.frame.time).toLocaleTimeString()} · ${event.label}`;
+    button.addEventListener("click", () => seekFrame(event.frame));
+    li.append(button);
+    return li;
+  }));
+}
+
+function seekFrame(frame) {
+  replayFrame = frame;
+  const preview = byId("review-frame");
+  preview.hidden = !frame;
+  if (frame) preview.src = frame.preview;
+  else preview.removeAttribute("src");
+  monitor.classList.toggle("reviewing", !!frame);
+  renderReview();
+}
+
+function exportRows(format) {
+  const rows = samples.flatMap(frame => frame.rows);
+  if (!rows.length) { byId("review-position").textContent = "There are no results to export."; return; }
+  const fields = ["timestamp", "camera", "lane", "label", "state", "count", "threshold", "model"];
+  const quote = value => {
+    const string = String(value ?? "");
+    return '"' + (/^[=+@\-\t\r]/.test(string) ? "'" : "") + string.replaceAll('"', '""') + '"';
+  };
+  const data = format === "csv" ? [fields.join(","), ...rows.map(row => fields.map(field => quote(row[field])).join(","))].join("\r\n")
+    : JSON.stringify(rows, null, 2);
+  const link = document.createElement("a");
+  link.download = `traffic-session.${format}`;
+  link.href = URL.createObjectURL(new Blob([data], {type: format === "csv" ? "text/csv" : "application/json"}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+function setFocusView(enabled) {
+  monitor.classList.toggle("focus-view", enabled);
+  byId("restore").hidden = !enabled;
+}
+
+function collapseChrome(enabled) {
+  monitor.classList.toggle("chrome-hidden", enabled);
+  byId("expand-controls").hidden = !enabled;
+}
+
+byId("source-pill").addEventListener("click", () => byId("source").click());
+byId("monitor-toggle").addEventListener("click", () => byId(stream ? "stop" : "start").click());
+byId("pair").addEventListener("click", () => setDrawer(byId("pair-settings").hidden ? "pair-settings" : null));
+byId("pair-source").addEventListener("click", () => byId("source").click());
+byId("settings").addEventListener("click", () => setDrawer(byId("monitor-settings").hidden ? "monitor-settings" : null));
+byId("review").addEventListener("click", () => {
+  const open = byId("review-settings").hidden;
+  setDrawer(open ? "review-settings" : null);
+  renderReview();
+});
+byId("review-seek").addEventListener("input", event => seekFrame(samples[Number(event.target.value)]));
+byId("review-live").addEventListener("click", () => seekFrame(null));
+for (const format of ["json", "csv"]) byId("export-" + format).addEventListener("click", () => exportRows(format));
+byId("inspect-threshold").addEventListener("input", event => { byId("inspect-value").value = event.target.value; });
+byId("apply-threshold").addEventListener("click", () => {
+  const threshold = byId("inspect-threshold").valueAsNumber;
+  if (inspectedLane === activeLane) byId("threshold").value = threshold;
+  else lanes[inspectedLane].threshold = threshold;
+  try { localStorage.setItem(layoutKey(), JSON.stringify(laneLayouts())); }
+  catch { byId("status").textContent = "Threshold changed for this session. Browser storage is unavailable."; }
+  invalidate();
+  renderInspector();
+});
+byId("restore").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => setFocusView(false));
+  else setFocusView(false);
+});
+byId("expand-controls").addEventListener("click", () => collapseChrome(false));
+video.addEventListener("click", () => {
+  if (!monitor.classList.contains("calibrating") && !monitor.classList.contains("focus-view")) {
+    collapseChrome(!monitor.classList.contains("chrome-hidden"));
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    setDrawer(null);
+    collapseChrome(false);
+    if (!document.fullscreenElement) setFocusView(false);
+    return;
+  }
+  if (event.repeat || event.altKey || event.ctrlKey || event.metaKey ||
+      event.target.closest?.("button, a, input, select, textarea, canvas")) return;
+  const id = {" ": "monitor-toggle", f: "fullscreen", c: "calibrate", o: "display"}[event.key.toLowerCase()];
+  if (id) { event.preventDefault(); byId(id).click(); }
+});
+for (const drawer of document.querySelectorAll(".drawer")) {
+  let start = 0;
+  drawer.addEventListener("touchstart", event => { start = drawer.scrollTop === 0 ? event.touches[0].clientY : 0; }, {passive: true});
+  drawer.addEventListener("touchend", event => {
+    if (start && event.changedTouches[0].clientY - start > 80) setDrawer(null);
+    start = 0;
+  }, {passive: true});
+}
+updateStatus();
+renderCoverage();
