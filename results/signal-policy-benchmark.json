@@ -1426,7 +1426,11 @@
           }
         }
       },
-      "protectedImprovesBothVsFixed": 12
+      "protectedImprovesBoth": {
+        "fixed": 12,
+        "actuated": 8,
+        "queueAware": 2
+      }
     },
     "balanced": {
       "load": {
@@ -2826,7 +2830,11 @@
           }
         }
       },
-      "protectedImprovesBothVsFixed": 12
+      "protectedImprovesBoth": {
+        "fixed": 12,
+        "actuated": 11,
+        "queueAware": 0
+      }
     },
     "asymmetric": {
       "load": {
@@ -4226,7 +4234,11 @@
           }
         }
       },
-      "protectedImprovesBothVsFixed": 11
+      "protectedImprovesBoth": {
+        "fixed": 11,
+        "actuated": 12,
+        "queueAware": 0
+      }
     },
     "pedestrianSurge": {
       "load": {
@@ -5626,7 +5638,11 @@
           }
         }
       },
-      "protectedImprovesBothVsFixed": 2
+      "protectedImprovesBoth": {
+        "fixed": 2,
+        "actuated": 0,
+        "queueAware": 0
+      }
     },
     "oversaturated": {
       "load": {
@@ -7026,7 +7042,11 @@
           }
         }
       },
-      "protectedImprovesBothVsFixed": 10
+      "protectedImprovesBoth": {
+        "fixed": 10,
+        "actuated": 9,
+        "queueAware": 0
+      }
     }
   }
 }

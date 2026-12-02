@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import cv2
+import numpy as np
 from ultralytics import YOLO
 
 VEHICLES = {"vehicle", "car", "motorcycle", "bus", "truck", "small vehicle", "large vehicle"}
@@ -39,7 +40,16 @@ def variants(image):
     yield "occlusion_strip", occluded
 
 
-def evaluate(model, root, split):
+def glare(image):
+    """Apply a reproducible local exposure bloom over part of the road image."""
+    height, width = image.shape[:2]
+    x = (np.arange(width) - width * .65) / max(1, width * .20)
+    y = (np.arange(height) - height * .57) / max(1, height * .24)
+    alpha = (.85 * np.exp(-(x[None, :] ** 2 + y[:, None] ** 2) / 2))[..., None]
+    return np.rint(image * (1 - alpha) + 255 * alpha).astype(np.uint8)
+
+
+def evaluate(model, root, split, glare_only=False):
     totals = defaultdict(lambda: dict(images=0, objects=0, predicted=0, matched=0,
                                       small_objects=0, small_matched=0, abs_count_error=0))
     for path in sorted((root / "images" / split).glob("*.jpg")):
@@ -52,7 +62,8 @@ def evaluate(model, root, split):
                 targets.append(((x-w/2)*width, (y-h/2)*height, (x+w/2)*width, (y+h/2)*height))
         small = {i for i, box in enumerate(targets) if (box[2]-box[0]) * (box[3]-box[1]) *
                  (480 / max(width, height)) ** 2 < 32 ** 2}
-        for condition, frame in variants(image):
+        frames = [("glare", glare(image))] if glare_only else variants(image)
+        for condition, frame in frames:
             result = model.predict(frame, imgsz=480, conf=0.25, device="cpu", verbose=False)[0]
             detections = result.obb if model.task == "obb" else result.boxes
             predictions = sorted(zip(detections.conf.tolist(), detections.cls.int().tolist(),
@@ -76,13 +87,14 @@ def main():
     parser.add_argument("dataset", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("checkpoints", nargs="+", type=Path)
+    parser.add_argument("--glare-only", action="store_true", help="Run the separate synthetic glare stress test")
     args = parser.parse_args()
     if len({path.stem for path in args.checkpoints}) != len(args.checkpoints):
         parser.error("Checkpoints must have distinct filenames")
     results = {}
     for checkpoint in args.checkpoints:
         model = YOLO(str(checkpoint))
-        results[checkpoint.stem] = {split: evaluate(model, args.dataset, split)
+        results[checkpoint.stem] = {split: evaluate(model, args.dataset, split, args.glare_only)
                                     for split in ("test", "external")
                                     if (args.dataset / "images" / split).exists()}
         print("Finished", checkpoint.name, flush=True)

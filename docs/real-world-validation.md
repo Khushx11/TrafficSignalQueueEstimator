@@ -143,4 +143,78 @@ it reduced pedestrian delay from 50.6 to 30.8 seconds, while vehicle
 delay rose from 212.6 to 230.7 seconds. Under asymmetric demand it
 improved both delay metrics in 11 of 12 paired trials, while median
 spillback exposure rose from 1,690.5 to 2,140 approach-seconds.
-The calibrated-network comparison remains open.
+Against vehicle-actuated service, it improved both delay metrics in
+11 of 12 balanced trials and all 12 asymmetric trials. It improved both
+in none of the pedestrian-surge trials. The calibrated-network
+comparison remains open.
+
+## Offline checkpoint and dataset gates
+
+Use YOLO vehicle checkpoints for detection, ByteTrack for track identity,
+and calibrated lane geometry with the queue estimator for stopped queues.
+Detection results describe object counts in images. They do not measure
+queue membership, pedestrian waiting calls or detector performance on a
+physical phone. The policy benchmark runs on known synthetic arrivals and
+does not require a detector.
+
+Before using a new corpus, retain its release version, usage terms, file
+hashes, intersection IDs and recording-session IDs. Reserve whole sites
+and sessions before training. TrafficCAM’s current split separates video
+IDs. MIO-TCD’s reserved images lack camera IDs. Neither can establish
+phone-camera transfer. The prepared mixed dataset has zero byte-identical
+images across splits. Its TrafficCAM test has 204 images and 203 distinct
+image hashes. The repeated comparison retains all 204 for comparability.
+
+[TUMTraf R2](https://innovation-mobility.com/en/project-providentia/a9-dataset/)
+provides synchronized calibrated roadside imagery and LiDAR references
+with 3D tracks from four scenarios at one intersection. Use it for
+within-site occlusion analysis and transfer from other datasets once the
+publisher grants access. Hold out whole sessions within R2 and use an
+independent intersection for claims about unseen sites. Its 3D boxes
+need an audited queue and pedestrian-waiting reference before testing
+either downstream task. [Registration](https://a9-dataset.innovation-mobility.com/register)
+requires account details and acceptance of publisher terms.
+
+For a future phone corpus, label queues and pedestrian activity on
+permission-cleared footage under daylight, low light, glare and
+occlusion at several mount heights. Review difficult clips and freeze
+approved labels in a new dataset version before offline retraining.
+Field tests are deferred.
+
+### Repeat the extended YOLO experiment
+
+Prepare the same mixed image split via the earlier recipe. Run the
+ten-epoch training experiment with a fresh output directory, then
+compare the new checkpoint against the general, TrafficCAM-only,
+five-epoch mixed and oriented YOLO checkpoints. The evaluator uses
+the same 480-pixel inference size, 0.25 confidence threshold and 0.5 IoU
+matching rule throughout. The optional glare run applies a fixed
+synthetic exposure bloom. It represents a controlled stress case.
+
+```sh
+.venv/bin/python scripts/finetune_detector.py data/local/yolo11n.pt \
+  data/local/robustness-mixed/dataset.yaml runs/mixed-traffic-ten --epochs 10
+cp runs/mixed-traffic-ten/weights/best.pt runs/mixed-traffic-ten/weights/mixed-ten.pt
+.venv/bin/python scripts/compare_detectors.py data/local/robustness-mixed \
+  runs/detector-ten.json runs/mixed-traffic-ten/weights/mixed-ten.pt
+.venv/bin/python scripts/compare_detectors.py data/local/robustness-mixed \
+  runs/detector-ten-glare.json runs/mixed-traffic-ten/weights/mixed-ten.pt --glare-only
+```
+
+The comparison reuses the published image splits. Reported differences
+are retrospective and cannot serve as a fresh final test. Live model
+selection remains unchanged pending an independently labelled queue test.
+
+The ten-epoch checkpoint achieved validation mAP50–95 of 0.216 on 28
+images. On original test images, TrafficCAM-only YOLO led on TrafficCAM
+with count MAE of 9.91 versus 10.68 for the ten-epoch mixed model.
+On reserved MIO-TCD images, the ten-epoch mixed model scored 0.80
+versus 0.81 for the five-epoch mixed model and 1.30 for the general
+model. Under synthetic glare the ten-epoch mixed model scored 13.89
+on TrafficCAM and 1.09 on MIO-TCD, while TrafficCAM-only and five-epoch
+mixed reached 9.31 and 1.12 on their respective stronger splits.
+The longer training run gave a small MIO-TCD gain with worse
+TrafficCAM transfer. Keep the existing checkpoints as comparators.
+
+[Raw checkpoint scores and provenance](../results/offline-yolo-checkpoint-benchmark.json)
+include validation history, all six conditions and checkpoint hashes.

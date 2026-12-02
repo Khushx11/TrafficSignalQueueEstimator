@@ -135,9 +135,10 @@ const scenarios = Object.fromEntries(Object.entries(loads).map(([name, load]) =>
     return {seed, arrivals: demand, policies: results};
   });
   return [name, {load, runs, summary: Object.fromEntries(policies.map(policy => [policy, summarise(runs, policy)])),
-    protectedImprovesBothVsFixed: runs.filter(({policies: p}) =>
-      p.protectedQueueAware.vehicleDelay < p.fixed.vehicleDelay &&
-      p.protectedQueueAware.pedestrianDelay < p.fixed.pedestrianDelay).length}];
+    protectedImprovesBoth: Object.fromEntries(["fixed", "actuated", "queueAware"].map(baseline =>
+      [baseline, runs.filter(({policies: p}) =>
+        p.protectedQueueAware.vehicleDelay < p[baseline].vehicleDelay &&
+        p.protectedQueueAware.pedestrianDelay < p[baseline].pedestrianDelay).length]))}];
 }));
 console.log(JSON.stringify({duration, seeds, storage, approachOrder: ["North", "East", "South", "West"],
   calibrated: false, scenarios}, null, 2));
