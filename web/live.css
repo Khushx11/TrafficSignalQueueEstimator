@@ -50,3 +50,60 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 @media (orientation: landscape) and (max-height: 500px) {
   .drawer { width: min(19rem, 39%); max-height: 72dvh; }
 }
+
+/* Translucent floating controls over the camera feed. */
+.controls {
+  gap: .45rem;
+  padding: .4rem;
+  border: 0;
+  border-radius: 1.75rem;
+  background: transparent;
+  box-shadow: none;
+}
+.controls > button, .controls > a, #welcome-start {
+  --glass: #263746;
+  --sheen: #ffffff24;
+  --rim: #ffffff59;
+  min-height: 48px;
+  padding-inline: clamp(.75rem, 2vw, 1.1rem);
+  border: 1px solid var(--rim);
+  border-radius: 999px;
+  background: linear-gradient(155deg, var(--sheen), transparent 66%), var(--glass);
+  box-shadow: inset 0 1px 0 #ffffff35, inset 0 -1px 0 #0005, 0 4px 9px #0006;
+  transition: transform 160ms ease-out, background-color 160ms ease-out;
+}
+.controls > .primary, #welcome-start {
+  --glass: #a6edda;
+  --rim: #cdf7eb;
+  color: #102820;
+}
+.controls > [aria-expanded="true"] {
+  --glass: #355c56;
+  --rim: var(--accent);
+}
+.controls > :active, #welcome-start:active { transform: scale(.95); }
+.controls > :focus-visible { outline-offset: -4px; }
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .controls > button, .controls > a {
+    --glass: #142432c9;
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+    backdrop-filter: blur(14px) saturate(145%);
+  }
+  .controls > .primary { --glass: #a6eddae8; }
+  .controls > [aria-expanded="true"] { --glass: #355c56ec; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .controls > button, .controls > a {
+    --glass: #243542;
+    --rim: #a5b7c4;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .controls > .primary { --glass: #a6edda; }
+  .controls > [aria-expanded="true"] { --glass: #355c56; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls > *, #welcome-start { transition: none; }
+  .controls > :active, #welcome-start:active { transform: none; }
+}
