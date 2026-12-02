@@ -2,6 +2,8 @@
 
 let inspectedLane = -1;
 const laneButtons = new Map();
+const hiddenLaneLabels = new Set();
+let menuLane = -1;
 const samples = [];
 const events = [];
 const previous = new Map();
@@ -53,14 +55,26 @@ function renderLaneLabels() {
   const {w, h, x, y} = view();
   const active = new Set();
   laneLayouts().forEach((lane, index) => {
-    if (lane?.points.length !== 4 || !w || !h) return;
+    if (lane?.points.length !== 4 || hiddenLaneLabels.has(cameraKey + ":" + lane.id) || !w || !h) return;
     active.add(index);
     let button = laneButtons.get(index);
     if (!button) {
       button = document.createElement("button");
       button.type = "button";
-      button.addEventListener("click", () => inspectLane(index));
-      button.addEventListener("contextmenu", event => { event.preventDefault(); inspectLane(index); });
+      let hold, longPress = false;
+      button.addEventListener("click", () => {
+        if (!longPress) inspectLane(index);
+        longPress = false;
+      });
+      button.addEventListener("pointerdown", event => {
+        if (event.pointerType === "mouse") return;
+        longPress = false;
+        hold = setTimeout(() => { longPress = true; openLaneMenu(index, button); }, 500);
+      });
+      for (const type of ["pointerup", "pointercancel", "pointerleave"]) {
+        button.addEventListener(type, () => clearTimeout(hold));
+      }
+      button.addEventListener("contextmenu", event => { event.preventDefault(); openLaneMenu(index, button); });
       root.append(button);
       laneButtons.set(index, button);
     }
@@ -77,6 +91,40 @@ function renderLaneLabels() {
     if (!active.has(index)) { button.remove(); laneButtons.delete(index); }
   }
 }
+
+function openLaneMenu(index, button) {
+  menuLane = index;
+  const menu = byId("lane-menu");
+  const rect = button.getBoundingClientRect();
+  menu.hidden = false;
+  menu.style.left = `${Math.max(12, Math.min(innerWidth - menu.offsetWidth - 12, rect.left))}px`;
+  menu.style.top = `${Math.max(12, Math.min(innerHeight - menu.offsetHeight - 12, rect.bottom + 6))}px`;
+  byId("lane-menu-inspect").focus();
+}
+
+byId("lane-menu-inspect").addEventListener("click", () => inspectLane(menuLane));
+byId("lane-menu-threshold").addEventListener("click", () => {
+  inspectLane(menuLane);
+  byId("inspect-threshold").focus();
+});
+byId("lane-menu-rename").addEventListener("click", () => {
+  lanes[activeLane] = currentLane();
+  loadLane(menuLane);
+  setDrawer("setup");
+  byId("lane-name").focus();
+});
+byId("lane-menu-hide").addEventListener("click", () => {
+  hiddenLaneLabels.add(cameraKey + ":" + laneId(menuLane));
+  byId("lane-menu").hidden = true;
+  draw();
+});
+byId("restore-lane-labels").addEventListener("click", () => {
+  for (const key of hiddenLaneLabels) if (key.startsWith(cameraKey + ":")) hiddenLaneLabels.delete(key);
+  draw();
+});
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest("#lane-menu, #lane-labels")) byId("lane-menu").hidden = true;
+});
 
 function inspectLane(index) {
   inspectedLane = index;
@@ -276,13 +324,31 @@ document.addEventListener("keydown", event => {
   const id = {" ": "monitor-toggle", f: "fullscreen", c: "calibrate", o: "display"}[event.key.toLowerCase()];
   if (id) { event.preventDefault(); byId(id).click(); }
 });
+const detents = ["compact", "medium", "large"];
 for (const drawer of document.querySelectorAll(".drawer")) {
-  let start = 0;
-  drawer.addEventListener("touchstart", event => { start = drawer.scrollTop === 0 ? event.touches[0].clientY : 0; }, {passive: true});
-  drawer.addEventListener("touchend", event => {
-    if (start && event.changedTouches[0].clientY - start > 80) setDrawer(null);
-    start = 0;
-  }, {passive: true});
+  let detent = 1, start = null;
+  const handle = document.createElement("button");
+  handle.className = "sheet-detent";
+  handle.type = "button";
+  const resize = value => {
+    detent = Math.max(0, Math.min(detents.length - 1, value));
+    drawer.dataset.detent = detents[detent];
+    handle.setAttribute("aria-label", `Sheet size: ${detents[detent]}. Tap to change size.`);
+  };
+  handle.addEventListener("click", () => resize((detent + 1) % detents.length));
+  handle.addEventListener("touchstart", event => { start = event.touches[0].clientY; }, {passive: true});
+  handle.addEventListener("touchend", event => {
+    if (start === null) return;
+    const delta = event.changedTouches[0].clientY - start;
+    if (Math.abs(delta) > 45) {
+      event.preventDefault();
+      if (delta > 0 && detent === 0) setDrawer(null);
+      else resize(detent + (delta < 0 ? 1 : -1));
+    }
+    start = null;
+  }, {passive: false});
+  drawer.prepend(handle);
+  resize(detent);
 }
 updateStatus();
 renderCoverage();

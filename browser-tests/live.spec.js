@@ -75,7 +75,10 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   ]);
   await expect(page.locator("#other-queues")).toContainText("Lane 1 · 11");
   await page.keyboard.press("Escape");
-  await page.getByRole("button", {name: "Lane 2 · 14 vehicles"}).click();
+  await page.getByRole("button", {name: "Lane 2 · 14 vehicles"}).click({button: "right"});
+  await expect(page.locator("#lane-menu")).toBeVisible();
+  await page.getByRole("button", {name: "Edit threshold"}).click();
+  await expect(page.locator("#inspect-threshold")).toBeFocused();
   await expect(page.locator("#inspect-count")).toHaveText("14 vehicles");
   await expect(page.locator("#inspect-reason")).toContainText("eligible");
   await page.getByRole("button", {name: "Review", exact: true}).click();
@@ -122,5 +125,13 @@ test.describe("touch monitor", () => {
   await page.setViewportSize({width: 844, height: 390});
   await expect(page.locator("video")).toHaveCSS("height", "390px");
   await expect(page.locator("#monitor-toggle")).toBeInViewport();
+  await page.locator("#view-error").evaluate(node => { node.hidden = true; });
+  await page.locator("#source-pill").tap();
+  const sheet = page.locator("#camera-settings");
+  await expect(sheet).toHaveAttribute("data-detent", "medium");
+  await sheet.locator(".sheet-detent").tap();
+  await expect(sheet).toHaveAttribute("data-detent", "large");
+  await sheet.locator(".sheet-detent").tap();
+  await expect(sheet).toHaveAttribute("data-detent", "compact");
 });
 });

@@ -19,3 +19,27 @@ Open [the local monitor](http://127.0.0.1:8000/live.html). For an iPhone feed, e
 ## Verification and scope
 
 Run `npm test -- live.spec.js priority.spec.js` for the browser workflows and `python3 -m unittest discover -s tests` for the estimator tests. Browser tests use simulated inputs. Pairing through Continuity Camera requires actual Apple hardware. The app implements a simulated cycle preview and requires real intersection data to establish field counting accuracy.
+
+## Pair an Android phone or iPhone over private Wi-Fi
+
+Install the optional QR dependency in the project environment.
+
+```bash
+.venv/bin/python -m pip install -r requirements-phone.txt
+```
+
+Use the Mac's private LAN IPv4 address. Obtain an HTTPS certificate and private key for that exact IP address or a hostname resolving to it. The phone must trust the certificate. Keep both devices on the same private network, with client isolation disabled. The desktop workspace stays on loopback. Only the phone sender is available on the private HTTPS listener.
+
+```bash
+.venv/bin/python scripts/serve.py --weights data/local/yolo11n.pt \
+  --phone-bind 192.168.1.30 --phone-origin https://192.168.1.30:8443 \
+  --phone-cert /path/to/cert.pem --phone-key /path/to/key.pem
+```
+
+Replace the example address and certificate paths with your own. On the Mac monitor, open **Phone → Create pairing code**. Scan the QR with the phone camera app or open the manual link and enter the six-digit code. Tap **Share rear camera** and approve camera access. Keep the sending tab visible, mount the phone securely and check the lane layout before using its counts. Android Chrome and iPhone Safari use the same sender. On iPhone, Continuity Camera remains available as a separate source.
+
+Each code expires after two minutes, can be redeemed once and is limited to six attempts. After approval, the relay keeps only the latest JPEG in memory. The sender requests video only. To revoke access, select **Disconnect** on either device. A phone that stops sending frames expires automatically. Desktop annotations and inference run through the same pipeline as a local camera. Use the trusted HTTPS setup for physical devices. The test fixture uses localhost with a temporary certificate and a simulated camera.
+
+Right-click or long-press a lane label for Inspect, Rename, Edit threshold and Hide. Restore hidden labels under **Display**. On touch devices, tap the sheet handle to cycle between compact, medium and large, or drag it. Dragging down from compact closes the sheet.
+
+To run the pairing acceptance test against a configured server, use `QUEUE_PAIR_MONITOR=http://127.0.0.1:8020/live.html npm test -- phone.spec.js`, adjusting the port as needed.

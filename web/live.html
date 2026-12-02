@@ -8,6 +8,7 @@
 <script src="priority.js" defer></script>
 <script src="live.js" defer></script>
 <script src="live-evidence.js" defer></script>
+<script src="live-pair.js" defer></script>
 </head>
 <body>
 <main id="monitor" class="stage">
@@ -53,7 +54,11 @@
     <button id="review" type="button" aria-expanded="false" aria-controls="review-settings">Review</button>
   </nav>
   <section id="pair-settings" class="drawer panel" hidden>
-    <h2>Phone camera</h2><p>On Mac, connect a nearby iPhone through Continuity Camera and select it as the video input.</p>
+    <h2>Phone camera</h2>
+    <p>Scan the QR code on Android or iPhone, or open the pairing link and enter the six-digit code.</p>
+    <div class="row"><button id="pair-start" type="button">Create pairing code</button><button id="pair-stop" type="button" hidden>Disconnect</button></div>
+    <p id="pair-status" role="status"></p>
+    <div id="pair-invite" hidden><img id="pair-qr" alt="Phone camera pairing QR code"><strong id="pair-code"></strong><a id="pair-url" target="_blank" rel="noopener noreferrer">Manual pairing link</a></div>
     <button id="pair-source" type="button">Choose video input</button>
     <a href="https://support.apple.com/en-au/102546" target="_blank" rel="noopener noreferrer">Continuity Camera setup</a>
   </section>
@@ -64,6 +69,12 @@
     <p>Distance units · metres</p>
     <a href="/">Recording workspace</a>
   </section>
+  <div id="lane-menu" class="panel" hidden aria-label="Lane actions">
+    <button id="lane-menu-inspect" type="button">Inspect</button>
+    <button id="lane-menu-rename" type="button">Rename lane</button>
+    <button id="lane-menu-threshold" type="button">Edit threshold</button>
+    <button id="lane-menu-hide" type="button">Hide label</button>
+  </div>
   <section id="lane-inspector" class="drawer panel" hidden>
     <h2 id="inspect-title">Lane evidence</h2>
     <strong id="inspect-count"></strong>
@@ -135,6 +146,7 @@
     <label><input id="show-ids" type="checkbox" checked> Track IDs</label>
     <label><input id="show-stop" type="checkbox" checked> Stop lines</label>
     <label><input id="show-tail" type="checkbox" checked> Queue tails</label>
+    <button id="restore-lane-labels" type="button">Restore hidden lane labels</button>
     <label><input id="show-labels" type="checkbox" checked> Lane labels</label>
     <label><input id="show-queue" type="checkbox" checked> Queue and priority</label>
   </section>

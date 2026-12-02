@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="live.css">
+<script src="phone.js" defer></script>
+<title>Phone camera · Intersection Monitor</title>
+</head>
+<body>
+<main class="stage">
+  <video id="phone-video" autoplay muted playsinline></video>
+  <form class="panel phone-dock" id="phone-form">
+    <h1>Phone camera</h1>
+    <p id="phone-status" role="status">Enter the code shown on the Mac monitor.</p>
+    <label>Pairing code <input id="phone-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+    <button type="submit">Share rear camera</button>
+    <button id="phone-stop" type="button" hidden>Disconnect</button>
+  </form>
+</main>
+</body>
+</html>

@@ -250,6 +250,7 @@ function drawLane(ctx, points, {w, h, x, y}, index) {
 }
 
 function stop() {
+  if (typeof stopPairedCamera === "function") stopPairedCamera();
   clearTimeout(reconnectTimer);
   cameraState = "offline";
   byId("disconnected-frame").hidden = true;
@@ -389,15 +390,54 @@ async function refreshCameras(preferred = cameraDevice.value) {
     ));
     if (cameras.some(device => device.deviceId === preferred)) cameraDevice.value = preferred;
     status.textContent = cameras.length
-      ? `${cameras.length} camera inputs available. Switching clears the current lane marks.`
+      ? `${cameras.length} camera inputs available. Switching loads the selected camera’s saved layout, when available.`
       : "Start a camera and grant permission to list available inputs.";
   } catch {
     status.textContent = "Camera inputs could not be listed in this browser.";
   }
 }
 
+function attachCamera(input, key, name, reconnect) {
+  stream = input;
+  session = crypto.randomUUID();
+  video.srcObject = stream;
+  cameraKey = key;
+  cameraName = name;
+  cameraState = "live";
+  restoreLayout();
+  stream.getVideoTracks()[0].addEventListener("ended", () => {
+    const frozen = byId("disconnected-frame");
+    if (video.readyState >= 2) {
+      frozen.width = video.videoWidth;
+      frozen.height = video.videoHeight;
+      frozen.getContext("2d").drawImage(video, 0, 0);
+    } else frozen.width = 0;
+    stop();
+    frozen.hidden = !frozen.width;
+    byId("welcome").hidden = !!frozen.width;
+    cameraState = "disconnected";
+    byId("status").textContent = "Camera disconnected · Reconnecting";
+    byId("view-error").textContent = "Camera disconnected · Reconnecting";
+    byId("view-error").hidden = false;
+    updateStatus();
+    if (reconnect) reconnectTimer = setTimeout(reconnect, 1200);
+  }, {once: true});
+  byId("disconnected-frame").hidden = true;
+  byId("welcome").hidden = byId("start").hidden = true;
+  overlay.hidden = byId("stop").hidden = false;
+  byId("stop").disabled = false;
+  refreshCalibration();
+  renderCoverage();
+  draw();
+  byId("status").textContent = "Camera on · open Calibrate to mark a lane.";
+  timer = setInterval(sample, 300);
+  updateStatus();
+  byId("view-error").hidden = true;
+}
+
 async function startCamera() {
   if (stream || starting) return;
+  stopPairedCamera();
   starting = true;
   byId("start").disabled = byId("welcome-start").disabled = byId("use-camera").disabled = true;
   cameraState = "connecting";
@@ -407,41 +447,9 @@ async function startCamera() {
     const selected = cameraDevice.value;
     const constraints = selected ? {deviceId: {exact: selected}} : {facingMode: {ideal: "environment"}};
     stream = await navigator.mediaDevices.getUserMedia({video: constraints, audio: false});
-    session = crypto.randomUUID();
-    video.srcObject = stream;
     const track = stream.getVideoTracks()[0];
-    cameraKey = track.getSettings().deviceId || selected || "default";
-    cameraName = track.label || cameraDevice.selectedOptions[0]?.textContent || "Camera";
-    cameraState = "live";
-    restoreLayout();
-    track.addEventListener("ended", () => {
-      const frozen = byId("disconnected-frame");
-      if (video.readyState >= 2) {
-        frozen.width = video.videoWidth;
-        frozen.height = video.videoHeight;
-        frozen.getContext("2d").drawImage(video, 0, 0);
-      } else frozen.width = 0;
-      stop();
-      frozen.hidden = !frozen.width;
-      byId("welcome").hidden = !!frozen.width;
-      cameraState = "disconnected";
-      byId("status").textContent = "Camera disconnected · Reconnecting";
-      byId("view-error").textContent = "Camera disconnected · Reconnecting";
-      byId("view-error").hidden = false;
-      updateStatus();
-      reconnectTimer = setTimeout(startCamera, 1200);
-    }, {once: true});
-    byId("disconnected-frame").hidden = true;
-    byId("welcome").hidden = byId("start").hidden = true;
-    overlay.hidden = byId("stop").hidden = false;
-    byId("stop").disabled = false;
-    refreshCalibration();
-    renderCoverage();
-    draw();
-    byId("status").textContent = "Camera on · open Calibrate to mark a lane.";
-    timer = setInterval(sample, 300);
-    updateStatus();
-    byId("view-error").hidden = true;
+    attachCamera(stream, track.getSettings().deviceId || selected || "default",
+      track.label || cameraDevice.selectedOptions[0]?.textContent || "Camera", startCamera);
     await refreshCameras(track.getSettings().deviceId || selected);
   } catch (error) {
     stop();
@@ -470,6 +478,7 @@ byId("reset").addEventListener("click", () => { points.length = 0; invalidate();
 for (const id of ["width", "depth", "threshold", "approach", "lane-name"]) byId(id).addEventListener("input", invalidate);
 video.addEventListener("resize", draw);
 function setDrawer(id) {
+  byId("lane-menu").hidden = true;
   for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"], ["source", "camera-settings"], ["phases", "phase-settings"], ["pair", "pair-settings"], ["settings", "monitor-settings"], ["review", "review-settings"]]) {
     byId(panel).hidden = id !== panel;
     byId(button).setAttribute("aria-expanded", String(id === panel));

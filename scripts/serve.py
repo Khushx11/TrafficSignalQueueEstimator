@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from traffic_queue.consensus import combine
 from live_camera import LiveCamera
+from phone_pair import start_phone_ingress
 
 MAX_BYTES = 150 * 1024 * 1024
 
@@ -26,11 +27,14 @@ class Workspace(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT / "web"), **kwargs)
 
     def do_POST(self):
-        if self.path not in {"/analyze", "/live-frame"}:
+        if self.path not in {"/analyze", "/live-frame", "/pair-start", "/pair-latest", "/pair-stop"}:
             self.send_error(404)
             return
         if self.headers.get("Origin") != f"http://127.0.0.1:{self.server.server_port}":
             self.send_error(403)
+            return
+        if self.path.startswith("/pair-"):
+            self.handle_pairing()
             return
         if self.path == "/live-frame":
             self.handle_live_frame()
@@ -89,6 +93,37 @@ class Workspace(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
 
+    def handle_pairing(self):
+        pairing = self.server.pairing
+        if not pairing:
+            self.send_error(503, "Private HTTPS phone ingress is disabled")
+            return
+        headers = {}
+        media_type = "application/json"
+        if self.path == "/pair-start":
+            try:
+                body = json.dumps(pairing.start()).encode()
+            except ImportError:
+                self.send_error(503, "Install the phone pairing dependencies")
+                return
+        elif self.path == "/pair-stop":
+            pairing.stop()
+            body = b"{}"
+        else:
+            status, sequence, frame, device = pairing.latest()
+            headers = {"X-Pairing-Status": status, "X-Frame-Sequence": str(sequence), "X-Phone-Device": device}
+            body = frame or b""
+            media_type = "image/jpeg" if frame else "application/octet-stream"
+        self.send_response(200)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Type", media_type)
+        self.send_header("Content-Length", str(len(body)))
+        for key, value in headers.items():
+            self.send_header(key, value)
+        self.end_headers()
+        self.wfile.write(body)
+
+
     def handle_live_frame(self):
         try:
             size = int(self.headers.get("Content-Length", "0"))
@@ -117,7 +152,15 @@ def main():
     parser.add_argument("--compare-weights", type=Path, action="append", default=[],
                         help="Run up to two additional independent checkpoints concurrently")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--phone-origin", help="Trusted HTTPS URL of the private phone listener")
+    parser.add_argument("--phone-bind", help="Private interface address to bind")
+    parser.add_argument("--phone-cert", type=Path)
+    parser.add_argument("--phone-key", type=Path)
     args = parser.parse_args()
+    phone = (args.phone_origin, args.phone_bind, args.phone_cert, args.phone_key)
+    if any(phone) and not all(phone):
+        parser.error("Supply all four --phone options to enable pairing")
+    pairing = start_phone_ingress(*phone) if all(phone) else None
     checkpoints = [path.resolve() for path in [args.weights, *args.compare_weights]]
     if len(checkpoints) > 3 or len({path.name for path in checkpoints}) != len(checkpoints):
         parser.error("Use at most three distinctly named checkpoints")
@@ -125,6 +168,7 @@ def main():
         parser.error("Checkpoint file does not exist")
     with ThreadingHTTPServer(("127.0.0.1", args.port),
                              partial(Workspace, weights=checkpoints, live_camera=LiveCamera(checkpoints[0]))) as server:
+        server.pairing = pairing
         print(f"http://127.0.0.1:{server.server_port}", flush=True)
         server.serve_forever()
 
