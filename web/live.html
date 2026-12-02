@@ -28,11 +28,23 @@
   <div class="controls" aria-label="Monitor controls">
     <button id="start" class="primary" type="button">Start camera</button>
     <button id="stop" type="button" hidden disabled>Stop camera</button>
+    <button id="source" type="button" aria-expanded="false" aria-controls="camera-settings">Source</button>
     <button id="calibrate" type="button" aria-expanded="false" aria-controls="setup">Calibrate</button>
     <button id="display" type="button" aria-expanded="false" aria-controls="view-settings">Display</button>
     <button id="fullscreen" type="button" hidden>Fullscreen</button>
     <a href="/">Recordings</a>
   </div>
+  <section id="camera-settings" class="drawer panel" aria-labelledby="source-title" hidden>
+    <h2 id="source-title">Camera source</h2>
+    <label for="camera-device">Video input</label>
+    <select id="camera-device"><option value="">Default camera</option></select>
+    <div class="row">
+      <button id="refresh-cameras" type="button">Refresh list</button>
+      <button id="use-camera" type="button">Use camera</button>
+    </div>
+    <p id="camera-source-status" role="status">Start a camera to reveal device names.</p>
+    <p>On Mac, a nearby iPhone can appear here through <a href="https://support.apple.com/en-au/102546" target="_blank" rel="noopener noreferrer">Continuity Camera</a>.</p>
+  </section>
   <section id="setup" class="drawer panel" aria-labelledby="setup-title" hidden>
     <h2 id="setup-title">Lane calibration</h2>
     <p id="mark-step" aria-live="polite"></p>

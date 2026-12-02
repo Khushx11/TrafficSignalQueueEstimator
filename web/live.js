@@ -158,13 +158,34 @@ async function sample() {
   }
 }
 
-byId("start").addEventListener("click", async () => {
+const cameraDevice = byId("camera-device");
+
+async function refreshCameras(preferred = cameraDevice.value) {
+  const status = byId("camera-source-status");
+  try {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const cameras = devices.filter(device => device.kind === "videoinput" && device.deviceId);
+    cameraDevice.replaceChildren(new Option("Default camera", ""), ...cameras.map(
+      (device, index) => new Option(device.label || `Camera ${index + 1}`, device.deviceId)
+    ));
+    if (cameras.some(device => device.deviceId === preferred)) cameraDevice.value = preferred;
+    status.textContent = cameras.length
+      ? `${cameras.length} camera inputs available. Switching clears the current lane marks.`
+      : "Start a camera and grant permission to list available inputs.";
+  } catch {
+    status.textContent = "Camera inputs could not be listed in this browser.";
+  }
+}
+
+async function startCamera() {
   if (stream || starting) return;
   starting = true;
-  byId("start").disabled = byId("welcome-start").disabled = true;
+  byId("start").disabled = byId("welcome-start").disabled = byId("use-camera").disabled = true;
   try {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera access requires localhost or trusted HTTPS.");
-    stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: "environment"}}, audio: false});
+    const selected = cameraDevice.value;
+    const constraints = selected ? {deviceId: {exact: selected}} : {facingMode: {ideal: "environment"}};
+    stream = await navigator.mediaDevices.getUserMedia({video: constraints, audio: false});
     session = crypto.randomUUID();
     video.srcObject = stream;
     stream.getVideoTracks().forEach(track => track.addEventListener("ended", stop, {once: true}));
@@ -175,19 +196,30 @@ byId("start").addEventListener("click", async () => {
     draw();
     byId("status").textContent = "Camera on · open Calibrate to mark a lane.";
     timer = setInterval(sample, 300);
+    const track = stream.getVideoTracks()[0];
+    await refreshCameras(track.getSettings().deviceId || selected);
   } catch (error) {
     stop();
     byId("status").textContent = error.message;
   } finally {
     starting = false;
+    byId("use-camera").disabled = false;
   }
+}
+byId("start").addEventListener("click", startCamera);
+byId("refresh-cameras").addEventListener("click", () => refreshCameras());
+byId("use-camera").addEventListener("click", () => {
+  if (starting) return;
+  if (stream) stop();
+  startCamera();
 });
+navigator.mediaDevices?.addEventListener("devicechange", () => refreshCameras());
 byId("stop").addEventListener("click", stop);
 byId("reset").addEventListener("click", () => { points.length = 0; invalidate(); });
 for (const id of ["width", "depth", "threshold"]) byId(id).addEventListener("input", invalidate);
 video.addEventListener("resize", () => { points.length = 0; invalidate(); });
 function setDrawer(id) {
-  for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"]]) {
+  for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"], ["source", "camera-settings"]]) {
     byId(panel).hidden = id !== panel;
     byId(button).setAttribute("aria-expanded", String(id === panel));
   }
@@ -204,6 +236,11 @@ function placePoint(u, v) {
 }
 
 byId("welcome-start").addEventListener("click", () => byId("start").click());
+byId("source").addEventListener("click", () => {
+  const open = byId("camera-settings").hidden;
+  setDrawer(open ? "camera-settings" : null);
+  if (open) refreshCameras();
+});
 byId("calibrate").addEventListener("click", () => setDrawer(byId("setup").hidden ? "setup" : null));
 byId("display").addEventListener("click", () => setDrawer(byId("view-settings").hidden ? "view-settings" : null));
 byId("done").addEventListener("click", () => {

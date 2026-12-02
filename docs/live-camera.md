@@ -10,4 +10,10 @@ Open http://127.0.0.1:8000/live.html on the computer running the server. Start t
 
 The page sends sampled JPEG frames to the local process, which runs vehicle detection, ByteTrack and the existing queue estimator. The live endpoint does not persist frames. Only a count estimate at or above the threshold for at least 1.5 seconds can trigger the simulated recommendation. A lower bound or uncertain count withholds priority. A stale result expires.
 
-The prototype handles one lane from one local camera. It provides simulation advice only. Phone pairing, multi-approach scheduling and real-world queue accuracy are separate milestones. Replay benchmarking remains available through the main workspace.
+The prototype handles one lane from one local camera. It provides simulation advice only. Standalone phone streaming, multi-approach scheduling and real-world queue accuracy are separate milestones. Replay benchmarking remains available through the main workspace.
+
+## Use an iPhone as the camera on Mac
+
+Enable [Continuity Camera](https://support.apple.com/en-au/102546) on a compatible iPhone and Mac signed in to the same Apple Account. Keep the phone nearby, locked and mounted securely, or connect by USB and trust the Mac if prompted.
+
+Open the monitor on the Mac, allow browser access to a camera, then open **Source**. Refresh the list if needed, choose the iPhone video input and select **Use camera**. Confirm the view and recalibrate the lane after changing cameras. The same selector works for other video inputs exposed by the operating system, including USB webcams. The inference server remains on the Mac's loopback address.

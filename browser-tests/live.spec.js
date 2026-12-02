@@ -4,7 +4,13 @@ test.use({permissions: ["camera"]});
 
 test("viewport monitor calibrates a lane and renders a live result", async ({page}) => {
   await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = async () => {
+    navigator.mediaDevices.enumerateDevices = async () => [
+      {kind: "videoinput", deviceId: "local", label: "Built-in camera"},
+      {kind: "videoinput", deviceId: "phone", label: "iPhone Camera"},
+      {kind: "audioinput", deviceId: "mic", label: "Microphone"},
+    ];
+    navigator.mediaDevices.getUserMedia = async constraints => {
+      window.lastCameraRequest = constraints;
       const source = document.createElement("canvas");
       source.width = 640;
       source.height = 480;
@@ -38,6 +44,13 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   await page.getByRole("button", {name: "Display"}).click();
   await page.getByRole("checkbox", {name: "Queue and priority"}).uncheck();
   await expect(page.locator("#queue-panel")).toBeHidden();
+  await page.getByRole("button", {name: "Source", exact: true}).click();
+  await page.getByLabel("Video input").selectOption("phone");
+  await page.getByRole("button", {name: "Use camera"}).click();
+  await expect.poll(() => page.evaluate(() => window.lastCameraRequest)).toEqual({
+    video: {deviceId: {exact: "phone"}}, audio: false,
+  });
+  await expect(page.locator("#queue")).toHaveText("Uncertain");
   await page.getByRole("button", {name: "Stop camera"}).click();
   await expect(page.getByRole("heading", {name: "Start the live feed"})).toBeVisible();
 });

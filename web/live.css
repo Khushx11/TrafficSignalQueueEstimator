@@ -132,3 +132,16 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 @media (prefers-reduced-motion: reduce), (prefers-contrast: more) {
   .controls > button::after, .controls > a::after, #welcome-start::after { display: none; }
 }
+
+#camera-device {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: .35rem .6rem;
+  color: inherit;
+  background: #1b2935;
+  border: 1px solid var(--border);
+  border-radius: .45rem;
+  font: inherit;
+}
+#camera-settings a { color: var(--accent); }
