@@ -1,0 +1,134 @@
+{
+  "source": "U.S. DOT ISC VisualCamera3_Run_108.mp4, 20-second frame",
+  "frame_sha256": "be02a3a52ed4980ac5658b74abd7bc6cff75df515ac063ccb91c1accbf971ed0",
+  "checkpoint": "yolo11n.pt",
+  "protocol": "Same source frame repeatedly submitted to two separate camera clients. This simulates a stationary visible pedestrian and is an inference-path check only.",
+  "zone": {
+    "id": "test-wait-zone",
+    "kind": "pedestrian",
+    "points": [
+      [
+        0.7,
+        0.75
+      ],
+      [
+        0.99,
+        0.75
+      ],
+      [
+        0.99,
+        0.2
+      ],
+      [
+        0.7,
+        0.2
+      ]
+    ],
+    "width": 5,
+    "depth": 10
+  },
+  "responses": {
+    "first": [
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "waiting",
+        "ids": [
+          1
+        ]
+      },
+      {
+        "state": "waiting",
+        "ids": [
+          1
+        ]
+      },
+      {
+        "state": "waiting",
+        "ids": [
+          1
+        ]
+      },
+      {
+        "state": "waiting",
+        "ids": [
+          1
+        ]
+      },
+      {
+        "state": "waiting",
+        "ids": [
+          1
+        ]
+      }
+    ],
+    "second": [
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "no_call",
+        "ids": []
+      },
+      {
+        "state": "waiting",
+        "ids": [
+          1
+        ]
+      },
+      {
+        "state": "waiting",
+        "ids": [
+          1
+        ]
+      },
+      {
+        "state": "waiting",
+        "ids": [
+          1
+        ]
+      },
+      {
+        "state": "waiting",
+        "ids": [
+          1
+        ]
+      }
+    ]
+  }
+}

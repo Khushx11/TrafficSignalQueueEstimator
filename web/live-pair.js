@@ -2,7 +2,7 @@
 
 let pairGeneration = 0, pairTimer, pairRequest, pairing = false;
 const pairedCanvas = document.createElement("canvas");
-let pairedSequence = 0;
+let pairedSequence = 0, pairedSlot = "";
 
 function stopPairedCamera() {
   if (!pairing) return;
@@ -10,7 +10,9 @@ function stopPairedCamera() {
   pairGeneration++;
   clearTimeout(pairTimer);
   pairRequest?.abort();
-  fetch("/pair-stop", {method: "POST", keepalive: true}).catch(() => {});
+  if (pairedSlot) fetch("/pair-stop", {method: "POST", keepalive: true,
+    headers: {"X-Pairing-Slot": pairedSlot}}).catch(() => {});
+  pairedSlot = "";
   byId("pair-invite").hidden = byId("pair-stop").hidden = true;
   byId("pair-start").disabled = false;
   byId("pair-status").textContent = "Phone disconnected.";
@@ -22,7 +24,7 @@ async function receivePhone(generation) {
   const deadline = setTimeout(() => pairRequest?.abort(), 4000);
   try {
     const response = await fetch("/pair-latest", {method: "POST", signal: pairRequest.signal,
-      headers: {"X-Last-Frame-Sequence": String(pairedSequence)}});
+      headers: {"X-Pairing-Slot": pairedSlot, "X-Last-Frame-Sequence": String(pairedSequence)}});
     if (!response.ok) throw new Error("Phone connection unavailable.");
     const state = response.headers.get("X-Pairing-Status");
     if (state === "expired" || state === "disconnected") throw new Error("Pairing ended. Create a new code to reconnect.");
@@ -71,6 +73,7 @@ byId("pair-start").addEventListener("click", async () => {
     if (!response.ok) throw new Error("Private HTTPS phone pairing is disabled. Continuity Camera is available under Source on Mac.");
     const invite = await response.json();
     if (generation !== pairGeneration) return;
+    pairedSlot = invite.slot;
     pairedSequence = 0;
     byId("pair-qr").src = invite.qr;
     byId("pair-code").textContent = invite.code;

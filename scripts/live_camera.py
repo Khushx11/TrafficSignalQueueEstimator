@@ -1,7 +1,7 @@
 """Run a bounded, single-camera live session using the replay queue estimator."""
 
 from collections import deque
-from math import isfinite
+from math import hypot, isfinite
 from threading import Lock
 from time import monotonic
 
@@ -32,6 +32,50 @@ def lane_geometry(points, width, depth, w, h):
                         "lanes": [{"id": "lane", "polygon": corners, "stop": stop, "visible_end": end}],
                         "provenance": "operator live calibration"})
     return corners, layout["image_to_ground"]
+
+
+class LiveCameraPool:
+    """Give concurrent camera clients independent trackers and calibration state."""
+
+    def __init__(self, weights, capacity=4):
+        self.weights = weights
+        self.capacity = capacity
+        self.lock = Lock()
+        self.clients = {}
+
+    def get(self, camera):
+        if not isinstance(camera, str) or not 1 <= len(camera) <= 64:
+            raise ValueError("Invalid camera client")
+        now = monotonic()
+        with self.lock:
+            self.clients = {key: value for key, value in self.clients.items() if now - value[0] < 30}
+            if camera in self.clients:
+                engine = self.clients[camera][1]
+            elif len(self.clients) < self.capacity:
+                engine = LiveCamera(self.weights)
+            else:
+                raise RuntimeError("All live camera slots are in use")
+            self.clients[camera] = (now, engine)
+            return engine
+
+
+class WaitingPedestrians:
+    def __init__(self):
+        self.tracks = {}
+
+    def update(self, now, observations):
+        current = {}
+        waiting = {}
+        for zone, identity, point in observations:
+            key = (zone, identity)
+            started, last, anchor = self.tracks.get(key, (now, now, point))
+            if now - last > 1 or hypot(point[0] - anchor[0], point[1] - anchor[1]) > 1:
+                started, anchor = now, point
+            current[key] = (started, now, anchor)
+            if now - started >= 2:
+                waiting.setdefault(zone, []).append(identity)
+        self.tracks = current
+        return waiting
 
 
 class LiveCamera:
@@ -66,6 +110,8 @@ class LiveCamera:
         ids = [lane["id"] for lane in lanes]
         if not all(isinstance(value, str) and 1 <= len(value) <= 32 for value in ids) or len(set(ids)) != len(ids):
             raise ValueError("Lane IDs must be unique")
+        zones = {lane["id"] for lane in lanes if lane.get("kind") == "pedestrian"}
+        vehicle_ids = [lane for lane in ids if lane not in zones]
         key = (session, lanes, w, h)
         grey = cv2.cvtColor(cv2.resize(frame, (96, 64), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
         # Screen only near-black and near-uniform frames. Low light alone is not an occlusion label.
@@ -96,30 +142,39 @@ class LiveCamera:
                 state = {"state": "uncertain", "count": None, "visible_ids": [], "recovered_ids": [],
                          "tail_distance": None, "confidence": 0.0, "reason": reason}
                 return {"inference_ms": None, "model": self.weights.name, "tracks": [],
-                        **(state if legacy else {"lanes": {lane: state for lane in ids}})}
+                        **(state if legacy else {"lanes": {lane: state for lane in vehicle_ids},
+                                               "pedestrians": {zone: {"state": "uncertain", "ids": []} for zone in zones}})}
             if key != self.key or self.last is None or now - self.last > 4:
                 self.geometry = {lane["id"]: lane_geometry(lane["points"], lane["width"], lane["depth"], w, h)
                                  for lane in lanes}
-                self.estimator = QueueEstimator({lane["id"]: lane["depth"] for lane in lanes}, recovery=0)
+                self.estimator = QueueEstimator({lane["id"]: lane["depth"] for lane in lanes if lane["id"] not in zones}, recovery=0)
+                self.waiting = WaitingPedestrians()
                 self.history = {}
                 self.model = YOLO(str(self.weights))
                 self.key = key
             now = monotonic()
             result = self.model.track(frame, persist=True, tracker="bytetrack.yaml", device="cpu", verbose=False)[0]
             boxes = result.obb if self.model.task == "obb" else result.boxes
-            observations, overlays, current = [], [], {}
+            observations, overlays, current, people = [], [], {}, []
             if boxes is not None and boxes.id is not None:
                 for box, identity, category in zip(boxes.xyxy.tolist(), boxes.id.int().tolist(), boxes.cls.int().tolist()):
                     label = result.names[category]
                     x1, y1, x2, y2 = box
                     point = ((x1 + x2) / 2, y2)
-                    if label not in VEHICLE_CLASSES:
+                    person = label == "person" and bool(zones)
+                    if not person and label not in VEHICLE_CLASSES:
                         continue
-                    matches = [lane for lane, (corners, _) in self.geometry.items() if contains(corners, point)]
+                    matches = [lane for lane, (corners, _) in self.geometry.items() if (lane in zones) == person and contains(corners, point)]
                     if len(matches) != 1:
                         continue
                     lane = matches[0]
-                    _, distance = project(point, self.geometry[lane][1])
+                    ground = project(point, self.geometry[lane][1])
+                    box_at = [x1 / w, y1 / h, x2 / w, y2 / h]
+                    if person:
+                        people.append((lane, identity, ground))
+                        overlays.append({"id": identity, "lane": lane, "box": box_at, "kind": "pedestrian"})
+                        continue
+                    _, distance = ground
                     history = self.history.get((identity, lane), deque())
                     history.append((now, distance))
                     while now - history[0][0] > 1.5:
@@ -129,9 +184,14 @@ class LiveCamera:
                     current[identity, lane] = history
                     length = 12 if label in {"bus", "truck", "large vehicle"} else 4.5
                     observations.append(Observation(identity, lane, distance, speed, length))
-                    overlays.append({"id": identity, "lane": lane, "box": [x1 / w, y1 / h, x2 / w, y2 / h]})
+                    overlays.append({"id": identity, "lane": lane, "box": box_at})
             self.history = current
             self.last = now
             states = self.estimator.update(now, observations)
+            calls = self.waiting.update(now, people)
+            supports_people = "person" in result.names.values()
+            pedestrians = {zone: {"state": "waiting" if calls.get(zone) else
+                                  "no_call" if supports_people else "unsupported",
+                                  "ids": calls.get(zone, [])} for zone in zones}
             return {"inference_ms": round((monotonic() - now) * 1000), "model": self.weights.name,
-                    **(states["lane"] if legacy else {"lanes": states}), "tracks": overlays}
+                    **(states["lane"] if legacy else {"lanes": states, "pedestrians": pedestrians}), "tracks": overlays}

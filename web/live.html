@@ -9,6 +9,7 @@
 <script src="live.js" defer></script>
 <script src="live-evidence.js" defer></script>
 <script src="live-pair.js" defer></script>
+<script src="live-views.js" defer></script>
 </head>
 <body>
 <main id="monitor" class="stage">
@@ -96,6 +97,7 @@
   </section>
   <section id="camera-settings" class="drawer panel" aria-labelledby="source-title" hidden>
     <h2 id="source-title">Camera source</h2>
+    <a href="/live.html" target="_blank" rel="noopener">Open another camera view</a>
     <label for="camera-device">Video input</label>
     <select id="camera-device"><option value="">Default camera</option></select>
     <div class="row">
@@ -123,6 +125,7 @@
         <option value="">Independent lane</option>
         <option>North</option><option>East</option><option>South</option><option>West</option>
       </select></div>
+      <div><label for="zone-kind">Region type</label><select id="zone-kind"><option value="vehicle">Vehicle lane</option><option value="pedestrian">Pedestrian waiting zone</option></select></div>
       <label>Lane width (m)<input id="width" type="number" min="1" max="15" step="0.1" required></label>
       <label>Visible depth (m)<input id="depth" type="number" min="5" max="150" step="0.1" required></label>
       <label>Priority threshold (vehicles)<input id="threshold" type="number" min="1" step="1" value="10"></label>
@@ -133,6 +136,8 @@
   </section>
   <section id="phase-settings" class="drawer panel" aria-labelledby="phase-title" hidden>
     <h2 id="phase-title">Intersection simulation</h2>
+    <section id="camera-views" aria-label="Concurrent camera views"></section>
+    <p id="pedestrian-evidence">Add a pedestrian waiting zone in calibration.</p>
     <ul id="coverage-list" aria-label="Approach coverage"></ul>
     <p id="approach-counts">Waiting for fresh queue evidence.</p>
     <label><input id="walk-call" type="checkbox"> Pedestrian crossing request</label>

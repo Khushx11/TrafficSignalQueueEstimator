@@ -102,3 +102,38 @@ in flight. The desktop requests only newer frame sequences and checks
 for analysis work every 150 ms, with one inference request in flight.
 The displayed inference delay measures model processing. It excludes
 camera capture, Wi-Fi transport, JPEG handling and overlay presentation.
+
+### Simultaneous cameras and pedestrian zones
+
+Open **Source → Open another camera view** for each additional input.
+Use the same browser profile and monitor address for these tabs.
+Choose different local devices or pair a different phone in each tab.
+Keep the processing views visible to avoid browser timer throttling.
+The relay supports up to four phone invitations or active streams.
+The model server supports four active camera clients with separate
+tracking, view-change checks and lane layouts.
+
+The **Intersection** drawer shows previews from the other live tabs.
+Assign each physical approach to one camera using its compass label.
+Fresh counts from different approaches are available to the simulated
+cycle planner. An approach reported by multiple cameras is marked
+ambiguous and loses priority, because overlapping vehicles cannot yet
+be matched across feeds. Remote evidence expires after 2.5 seconds.
+Phone relay slots and camera processing do not connect to a controller.
+
+For automatic pedestrian calls, open **Calibrate**, choose
+**Pedestrian waiting zone** as the region type, mark an area where
+people wait by the kerb, enter measured dimensions and save. A
+person-capable checkpoint such as the default COCO YOLO11n tracks a
+person's ground point in the zone. A continuously visible track within
+one metre of its starting point for at least two seconds can request
+a walk in **Intersection → Preview cycle**. The crossing length is an
+operator input and manual calls remain available. An absent detection
+does not certify an empty crosswalk. Person detection, tracking and
+waiting inference each can miss or falsely trigger calls in the field.
+
+The [pedestrian inference smoke test](../results/live-pedestrian-waiting-smoke.json)
+submitted a recorded U.S. DOT image repeatedly to two independent
+camera clients. Both moved from no call to waiting. The repeated
+image tests the stationary-track path. It does not score detection
+or waiting-call accuracy on continuous labelled footage.

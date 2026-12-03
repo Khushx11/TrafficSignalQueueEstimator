@@ -88,7 +88,10 @@ function renderLaneLabels() {
     button.style.left = `${Math.max(86, Math.min(root.clientWidth - 86, x + anchor[0] * w))}px`;
     button.style.top = `${Math.max(100, Math.min(root.clientHeight - 76, y + anchor[1] * h))}px`;
     const result = latestStates[lane.id];
-    button.textContent = `${laneLabel(index)} · ${displayCount(result)}`;
+    const pedestrian = latestPedestrians[lane.id];
+    const label = lane.kind === "pedestrian" ? pedestrian?.state === "waiting" && freshAt
+      ? "Waiting detected" : "Pedestrian zone" : displayCount(result);
+    button.textContent = `${laneLabel(index)} · ${label}`;
     button.dataset.tone = result?.state === "estimate" && freshAt ? "" : "warn";
     button.setAttribute("aria-pressed", String(index === inspectedLane && !byId("lane-inspector").hidden));
   });
@@ -143,6 +146,15 @@ function renderInspector() {
   if (byId("lane-inspector").hidden || inspectedLane < 0) return;
   const lane = laneLayouts()[inspectedLane];
   if (!lane) { setDrawer(null); return; }
+  if (lane.kind === "pedestrian") {
+    byId("inspect-title").textContent = laneLabel(inspectedLane);
+    byId("inspect-count").textContent = freshAt && latestPedestrians[lane.id]?.state === "waiting" ? "Waiting detected" : "No confirmed call";
+    byId("inspect-evidence").textContent = "Pedestrian waiting zone";
+    byId("inspect-reason").textContent = "A continuous, nearly stationary track can request a simulated walk.";
+    const canvas = byId("sparkline");
+    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    return;
+  }
   const result = latestStates[lane.id];
   const ids = freshAt ? result?.visible_ids ?? [] : [];
   byId("inspect-title").textContent = laneLabel(inspectedLane);
@@ -191,11 +203,14 @@ function renderCoverage() {
   const root = byId("coverage-list");
   root.replaceChildren(...["North", "East", "South", "West"].map(name => {
     const row = document.createElement("li");
-    const assigned = laneLayouts().filter(lane => lane?.approach === name && ready(lane));
-    const group = liveApproaches.find(item => item.name === name);
-    row.textContent = !assigned.length ? `${name} · No camera coverage` :
+    const assigned = laneLayouts().filter(lane => lane?.approach === name && lane.kind !== "pedestrian" && ready(lane));
+    const group = (typeof approachesAcrossViews === "function" ? approachesAcrossViews() : liveApproaches)
+      .find(item => item.name === name);
+    row.textContent = group?.overlapping ? `${name} · Overlapping camera assignments` :
+      !assigned.length && group ? `${name} · Remote camera · ${group.incomplete ? "Incomplete evidence" : "Count available"}` :
+      !assigned.length ? `${name} · No camera coverage` :
       `${name} · ${assigned.length} lane${assigned.length === 1 ? "" : "s"} · ${group && !group.incomplete ? "Count available" : "Incomplete evidence"}`;
-    row.classList.toggle("uncovered", !assigned.length);
+    row.classList.toggle("uncovered", !assigned.length && !group);
     return row;
   }));
 }
@@ -204,7 +219,7 @@ function recordEvidence(state) {
   const time = Date.now();
   const last = samples.at(-1);
   if (last && last.camera === cameraKey && time - last.time < 850) return;
-  const rows = laneLayouts().filter(ready).map(lane => {
+  const rows = laneLayouts().filter(lane => ready(lane) && lane.kind !== "pedestrian").map(lane => {
     const result = state.lanes[lane.id];
     return {time, timestamp: new Date(time).toISOString(), camera: cameraKey, lane: lane.id,
       label: lane.name || lane.id, state: result?.state || "uncertain", count: result?.count ?? null,

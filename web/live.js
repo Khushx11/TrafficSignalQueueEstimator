@@ -29,6 +29,8 @@ function syncSourceGeometry() {
   }
 }
 let latestStates = {};
+let latestPedestrians = {};
+const cameraClient = crypto.randomUUID();
 const freshnessLimit = () => Math.max(1, Math.min(10, byId("fresh-limit").valueAsNumber || 2.5)) * 1000;
 const layoutKey = () => `traffic-monitor-layout-v1:${cameraKey}`;
 
@@ -59,7 +61,7 @@ const laneLabel = index => (index === activeLane ? byId("lane-name").value.trim(
 function currentLane() {
   return {id: laneId(activeLane), points: [...points],
     width: byId("width").valueAsNumber, depth: byId("depth").valueAsNumber,
-    name: byId("lane-name").value.trim(), threshold: byId("threshold").valueAsNumber, approach: byId("approach").value};
+    kind: byId("zone-kind").value, name: byId("lane-name").value.trim(), threshold: byId("threshold").valueAsNumber, approach: byId("approach").value};
 }
 
 function ready(lane) {
@@ -82,6 +84,7 @@ function loadLane(index) {
   redoPoints.length = 0;
   byId("lane-name").value = lane?.name || "";
   byId("approach").value = lane?.approach || "";
+  byId("zone-kind").value = lane?.kind || "vehicle";
   const selector = byId("lane-select");
   selector.replaceChildren(...lanes.map((_, i) => new Option(laneLabel(i), String(i))));
   selector.value = String(index);
@@ -137,6 +140,7 @@ function invalidate() {
   frameTime = -1;
   freshAt = lastResult = 0;
   latestStates = {};
+  latestPedestrians = {};
   aboveSince.clear();
   clearApproaches();
   clearCycle();
@@ -310,12 +314,13 @@ function show(state) {
   freshAt = lastResult = now;
   lastLatency = state.inference_ms ?? null;
   latestStates = state.lanes;
+  latestPedestrians = state.pedestrians || {};
   if (state.model) byId("model-version").textContent = `Model · ${state.model}`;
   tracks = state.tracks;
   const states = state.lanes;
   const counts = Object.values(states);
   const total = counts.reduce((sum, result) => sum + (result.count ?? 0), 0);
-  byId("total-queue").textContent = layoutTotalLabel(total, counts, lanes.length);
+  byId("total-queue").textContent = layoutTotalLabel(total, counts, laneLayouts().filter(lane => lane?.kind !== "pedestrian").length);
   const format = result => result?.count == null ? "Uncertain" :
     String(result.count) + (result.state === "lower_bound" ? "+" : "");
   byId("queue").textContent = format(states[laneId(activeLane)]);
@@ -329,6 +334,7 @@ function show(state) {
   otherQueues.hidden = !otherQueues.childElementCount;
   const groups = new Map();
   laneLayouts().forEach((lane, index) => {
+    if (lane?.kind === "pedestrian") return;
     const name = lane?.approach || laneLabel(index);
     const group = groups.get(name) || {name, minimum: 0, incomplete: false, eligible: false};
     const id = laneId(index);
@@ -348,7 +354,7 @@ function show(state) {
   byId("approach-counts").textContent = liveApproaches.map(group =>
     `${group.name} · ${group.incomplete ? group.minimum ? group.minimum + "+" : "unknown" : group.minimum}`
   ).join(" / ");
-  const candidate = liveApproaches.filter(group => group.priorityEligible)
+  const candidate = approachesAcrossViews().filter(group => group.priorityEligible)
     .sort((a, b) => b.minimum - a.minimum)[0];
   byId("priority").textContent = candidate
     ? `Simulation only · recommend ${candidate.name} next.`
@@ -361,6 +367,7 @@ function show(state) {
   recordEvidence(state);
   renderInspector();
   updateStatus();
+  renderPedestrians();
   draw();
 }
 
@@ -382,7 +389,7 @@ async function sample() {
     draw();
   }
   if (!stream || request || !sourceAspect || layoutWarning || video.readyState < 2) return;
-  const layouts = laneLayouts().filter(ready).map(({id, points, width, depth}) => ({id, points, width, depth}));
+  const layouts = laneLayouts().filter(ready).map(({id, points, width, depth, kind}) => ({id, points, width, depth, kind}));
   if (!layouts.length) return;
   if (video.currentTime === frameTime) return;
   frameTime = video.currentTime;
@@ -398,7 +405,7 @@ async function sample() {
     if (revision !== generation || !body) return;
     const sentAt = performance.now();
     const response = await fetch("/live-frame", {method: "POST", body, signal: request.signal,
-      headers: {"X-Live-Layout": encodeURIComponent(JSON.stringify({session, lanes: layouts}))}});
+      headers: {"X-Live-Layout": encodeURIComponent(JSON.stringify({camera: cameraClient, session, lanes: layouts}))}});
     if (!response.ok) throw new Error("Camera analysis failed. Check the lane marks and local server.");
     const state = await response.json();
     if (revision === generation && performance.now() - sentAt <= freshnessLimit()) show(state);
@@ -511,7 +518,7 @@ byId("stop").addEventListener("click", () => {
   if (stream && confirm("Stop monitoring this camera?")) stop();
 });
 byId("reset").addEventListener("click", () => { points.length = 0; invalidate(); });
-for (const id of ["width", "depth", "threshold", "approach", "lane-name"]) byId(id).addEventListener("input", invalidate);
+for (const id of ["width", "depth", "threshold", "approach", "lane-name", "zone-kind"]) byId(id).addEventListener("input", invalidate);
 video.addEventListener("resize", () => {
   syncSourceGeometry();
   updateStatus();
@@ -544,18 +551,19 @@ for (const id of ["walk-call", "walk-length"]) byId(id).addEventListener("input"
 byId("build-cycle").addEventListener("click", () => {
   clearCycle();
   const status = byId("cycle-status");
-  const requested = byId("walk-call").checked;
+  const requested = byId("walk-call").checked || waitingAcrossViews();
+  const approaches = approachesAcrossViews();
   const metres = byId("walk-length").valueAsNumber;
   if (requested && !(metres >= 1 && metres <= 100)) {
     status.textContent = "Enter a crossing length from 1 to 100 metres.";
     return;
   }
-  if (!liveApproaches.length || performance.now() - freshAt > freshnessLimit()) {
+  if (!approaches.length && !requested) {
     status.textContent = "Wait for a fresh result from a calibrated camera.";
     return;
   }
   const crossings = requested ? [{name: "Pedestrian crossing", walk: 7, clearance: Math.ceil(metres)}] : [];
-  const timeline = planIntersection(liveApproaches, crossings);
+  const timeline = planIntersection(approaches, crossings);
   status.textContent = "Simulation snapshot · one vehicle approach at a time.";
   byId("cycle-list").replaceChildren(...timeline.map(phase => {
     const row = document.createElement("li");

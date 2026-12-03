@@ -1,5 +1,7 @@
 """Short-lived private HTTPS ingress for phone camera frames."""
 
+from base64 import b64encode
+from collections import deque
 from hmac import compare_digest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -21,71 +23,89 @@ class Pairing:
     def __init__(self, origin):
         self.origin = origin
         self.lock = Lock()
-        self.slot = None
+        self.slots = {}
+        self.failed_claims = deque()
+
+    def prune(self, now):
+        self.slots = {key: item for key, item in self.slots.items()
+                      if (now - item["received"] < 15 if item["token"] else now < item["expires"])}
 
     def start(self):
         import qrcode
 
         with self.lock:
+            now = monotonic()
+            self.prune(now)
+            if len(self.slots) >= 4:
+                raise RuntimeError("All phone slots are in use")
+            used = {item["code"] for item in self.slots.values()}
             code = f"{secrets.randbelow(1_000_000):06d}"
+            while code in used:
+                code = f"{secrets.randbelow(1_000_000):06d}"
             invitation = secrets.token_urlsafe(24)
-            self.slot = {"code": code, "invite": invitation, "expires": monotonic() + 120,
-                         "tries": 0, "token": None, "frame": None, "received": 0, "sequence": 0}
+            slot = secrets.token_urlsafe(24)
+            self.slots[slot] = {"code": code, "invite": invitation, "expires": now + 120,
+                                "token": None, "frame": None, "received": 0, "sequence": 0}
         url = f"{self.origin}/phone.html#{invitation}.{code}"
         buffer = BytesIO()
         qrcode.make(url).save(buffer, format="PNG")
-        from base64 import b64encode
-        return {"code": code, "url": url, "manual_url": f"{self.origin}/phone.html",
+        return {"slot": slot, "code": code, "url": url, "manual_url": f"{self.origin}/phone.html",
                 "qr": "data:image/png;base64," + b64encode(buffer.getvalue()).decode("ascii")}
 
     def claim(self, code, invitation, device):
+        if not isinstance(code, str) or not re.fullmatch(r"[0-9]{6}", code):
+            return None
+        if not isinstance(invitation, str) or not isinstance(device, str) or not re.fullmatch(r"[a-f0-9-]{36}", device):
+            return None
         with self.lock:
-            item = self.slot
-            if not item or item["token"] or monotonic() >= item["expires"] or item["tries"] >= 6:
+            now = monotonic()
+            self.prune(now)
+            while self.failed_claims and now - self.failed_claims[0] >= 120:
+                self.failed_claims.popleft()
+            if len(self.failed_claims) >= 6:
                 return None
-            if not isinstance(code, str) or not re.fullmatch(r"[0-9]{6}", code):
-                return None
-            item["tries"] += 1
-            if not compare_digest(code, item["code"]) or (
-                    invitation and not compare_digest(invitation, item["invite"])):
-                return None
-            if not isinstance(device, str) or not re.fullmatch(r"[a-f0-9-]{36}", device):
+            item = next((item for item in self.slots.values() if not item["token"] and
+                         compare_digest(code, item["code"]) and
+                         (not invitation or compare_digest(invitation, item["invite"]))), None)
+            if not item:
+                self.failed_claims.append(now)
                 return None
             item["device"] = device
             item["token"] = secrets.token_urlsafe(32)
-            item["received"] = monotonic()
+            item["received"] = now
             return item["token"]
 
     def phone(self, token, frame=None, disconnect=False):
         with self.lock:
-            item = self.slot
-            if not item or not item["token"] or not compare_digest(token, item["token"]):
+            now = monotonic()
+            self.prune(now)
+            slot = next((key for key, item in self.slots.items() if item["token"] and
+                         compare_digest(token, item["token"])), None)
+            if not slot:
                 return False
-            if disconnect or monotonic() - item["received"] > 15:
-                self.slot = None
-                return disconnect
+            if disconnect:
+                del self.slots[slot]
+                return True
             if frame:
+                item = self.slots[slot]
                 item["frame"] = frame
-                item["received"] = monotonic()
+                item["received"] = now
                 item["sequence"] += 1
             return True
 
-    def latest(self):
+    def latest(self, slot):
         with self.lock:
-            item = self.slot
+            now = monotonic()
+            self.prune(now)
+            item = self.slots.get(slot)
             if not item:
                 return "disconnected", 0, None, ""
-            now = monotonic()
-            if (item["token"] and now - item["received"] > 15) or (
-                    not item["token"] and now >= item["expires"]):
-                self.slot = None
-                return "expired", 0, None, ""
             frame = item["frame"] if now - item["received"] <= 2.5 else None
             return ("connected" if frame else "waiting"), item["sequence"], frame, item.get("device", "")
 
-    def stop(self):
+    def stop(self, slot):
         with self.lock:
-            self.slot = None
+            self.slots.pop(slot, None)
 
 
 def start_phone_ingress(origin, bind, cert, key):

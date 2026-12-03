@@ -14,7 +14,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from traffic_queue.consensus import combine
-from live_camera import LiveCamera
+from live_camera import LiveCameraPool
 from phone_pair import start_phone_ingress
 
 MAX_BYTES = 150 * 1024 * 1024
@@ -106,11 +106,14 @@ class Workspace(SimpleHTTPRequestHandler):
             except ImportError:
                 self.send_error(503, "Install the phone pairing dependencies")
                 return
+            except RuntimeError:
+                self.send_error(503, "All phone slots are in use")
+                return
         elif self.path == "/pair-stop":
-            pairing.stop()
+            pairing.stop(self.headers.get("X-Pairing-Slot"))
             body = b"{}"
         else:
-            status, sequence, frame, device = pairing.latest()
+            status, sequence, frame, device = pairing.latest(self.headers.get("X-Pairing-Slot"))
             headers = {"X-Pairing-Status": status, "X-Frame-Sequence": str(sequence), "X-Phone-Device": device}
             body = frame if frame and self.headers.get("X-Last-Frame-Sequence") != str(sequence) else b""
             media_type = "image/jpeg" if body else "application/octet-stream"
@@ -130,7 +133,8 @@ class Workspace(SimpleHTTPRequestHandler):
             if not 0 < size <= 500_000:
                 raise ValueError("Camera frame exceeds the upload limit")
             data = json.loads(unquote(self.headers["X-Live-Layout"]))
-            state = self.live_camera.analyze(data["session"], data.get("points"), data.get("width"), data.get("depth"),
+            camera = self.live_camera.get(data.get("camera", "legacy"))
+            state = camera.analyze(data["session"], data.get("points"), data.get("width"), data.get("depth"),
                                              self.rfile.read(size), lanes=data.get("lanes"))
             body = json.dumps(state, allow_nan=False).encode()
         except (ValueError, TypeError, KeyError, AttributeError):
@@ -167,7 +171,7 @@ def main():
     if not all(path.is_file() for path in checkpoints):
         parser.error("Checkpoint file does not exist")
     with ThreadingHTTPServer(("127.0.0.1", args.port),
-                             partial(Workspace, weights=checkpoints, live_camera=LiveCamera(checkpoints[0]))) as server:
+                             partial(Workspace, weights=checkpoints, live_camera=LiveCameraPool(checkpoints[0]))) as server:
         server.pairing = pairing
         print(f"http://127.0.0.1:{server.server_port}", flush=True)
         server.serve_forever()
