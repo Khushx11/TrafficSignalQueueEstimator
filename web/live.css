@@ -34,8 +34,8 @@ h2 { font-size: 1rem; }
 #queue { display: block; font-size: clamp(1.15rem, 3vw, 1.85rem); font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
 #priority { font-size: .8rem; }
 .controls { position: absolute; bottom: max(.75rem, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; gap: .35rem; padding: .35rem; max-width: calc(100% - 1rem); overflow-x: auto; }
-button, .controls a, input { font: inherit; color: inherit; background: #1b2935; border: 1px solid var(--border); border-radius: .45rem; }
-button, .controls a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .35rem .65rem; white-space: nowrap; text-decoration: none; cursor: pointer; }
+button, .controls a, .drawer-action, input { font: inherit; color: inherit; background: #1b2935; border: 1px solid var(--border); border-radius: .45rem; }
+button, .controls a, .drawer-action { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .35rem .65rem; white-space: nowrap; text-decoration: none; cursor: pointer; }
 button:disabled { cursor: default; opacity: .5; }
 button[aria-expanded="true"], button:hover:not(:disabled), .controls a:hover { border-color: var(--accent); }
 button.primary { background: var(--accent); border-color: var(--accent); color: #102820; font-weight: 650; }
@@ -186,6 +186,8 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 .drawer h2 { font-size: 1.4rem; letter-spacing: -.03em; }
 .drawer h3 { font-size: .9rem; }
 .drawer a { color: var(--accent); }
+.drawer .drawer-action { color: inherit; }
+.drawer-action:hover { border-color: var(--accent); }
 .drawer input[type="range"] { width: 100%; padding: 0; min-height: 44px; accent-color: var(--accent); }
 .drawer input[type="checkbox"] { accent-color: #0a65d9; width: 1.2em; height: 1.2em; vertical-align: middle; }
 .drawer label:has(input[type="checkbox"]) { min-height: 44px; align-content: center; }
