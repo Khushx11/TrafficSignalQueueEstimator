@@ -1,0 +1,3072 @@
+{
+  "source": "https://data.transportation.gov/resource/8ect-6jqj.csv",
+  "intersection": 3,
+  "approachOrder": [
+    "northbound",
+    "eastbound",
+    "southbound",
+    "westbound"
+  ],
+  "calibrationSeconds": 450,
+  "holdoutSeconds": 450,
+  "calibrationEntryCounts": [
+    127,
+    12,
+    132,
+    11
+  ],
+  "holdoutEntryCounts": [
+    135,
+    6,
+    147,
+    7
+  ],
+  "calibrationScope": "Observed through-vehicle entry profiles only; entries used as demand proxy",
+  "siteCalibration": false,
+  "scenarios": {
+    "regularWalk": {
+      "calibrationBootstrap": [
+        {
+          "seed": 419,
+          "observedVehicleEntries": [
+            136,
+            19,
+            129,
+            16
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 46906,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 156.35333333333332,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 321,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 208,
+              "peakByApproach": [
+                108,
+                5,
+                94,
+                6
+              ],
+              "spillbackApproachSeconds": 703,
+              "vehiclesServed": 92,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 208,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 40833,
+              "pedestrianDelay": 396,
+              "meanObservedVehicleDelay": 136.11,
+              "meanObservedPedestrianDelay": 39.6,
+              "longestVehicleWait": 258,
+              "longestPedestrianWait": 92,
+              "peakTotalQueue": 179,
+              "peakByApproach": [
+                91,
+                10,
+                77,
+                11
+              ],
+              "spillbackApproachSeconds": 700,
+              "vehiclesServed": 123,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 177,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 35240,
+              "pedestrianDelay": 493,
+              "meanObservedVehicleDelay": 117.46666666666667,
+              "meanObservedPedestrianDelay": 49.3,
+              "longestVehicleWait": 223,
+              "longestPedestrianWait": 138,
+              "peakTotalQueue": 155,
+              "peakByApproach": [
+                89,
+                10,
+                67,
+                11
+              ],
+              "spillbackApproachSeconds": 661,
+              "vehiclesServed": 150,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 150,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 37657,
+              "pedestrianDelay": 381,
+              "meanObservedVehicleDelay": 125.52333333333333,
+              "meanObservedPedestrianDelay": 38.1,
+              "longestVehicleWait": 244,
+              "longestPedestrianWait": 73,
+              "peakTotalQueue": 164,
+              "peakByApproach": [
+                89,
+                10,
+                74,
+                11
+              ],
+              "spillbackApproachSeconds": 661,
+              "vehiclesServed": 141,
+              "pedestriansServed": 8,
+              "vehicleBacklog": 159,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 3
+            }
+          }
+        },
+        {
+          "seed": 821,
+          "observedVehicleEntries": [
+            104,
+            18,
+            91,
+            16
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 22367,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 97.67248908296943,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 328,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 134,
+              "peakByApproach": [
+                76,
+                6,
+                58,
+                8
+              ],
+              "spillbackApproachSeconds": 458,
+              "vehiclesServed": 95,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 134,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 17994,
+              "pedestrianDelay": 368,
+              "meanObservedVehicleDelay": 78.5764192139738,
+              "meanObservedPedestrianDelay": 36.8,
+              "longestVehicleWait": 197,
+              "longestPedestrianWait": 92,
+              "peakTotalQueue": 106,
+              "peakByApproach": [
+                45,
+                9,
+                54,
+                8
+              ],
+              "spillbackApproachSeconds": 441,
+              "vehiclesServed": 123,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 106,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 14100,
+              "pedestrianDelay": 593,
+              "meanObservedVehicleDelay": 61.572052401746724,
+              "meanObservedPedestrianDelay": 59.3,
+              "longestVehicleWait": 177,
+              "longestPedestrianWait": 123,
+              "peakTotalQueue": 87,
+              "peakByApproach": [
+                36,
+                7,
+                51,
+                5
+              ],
+              "spillbackApproachSeconds": 276,
+              "vehiclesServed": 144,
+              "pedestriansServed": 7,
+              "vehicleBacklog": 85,
+              "pedestrianBacklog": 3,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 15619,
+              "pedestrianDelay": 299,
+              "meanObservedVehicleDelay": 68.20524017467248,
+              "meanObservedPedestrianDelay": 29.9,
+              "longestVehicleWait": 244,
+              "longestPedestrianWait": 58,
+              "peakTotalQueue": 96,
+              "peakByApproach": [
+                37,
+                10,
+                51,
+                7
+              ],
+              "spillbackApproachSeconds": 335,
+              "vehiclesServed": 133,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 96,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 4
+            }
+          }
+        },
+        {
+          "seed": 1229,
+          "observedVehicleEntries": [
+            136,
+            19,
+            178,
+            11
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 50324,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 146.2906976744186,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 320,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 254,
+              "peakByApproach": [
+                108,
+                5,
+                143,
+                6
+              ],
+              "spillbackApproachSeconds": 682,
+              "vehiclesServed": 90,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 254,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 45264,
+              "pedestrianDelay": 419,
+              "meanObservedVehicleDelay": 131.58139534883722,
+              "meanObservedPedestrianDelay": 41.9,
+              "longestVehicleWait": 271,
+              "longestPedestrianWait": 84,
+              "peakTotalQueue": 227,
+              "peakByApproach": [
+                95,
+                14,
+                112,
+                6
+              ],
+              "spillbackApproachSeconds": 642,
+              "vehiclesServed": 119,
+              "pedestriansServed": 8,
+              "vehicleBacklog": 225,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 41138,
+              "pedestrianDelay": 499,
+              "meanObservedVehicleDelay": 119.58720930232558,
+              "meanObservedPedestrianDelay": 49.9,
+              "longestVehicleWait": 263,
+              "longestPedestrianWait": 135,
+              "peakTotalQueue": 202,
+              "peakByApproach": [
+                97,
+                11,
+                98,
+                6
+              ],
+              "spillbackApproachSeconds": 617,
+              "vehiclesServed": 143,
+              "pedestriansServed": 8,
+              "vehicleBacklog": 201,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 42835,
+              "pedestrianDelay": 357,
+              "meanObservedVehicleDelay": 124.5203488372093,
+              "meanObservedPedestrianDelay": 35.7,
+              "longestVehicleWait": 263,
+              "longestPedestrianWait": 67,
+              "peakTotalQueue": 211,
+              "peakByApproach": [
+                87,
+                13,
+                109,
+                6
+              ],
+              "spillbackApproachSeconds": 617,
+              "vehiclesServed": 134,
+              "pedestriansServed": 8,
+              "vehicleBacklog": 210,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 3
+            }
+          }
+        },
+        {
+          "seed": 1723,
+          "observedVehicleEntries": [
+            101,
+            7,
+            146,
+            4
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 38922,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 150.86046511627907,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 319,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 183,
+              "peakByApproach": [
+                73,
+                6,
+                110,
+                2
+              ],
+              "spillbackApproachSeconds": 654,
+              "vehiclesServed": 75,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 183,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 27662,
+              "pedestrianDelay": 444,
+              "meanObservedVehicleDelay": 107.21705426356588,
+              "meanObservedPedestrianDelay": 44.4,
+              "longestVehicleWait": 231,
+              "longestPedestrianWait": 98,
+              "peakTotalQueue": 129,
+              "peakByApproach": [
+                50,
+                6,
+                77,
+                2
+              ],
+              "spillbackApproachSeconds": 602,
+              "vehiclesServed": 129,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 129,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 23699,
+              "pedestrianDelay": 589,
+              "meanObservedVehicleDelay": 91.85658914728683,
+              "meanObservedPedestrianDelay": 58.9,
+              "longestVehicleWait": 230,
+              "longestPedestrianWait": 149,
+              "peakTotalQueue": 108,
+              "peakByApproach": [
+                42,
+                3,
+                74,
+                2
+              ],
+              "spillbackApproachSeconds": 556,
+              "vehiclesServed": 150,
+              "pedestriansServed": 8,
+              "vehicleBacklog": 108,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 25234,
+              "pedestrianDelay": 457,
+              "meanObservedVehicleDelay": 97.8062015503876,
+              "meanObservedPedestrianDelay": 45.7,
+              "longestVehicleWait": 237,
+              "longestPedestrianWait": 82,
+              "peakTotalQueue": 122,
+              "peakByApproach": [
+                47,
+                4,
+                84,
+                2
+              ],
+              "spillbackApproachSeconds": 556,
+              "vehiclesServed": 136,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 122,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 4
+            }
+          }
+        },
+        {
+          "seed": 2221,
+          "observedVehicleEntries": [
+            122,
+            12,
+            160,
+            11
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 50183,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 164.5344262295082,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 358,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 215,
+              "peakByApproach": [
+                88,
+                3,
+                124,
+                5
+              ],
+              "spillbackApproachSeconds": 712,
+              "vehiclesServed": 90,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 215,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 40600,
+              "pedestrianDelay": 511,
+              "meanObservedVehicleDelay": 133.11475409836066,
+              "meanObservedPedestrianDelay": 51.1,
+              "longestVehicleWait": 262,
+              "longestPedestrianWait": 107,
+              "peakTotalQueue": 174,
+              "peakByApproach": [
+                77,
+                10,
+                85,
+                5
+              ],
+              "spillbackApproachSeconds": 671,
+              "vehiclesServed": 133,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 172,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 34923,
+              "pedestrianDelay": 648,
+              "meanObservedVehicleDelay": 114.5016393442623,
+              "meanObservedPedestrianDelay": 64.8,
+              "longestVehicleWait": 249,
+              "longestPedestrianWait": 137,
+              "peakTotalQueue": 151,
+              "peakByApproach": [
+                64,
+                10,
+                74,
+                7
+              ],
+              "spillbackApproachSeconds": 653,
+              "vehiclesServed": 154,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 151,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 38151,
+              "pedestrianDelay": 387,
+              "meanObservedVehicleDelay": 125.08524590163934,
+              "meanObservedPedestrianDelay": 38.7,
+              "longestVehicleWait": 263,
+              "longestPedestrianWait": 79,
+              "peakTotalQueue": 164,
+              "peakByApproach": [
+                78,
+                9,
+                80,
+                7
+              ],
+              "spillbackApproachSeconds": 614,
+              "vehiclesServed": 141,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 164,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 5
+            }
+          }
+        },
+        {
+          "seed": 2719,
+          "observedVehicleEntries": [
+            145,
+            22,
+            132,
+            12
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 49268,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 158.41800643086816,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 351,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 214,
+              "peakByApproach": [
+                111,
+                9,
+                96,
+                3
+              ],
+              "spillbackApproachSeconds": 774,
+              "vehiclesServed": 97,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 214,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 41468,
+              "pedestrianDelay": 493,
+              "meanObservedVehicleDelay": 133.33762057877814,
+              "meanObservedPedestrianDelay": 49.3,
+              "longestVehicleWait": 286,
+              "longestPedestrianWait": 101,
+              "peakTotalQueue": 183,
+              "peakByApproach": [
+                91,
+                14,
+                78,
+                9
+              ],
+              "spillbackApproachSeconds": 745,
+              "vehiclesServed": 133,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 178,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 34478,
+              "pedestrianDelay": 672,
+              "meanObservedVehicleDelay": 110.86173633440515,
+              "meanObservedPedestrianDelay": 67.2,
+              "longestVehicleWait": 246,
+              "longestPedestrianWait": 139,
+              "peakTotalQueue": 153,
+              "peakByApproach": [
+                86,
+                11,
+                66,
+                6
+              ],
+              "spillbackApproachSeconds": 708,
+              "vehiclesServed": 158,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 153,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 38133,
+              "pedestrianDelay": 431,
+              "meanObservedVehicleDelay": 122.61414790996784,
+              "meanObservedPedestrianDelay": 43.1,
+              "longestVehicleWait": 264,
+              "longestPedestrianWait": 77,
+              "peakTotalQueue": 165,
+              "peakByApproach": [
+                83,
+                15,
+                74,
+                9
+              ],
+              "spillbackApproachSeconds": 734,
+              "vehiclesServed": 150,
+              "pedestriansServed": 8,
+              "vehicleBacklog": 161,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 4
+            }
+          }
+        },
+        {
+          "seed": 3217,
+          "observedVehicleEntries": [
+            112,
+            15,
+            111,
+            13
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 39637,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 157.91633466135457,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 348,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 156,
+              "peakByApproach": [
+                78,
+                4,
+                78,
+                6
+              ],
+              "spillbackApproachSeconds": 777,
+              "vehiclesServed": 95,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 156,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 32317,
+              "pedestrianDelay": 454,
+              "meanObservedVehicleDelay": 128.75298804780877,
+              "meanObservedPedestrianDelay": 45.4,
+              "longestVehicleWait": 251,
+              "longestPedestrianWait": 93,
+              "peakTotalQueue": 124,
+              "peakByApproach": [
+                59,
+                7,
+                54,
+                10
+              ],
+              "spillbackApproachSeconds": 767,
+              "vehiclesServed": 130,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 121,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 25758,
+              "pedestrianDelay": 590,
+              "meanObservedVehicleDelay": 102.62151394422311,
+              "meanObservedPedestrianDelay": 59,
+              "longestVehicleWait": 218,
+              "longestPedestrianWait": 123,
+              "peakTotalQueue": 98,
+              "peakByApproach": [
+                48,
+                5,
+                49,
+                7
+              ],
+              "spillbackApproachSeconds": 705,
+              "vehiclesServed": 157,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 94,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 29537,
+              "pedestrianDelay": 355,
+              "meanObservedVehicleDelay": 117.67729083665338,
+              "meanObservedPedestrianDelay": 35.5,
+              "longestVehicleWait": 244,
+              "longestPedestrianWait": 67,
+              "peakTotalQueue": 119,
+              "peakByApproach": [
+                62,
+                6,
+                55,
+                7
+              ],
+              "spillbackApproachSeconds": 749,
+              "vehiclesServed": 148,
+              "pedestriansServed": 8,
+              "vehicleBacklog": 103,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 4
+            }
+          }
+        },
+        {
+          "seed": 3719,
+          "observedVehicleEntries": [
+            138,
+            9,
+            141,
+            8
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 41968,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 141.78378378378378,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 271,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 213,
+              "peakByApproach": [
+                105,
+                3,
+                105,
+                5
+              ],
+              "spillbackApproachSeconds": 581,
+              "vehiclesServed": 83,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 213,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 34978,
+              "pedestrianDelay": 455,
+              "meanObservedVehicleDelay": 118.16891891891892,
+              "meanObservedPedestrianDelay": 45.5,
+              "longestVehicleWait": 239,
+              "longestPedestrianWait": 97,
+              "peakTotalQueue": 173,
+              "peakByApproach": [
+                83,
+                5,
+                82,
+                6
+              ],
+              "spillbackApproachSeconds": 567,
+              "vehiclesServed": 123,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 173,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 31069,
+              "pedestrianDelay": 566,
+              "meanObservedVehicleDelay": 104.96283783783784,
+              "meanObservedPedestrianDelay": 56.6,
+              "longestVehicleWait": 228,
+              "longestPedestrianWait": 122,
+              "peakTotalQueue": 150,
+              "peakByApproach": [
+                81,
+                5,
+                78,
+                7
+              ],
+              "spillbackApproachSeconds": 556,
+              "vehiclesServed": 146,
+              "pedestriansServed": 7,
+              "vehicleBacklog": 150,
+              "pedestrianBacklog": 3,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 31727,
+              "pedestrianDelay": 387,
+              "meanObservedVehicleDelay": 107.1858108108108,
+              "meanObservedPedestrianDelay": 38.7,
+              "longestVehicleWait": 240,
+              "longestPedestrianWait": 85,
+              "peakTotalQueue": 162,
+              "peakByApproach": [
+                86,
+                5,
+                78,
+                7
+              ],
+              "spillbackApproachSeconds": 556,
+              "vehiclesServed": 134,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 162,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 4
+            }
+          }
+        },
+        {
+          "seed": 4211,
+          "observedVehicleEntries": [
+            121,
+            20,
+            127,
+            11
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 47647,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 170.77777777777777,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 356,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 180,
+              "peakByApproach": [
+                88,
+                8,
+                94,
+                5
+              ],
+              "spillbackApproachSeconds": 733,
+              "vehiclesServed": 99,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 180,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 40570,
+              "pedestrianDelay": 498,
+              "meanObservedVehicleDelay": 145.41218637992833,
+              "meanObservedPedestrianDelay": 49.8,
+              "longestVehicleWait": 295,
+              "longestPedestrianWait": 102,
+              "peakTotalQueue": 151,
+              "peakByApproach": [
+                62,
+                15,
+                68,
+                11
+              ],
+              "spillbackApproachSeconds": 733,
+              "vehiclesServed": 132,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 147,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 35914,
+              "pedestrianDelay": 699,
+              "meanObservedVehicleDelay": 128.72401433691758,
+              "meanObservedPedestrianDelay": 69.9,
+              "longestVehicleWait": 293,
+              "longestPedestrianWait": 165,
+              "peakTotalQueue": 129,
+              "peakByApproach": [
+                55,
+                14,
+                64,
+                11
+              ],
+              "spillbackApproachSeconds": 733,
+              "vehiclesServed": 157,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 122,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 38423,
+              "pedestrianDelay": 381,
+              "meanObservedVehicleDelay": 137.7168458781362,
+              "meanObservedPedestrianDelay": 38.1,
+              "longestVehicleWait": 297,
+              "longestPedestrianWait": 81,
+              "peakTotalQueue": 145,
+              "peakByApproach": [
+                58,
+                15,
+                67,
+                11
+              ],
+              "spillbackApproachSeconds": 727,
+              "vehiclesServed": 140,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 139,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 5
+            }
+          }
+        },
+        {
+          "seed": 4721,
+          "observedVehicleEntries": [
+            136,
+            21,
+            126,
+            15
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 40542,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 136.04697986577182,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 319,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 199,
+              "peakByApproach": [
+                104,
+                5,
+                90,
+                6
+              ],
+              "spillbackApproachSeconds": 688,
+              "vehiclesServed": 99,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 199,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 31513,
+              "pedestrianDelay": 445,
+              "meanObservedVehicleDelay": 105.74832214765101,
+              "meanObservedPedestrianDelay": 44.5,
+              "longestVehicleWait": 229,
+              "longestPedestrianWait": 97,
+              "peakTotalQueue": 165,
+              "peakByApproach": [
+                82,
+                9,
+                74,
+                5
+              ],
+              "spillbackApproachSeconds": 636,
+              "vehiclesServed": 133,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 165,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 27782,
+              "pedestrianDelay": 546,
+              "meanObservedVehicleDelay": 93.22818791946308,
+              "meanObservedPedestrianDelay": 54.6,
+              "longestVehicleWait": 203,
+              "longestPedestrianWait": 120,
+              "peakTotalQueue": 143,
+              "peakByApproach": [
+                67,
+                14,
+                63,
+                5
+              ],
+              "spillbackApproachSeconds": 552,
+              "vehiclesServed": 157,
+              "pedestriansServed": 8,
+              "vehicleBacklog": 141,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 29673,
+              "pedestrianDelay": 459,
+              "meanObservedVehicleDelay": 99.5738255033557,
+              "meanObservedPedestrianDelay": 45.9,
+              "longestVehicleWait": 224,
+              "longestPedestrianWait": 79,
+              "peakTotalQueue": 152,
+              "peakByApproach": [
+                70,
+                14,
+                67,
+                9
+              ],
+              "spillbackApproachSeconds": 552,
+              "vehiclesServed": 148,
+              "pedestriansServed": 8,
+              "vehicleBacklog": 150,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 3
+            }
+          }
+        },
+        {
+          "seed": 5227,
+          "observedVehicleEntries": [
+            112,
+            14,
+            142,
+            8
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 44481,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 161.16304347826087,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 346,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 196,
+              "peakByApproach": [
+                84,
+                5,
+                106,
+                3
+              ],
+              "spillbackApproachSeconds": 733,
+              "vehiclesServed": 80,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 196,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 36425,
+              "pedestrianDelay": 388,
+              "meanObservedVehicleDelay": 131.9746376811594,
+              "meanObservedPedestrianDelay": 38.8,
+              "longestVehicleWait": 290,
+              "longestPedestrianWait": 90,
+              "peakTotalQueue": 154,
+              "peakByApproach": [
+                72,
+                6,
+                79,
+                5
+              ],
+              "spillbackApproachSeconds": 731,
+              "vehiclesServed": 124,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 152,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 31039,
+              "pedestrianDelay": 479,
+              "meanObservedVehicleDelay": 112.46014492753623,
+              "meanObservedPedestrianDelay": 47.9,
+              "longestVehicleWait": 233,
+              "longestPedestrianWait": 136,
+              "peakTotalQueue": 130,
+              "peakByApproach": [
+                56,
+                10,
+                71,
+                5
+              ],
+              "spillbackApproachSeconds": 716,
+              "vehiclesServed": 150,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 126,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 33123,
+              "pedestrianDelay": 421,
+              "meanObservedVehicleDelay": 120.01086956521739,
+              "meanObservedPedestrianDelay": 42.1,
+              "longestVehicleWait": 253,
+              "longestPedestrianWait": 77,
+              "peakTotalQueue": 140,
+              "peakByApproach": [
+                61,
+                10,
+                76,
+                5
+              ],
+              "spillbackApproachSeconds": 716,
+              "vehiclesServed": 141,
+              "pedestriansServed": 8,
+              "vehicleBacklog": 135,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 3
+            }
+          }
+        },
+        {
+          "seed": 5717,
+          "observedVehicleEntries": [
+            185,
+            13,
+            153,
+            10
+          ],
+          "pedestrians": 10,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 56405,
+              "pedestrianDelay": 575,
+              "meanObservedVehicleDelay": 156.24653739612188,
+              "meanObservedPedestrianDelay": 57.5,
+              "longestVehicleWait": 340,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 273,
+              "peakByApproach": [
+                153,
+                4,
+                117,
+                4
+              ],
+              "spillbackApproachSeconds": 693,
+              "vehiclesServed": 88,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 273,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 47641,
+              "pedestrianDelay": 498,
+              "meanObservedVehicleDelay": 131.96952908587258,
+              "meanObservedPedestrianDelay": 49.8,
+              "longestVehicleWait": 280,
+              "longestPedestrianWait": 108,
+              "peakTotalQueue": 228,
+              "peakByApproach": [
+                116,
+                9,
+                105,
+                4
+              ],
+              "spillbackApproachSeconds": 671,
+              "vehiclesServed": 133,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 228,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 42748,
+              "pedestrianDelay": 656,
+              "meanObservedVehicleDelay": 118.41551246537396,
+              "meanObservedPedestrianDelay": 65.6,
+              "longestVehicleWait": 262,
+              "longestPedestrianWait": 150,
+              "peakTotalQueue": 202,
+              "peakByApproach": [
+                107,
+                7,
+                98,
+                9
+              ],
+              "spillbackApproachSeconds": 652,
+              "vehiclesServed": 159,
+              "pedestriansServed": 9,
+              "vehicleBacklog": 202,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 45745,
+              "pedestrianDelay": 351,
+              "meanObservedVehicleDelay": 126.7174515235457,
+              "meanObservedPedestrianDelay": 35.1,
+              "longestVehicleWait": 279,
+              "longestPedestrianWait": 67,
+              "peakTotalQueue": 216,
+              "peakByApproach": [
+                107,
+                9,
+                106,
+                10
+              ],
+              "spillbackApproachSeconds": 652,
+              "vehiclesServed": 145,
+              "pedestriansServed": 10,
+              "vehicleBacklog": 216,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 4
+            }
+          }
+        }
+      ],
+      "calibrationSummary": {
+        "fixed": {
+          "vehicleDelay": {
+            "median": 45693.5,
+            "min": 22367,
+            "max": 56405
+          },
+          "pedestrianDelay": {
+            "median": 575,
+            "min": 575,
+            "max": 575
+          },
+          "meanObservedVehicleDelay": {
+            "median": 156.29993536472762,
+            "min": 97.67248908296943,
+            "max": 170.77777777777777
+          },
+          "meanObservedPedestrianDelay": {
+            "median": 57.5,
+            "min": 57.5,
+            "max": 57.5
+          },
+          "longestVehicleWait": {
+            "median": 334,
+            "min": 271,
+            "max": 358
+          },
+          "longestPedestrianWait": {
+            "median": 106,
+            "min": 106,
+            "max": 106
+          },
+          "peakTotalQueue": {
+            "median": 203.5,
+            "min": 134,
+            "max": 273
+          },
+          "spillbackApproachSeconds": {
+            "median": 698,
+            "min": 458,
+            "max": 777
+          },
+          "vehiclesServed": {
+            "median": 91,
+            "min": 75,
+            "max": 99
+          },
+          "pedestriansServed": {
+            "median": 10,
+            "min": 10,
+            "max": 10
+          },
+          "vehicleBacklog": {
+            "median": 203.5,
+            "min": 134,
+            "max": 273
+          },
+          "pedestrianBacklog": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "expeditedWalks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "actuated": {
+          "vehicleDelay": {
+            "median": 38497.5,
+            "min": 17994,
+            "max": 47641
+          },
+          "pedestrianDelay": {
+            "median": 449.5,
+            "min": 368,
+            "max": 511
+          },
+          "meanObservedVehicleDelay": {
+            "median": 131.7754622173549,
+            "min": 78.5764192139738,
+            "max": 145.41218637992833
+          },
+          "meanObservedPedestrianDelay": {
+            "median": 44.95,
+            "min": 36.8,
+            "max": 51.1
+          },
+          "longestVehicleWait": {
+            "median": 260,
+            "min": 197,
+            "max": 295
+          },
+          "longestPedestrianWait": {
+            "median": 97,
+            "min": 84,
+            "max": 108
+          },
+          "peakTotalQueue": {
+            "median": 169,
+            "min": 106,
+            "max": 228
+          },
+          "spillbackApproachSeconds": {
+            "median": 671,
+            "min": 441,
+            "max": 767
+          },
+          "vehiclesServed": {
+            "median": 129.5,
+            "min": 119,
+            "max": 133
+          },
+          "pedestriansServed": {
+            "median": 9,
+            "min": 8,
+            "max": 9
+          },
+          "vehicleBacklog": {
+            "median": 168.5,
+            "min": 106,
+            "max": 228
+          },
+          "pedestrianBacklog": {
+            "median": 1,
+            "min": 1,
+            "max": 2
+          },
+          "expeditedWalks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "queueAware": {
+          "vehicleDelay": {
+            "median": 32773.5,
+            "min": 14100,
+            "max": 42748
+          },
+          "pedestrianDelay": {
+            "median": 589.5,
+            "min": 479,
+            "max": 699
+          },
+          "meanObservedVehicleDelay": {
+            "median": 111.66094063097069,
+            "min": 61.572052401746724,
+            "max": 128.72401433691758
+          },
+          "meanObservedPedestrianDelay": {
+            "median": 58.95,
+            "min": 47.9,
+            "max": 69.9
+          },
+          "longestVehicleWait": {
+            "median": 231.5,
+            "min": 177,
+            "max": 293
+          },
+          "longestPedestrianWait": {
+            "median": 136.5,
+            "min": 120,
+            "max": 165
+          },
+          "peakTotalQueue": {
+            "median": 146.5,
+            "min": 87,
+            "max": 202
+          },
+          "spillbackApproachSeconds": {
+            "median": 652.5,
+            "min": 276,
+            "max": 733
+          },
+          "vehiclesServed": {
+            "median": 152,
+            "min": 143,
+            "max": 159
+          },
+          "pedestriansServed": {
+            "median": 9,
+            "min": 7,
+            "max": 10
+          },
+          "vehicleBacklog": {
+            "median": 145.5,
+            "min": 85,
+            "max": 202
+          },
+          "pedestrianBacklog": {
+            "median": 1,
+            "min": 0,
+            "max": 3
+          },
+          "expeditedWalks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "protectedQueueAware": {
+          "vehicleDelay": {
+            "median": 35390,
+            "min": 15619,
+            "max": 45745
+          },
+          "pedestrianDelay": {
+            "median": 384,
+            "min": 299,
+            "max": 459
+          },
+          "meanObservedVehicleDelay": {
+            "median": 121.31250873759262,
+            "min": 68.20524017467248,
+            "max": 137.7168458781362
+          },
+          "meanObservedPedestrianDelay": {
+            "median": 38.400000000000006,
+            "min": 29.9,
+            "max": 45.9
+          },
+          "longestVehicleWait": {
+            "median": 248.5,
+            "min": 224,
+            "max": 297
+          },
+          "longestPedestrianWait": {
+            "median": 77,
+            "min": 58,
+            "max": 85
+          },
+          "peakTotalQueue": {
+            "median": 157,
+            "min": 96,
+            "max": 216
+          },
+          "spillbackApproachSeconds": {
+            "median": 634.5,
+            "min": 335,
+            "max": 749
+          },
+          "vehiclesServed": {
+            "median": 141,
+            "min": 133,
+            "max": 150
+          },
+          "pedestriansServed": {
+            "median": 9,
+            "min": 8,
+            "max": 10
+          },
+          "vehicleBacklog": {
+            "median": 154.5,
+            "min": 96,
+            "max": 216
+          },
+          "pedestrianBacklog": {
+            "median": 1,
+            "min": 0,
+            "max": 2
+          },
+          "expeditedWalks": {
+            "median": 4,
+            "min": 3,
+            "max": 5
+          }
+        }
+      },
+      "chronologicalHoldout": {
+        "seed": null,
+        "observedVehicleEntries": [
+          135,
+          6,
+          147,
+          7
+        ],
+        "pedestrians": 10,
+        "policies": {
+          "fixed": {
+            "vehicleDelay": 49250,
+            "pedestrianDelay": 575,
+            "meanObservedVehicleDelay": 166.94915254237287,
+            "meanObservedPedestrianDelay": 57.5,
+            "longestVehicleWait": 335,
+            "longestPedestrianWait": 106,
+            "peakTotalQueue": 217,
+            "peakByApproach": [
+              105,
+              2,
+              111,
+              4
+            ],
+            "spillbackApproachSeconds": 801,
+            "vehiclesServed": 78,
+            "pedestriansServed": 10,
+            "vehicleBacklog": 217,
+            "pedestrianBacklog": 0,
+            "expeditedWalks": 0
+          },
+          "actuated": {
+            "vehicleDelay": 37232,
+            "pedestrianDelay": 412,
+            "meanObservedVehicleDelay": 126.21016949152542,
+            "meanObservedPedestrianDelay": 41.2,
+            "longestVehicleWait": 272,
+            "longestPedestrianWait": 88,
+            "peakTotalQueue": 167,
+            "peakByApproach": [
+              81,
+              5,
+              82,
+              5
+            ],
+            "spillbackApproachSeconds": 718,
+            "vehiclesServed": 128,
+            "pedestriansServed": 9,
+            "vehicleBacklog": 167,
+            "pedestrianBacklog": 1,
+            "expeditedWalks": 0
+          },
+          "queueAware": {
+            "vehicleDelay": 32336,
+            "pedestrianDelay": 740,
+            "meanObservedVehicleDelay": 109.6135593220339,
+            "meanObservedPedestrianDelay": 74,
+            "longestVehicleWait": 218,
+            "longestPedestrianWait": 166,
+            "peakTotalQueue": 141,
+            "peakByApproach": [
+              67,
+              3,
+              66,
+              5
+            ],
+            "spillbackApproachSeconds": 694,
+            "vehiclesServed": 154,
+            "pedestriansServed": 9,
+            "vehicleBacklog": 141,
+            "pedestrianBacklog": 1,
+            "expeditedWalks": 0
+          },
+          "protectedQueueAware": {
+            "vehicleDelay": 35150,
+            "pedestrianDelay": 419,
+            "meanObservedVehicleDelay": 119.15254237288136,
+            "meanObservedPedestrianDelay": 41.9,
+            "longestVehicleWait": 233,
+            "longestPedestrianWait": 74,
+            "peakTotalQueue": 150,
+            "peakByApproach": [
+              74,
+              3,
+              77,
+              5
+            ],
+            "spillbackApproachSeconds": 667,
+            "vehiclesServed": 145,
+            "pedestriansServed": 8,
+            "vehicleBacklog": 150,
+            "pedestrianBacklog": 2,
+            "expeditedWalks": 4
+          }
+        }
+      }
+    },
+    "pedestrianSurge": {
+      "calibrationBootstrap": [
+        {
+          "seed": 419,
+          "observedVehicleEntries": [
+            136,
+            19,
+            129,
+            16
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 46906,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 156.35333333333332,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 321,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 208,
+              "peakByApproach": [
+                108,
+                5,
+                94,
+                6
+              ],
+              "spillbackApproachSeconds": 703,
+              "vehiclesServed": 92,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 208,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 40833,
+              "pedestrianDelay": 1514,
+              "meanObservedVehicleDelay": 136.11,
+              "meanObservedPedestrianDelay": 40.91891891891892,
+              "longestVehicleWait": 258,
+              "longestPedestrianWait": 98,
+              "peakTotalQueue": 179,
+              "peakByApproach": [
+                91,
+                10,
+                77,
+                11
+              ],
+              "spillbackApproachSeconds": 700,
+              "vehiclesServed": 123,
+              "pedestriansServed": 32,
+              "vehicleBacklog": 177,
+              "pedestrianBacklog": 5,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 35240,
+              "pedestrianDelay": 2205,
+              "meanObservedVehicleDelay": 117.46666666666667,
+              "meanObservedPedestrianDelay": 59.5945945945946,
+              "longestVehicleWait": 223,
+              "longestPedestrianWait": 169,
+              "peakTotalQueue": 155,
+              "peakByApproach": [
+                89,
+                10,
+                67,
+                11
+              ],
+              "spillbackApproachSeconds": 661,
+              "vehiclesServed": 150,
+              "pedestriansServed": 32,
+              "vehicleBacklog": 150,
+              "pedestrianBacklog": 5,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 40328,
+              "pedestrianDelay": 1039,
+              "meanObservedVehicleDelay": 134.42666666666668,
+              "meanObservedPedestrianDelay": 28.08108108108108,
+              "longestVehicleWait": 279,
+              "longestPedestrianWait": 65,
+              "peakTotalQueue": 184,
+              "peakByApproach": [
+                89,
+                13,
+                82,
+                11
+              ],
+              "spillbackApproachSeconds": 661,
+              "vehiclesServed": 120,
+              "pedestriansServed": 34,
+              "vehicleBacklog": 180,
+              "pedestrianBacklog": 3,
+              "expeditedWalks": 5
+            }
+          }
+        },
+        {
+          "seed": 821,
+          "observedVehicleEntries": [
+            104,
+            18,
+            91,
+            16
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 22367,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 97.67248908296943,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 328,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 134,
+              "peakByApproach": [
+                76,
+                6,
+                58,
+                8
+              ],
+              "spillbackApproachSeconds": 458,
+              "vehiclesServed": 95,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 134,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 17994,
+              "pedestrianDelay": 1625,
+              "meanObservedVehicleDelay": 78.5764192139738,
+              "meanObservedPedestrianDelay": 43.91891891891892,
+              "longestVehicleWait": 197,
+              "longestPedestrianWait": 105,
+              "peakTotalQueue": 106,
+              "peakByApproach": [
+                45,
+                9,
+                54,
+                8
+              ],
+              "spillbackApproachSeconds": 441,
+              "vehiclesServed": 123,
+              "pedestriansServed": 32,
+              "vehicleBacklog": 106,
+              "pedestrianBacklog": 5,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 14100,
+              "pedestrianDelay": 2025,
+              "meanObservedVehicleDelay": 61.572052401746724,
+              "meanObservedPedestrianDelay": 54.729729729729726,
+              "longestVehicleWait": 177,
+              "longestPedestrianWait": 119,
+              "peakTotalQueue": 87,
+              "peakByApproach": [
+                36,
+                7,
+                51,
+                5
+              ],
+              "spillbackApproachSeconds": 276,
+              "vehiclesServed": 144,
+              "pedestriansServed": 27,
+              "vehicleBacklog": 85,
+              "pedestrianBacklog": 10,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 18082,
+              "pedestrianDelay": 1162,
+              "meanObservedVehicleDelay": 78.96069868995633,
+              "meanObservedPedestrianDelay": 31.405405405405407,
+              "longestVehicleWait": 214,
+              "longestPedestrianWait": 77,
+              "peakTotalQueue": 106,
+              "peakByApproach": [
+                52,
+                9,
+                51,
+                8
+              ],
+              "spillbackApproachSeconds": 382,
+              "vehiclesServed": 123,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 106,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 5
+            }
+          }
+        },
+        {
+          "seed": 1229,
+          "observedVehicleEntries": [
+            136,
+            19,
+            178,
+            11
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 50324,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 146.2906976744186,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 320,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 254,
+              "peakByApproach": [
+                108,
+                5,
+                143,
+                6
+              ],
+              "spillbackApproachSeconds": 682,
+              "vehiclesServed": 90,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 254,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 45264,
+              "pedestrianDelay": 1559,
+              "meanObservedVehicleDelay": 131.58139534883722,
+              "meanObservedPedestrianDelay": 42.13513513513514,
+              "longestVehicleWait": 271,
+              "longestPedestrianWait": 105,
+              "peakTotalQueue": 227,
+              "peakByApproach": [
+                95,
+                14,
+                112,
+                6
+              ],
+              "spillbackApproachSeconds": 642,
+              "vehiclesServed": 119,
+              "pedestriansServed": 32,
+              "vehicleBacklog": 225,
+              "pedestrianBacklog": 5,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 41138,
+              "pedestrianDelay": 2094,
+              "meanObservedVehicleDelay": 119.58720930232558,
+              "meanObservedPedestrianDelay": 56.5945945945946,
+              "longestVehicleWait": 263,
+              "longestPedestrianWait": 143,
+              "peakTotalQueue": 202,
+              "peakByApproach": [
+                97,
+                11,
+                98,
+                6
+              ],
+              "spillbackApproachSeconds": 617,
+              "vehiclesServed": 143,
+              "pedestriansServed": 28,
+              "vehicleBacklog": 201,
+              "pedestrianBacklog": 9,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 46231,
+              "pedestrianDelay": 1036,
+              "meanObservedVehicleDelay": 134.3924418604651,
+              "meanObservedPedestrianDelay": 28,
+              "longestVehicleWait": 277,
+              "longestPedestrianWait": 67,
+              "peakTotalQueue": 232,
+              "peakByApproach": [
+                97,
+                14,
+                115,
+                6
+              ],
+              "spillbackApproachSeconds": 669,
+              "vehiclesServed": 114,
+              "pedestriansServed": 34,
+              "vehicleBacklog": 230,
+              "pedestrianBacklog": 3,
+              "expeditedWalks": 5
+            }
+          }
+        },
+        {
+          "seed": 1723,
+          "observedVehicleEntries": [
+            101,
+            7,
+            146,
+            4
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 38922,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 150.86046511627907,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 319,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 183,
+              "peakByApproach": [
+                73,
+                6,
+                110,
+                2
+              ],
+              "spillbackApproachSeconds": 654,
+              "vehiclesServed": 75,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 183,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 27662,
+              "pedestrianDelay": 1533,
+              "meanObservedVehicleDelay": 107.21705426356588,
+              "meanObservedPedestrianDelay": 41.432432432432435,
+              "longestVehicleWait": 231,
+              "longestPedestrianWait": 103,
+              "peakTotalQueue": 129,
+              "peakByApproach": [
+                50,
+                6,
+                77,
+                2
+              ],
+              "spillbackApproachSeconds": 602,
+              "vehiclesServed": 129,
+              "pedestriansServed": 33,
+              "vehicleBacklog": 129,
+              "pedestrianBacklog": 4,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 23699,
+              "pedestrianDelay": 2060,
+              "meanObservedVehicleDelay": 91.85658914728683,
+              "meanObservedPedestrianDelay": 55.67567567567568,
+              "longestVehicleWait": 230,
+              "longestPedestrianWait": 145,
+              "peakTotalQueue": 108,
+              "peakByApproach": [
+                42,
+                3,
+                74,
+                2
+              ],
+              "spillbackApproachSeconds": 556,
+              "vehiclesServed": 150,
+              "pedestriansServed": 29,
+              "vehicleBacklog": 108,
+              "pedestrianBacklog": 8,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 28324,
+              "pedestrianDelay": 1117,
+              "meanObservedVehicleDelay": 109.78294573643412,
+              "meanObservedPedestrianDelay": 30.18918918918919,
+              "longestVehicleWait": 238,
+              "longestPedestrianWait": 76,
+              "peakTotalQueue": 137,
+              "peakByApproach": [
+                54,
+                5,
+                81,
+                2
+              ],
+              "spillbackApproachSeconds": 613,
+              "vehiclesServed": 121,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 137,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 5
+            }
+          }
+        },
+        {
+          "seed": 2221,
+          "observedVehicleEntries": [
+            122,
+            12,
+            160,
+            11
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 50183,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 164.5344262295082,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 358,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 215,
+              "peakByApproach": [
+                88,
+                3,
+                124,
+                5
+              ],
+              "spillbackApproachSeconds": 712,
+              "vehiclesServed": 90,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 215,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 40600,
+              "pedestrianDelay": 1679,
+              "meanObservedVehicleDelay": 133.11475409836066,
+              "meanObservedPedestrianDelay": 45.37837837837838,
+              "longestVehicleWait": 262,
+              "longestPedestrianWait": 108,
+              "peakTotalQueue": 174,
+              "peakByApproach": [
+                77,
+                10,
+                85,
+                5
+              ],
+              "spillbackApproachSeconds": 671,
+              "vehiclesServed": 133,
+              "pedestriansServed": 35,
+              "vehicleBacklog": 172,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 34923,
+              "pedestrianDelay": 2452,
+              "meanObservedVehicleDelay": 114.5016393442623,
+              "meanObservedPedestrianDelay": 66.27027027027027,
+              "longestVehicleWait": 249,
+              "longestPedestrianWait": 152,
+              "peakTotalQueue": 151,
+              "peakByApproach": [
+                64,
+                10,
+                74,
+                7
+              ],
+              "spillbackApproachSeconds": 653,
+              "vehiclesServed": 154,
+              "pedestriansServed": 36,
+              "vehicleBacklog": 151,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 40286,
+              "pedestrianDelay": 1124,
+              "meanObservedVehicleDelay": 132.08524590163935,
+              "meanObservedPedestrianDelay": 30.37837837837838,
+              "longestVehicleWait": 268,
+              "longestPedestrianWait": 74,
+              "peakTotalQueue": 177,
+              "peakByApproach": [
+                78,
+                8,
+                88,
+                6
+              ],
+              "spillbackApproachSeconds": 648,
+              "vehiclesServed": 128,
+              "pedestriansServed": 36,
+              "vehicleBacklog": 177,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 6
+            }
+          }
+        },
+        {
+          "seed": 2719,
+          "observedVehicleEntries": [
+            145,
+            22,
+            132,
+            12
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 49268,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 158.41800643086816,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 351,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 214,
+              "peakByApproach": [
+                111,
+                9,
+                96,
+                3
+              ],
+              "spillbackApproachSeconds": 774,
+              "vehiclesServed": 97,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 214,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 41468,
+              "pedestrianDelay": 1729,
+              "meanObservedVehicleDelay": 133.33762057877814,
+              "meanObservedPedestrianDelay": 46.729729729729726,
+              "longestVehicleWait": 286,
+              "longestPedestrianWait": 108,
+              "peakTotalQueue": 183,
+              "peakByApproach": [
+                91,
+                14,
+                78,
+                9
+              ],
+              "spillbackApproachSeconds": 745,
+              "vehiclesServed": 133,
+              "pedestriansServed": 35,
+              "vehicleBacklog": 178,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 34478,
+              "pedestrianDelay": 2391,
+              "meanObservedVehicleDelay": 110.86173633440515,
+              "meanObservedPedestrianDelay": 64.62162162162163,
+              "longestVehicleWait": 246,
+              "longestPedestrianWait": 145,
+              "peakTotalQueue": 153,
+              "peakByApproach": [
+                86,
+                11,
+                66,
+                6
+              ],
+              "spillbackApproachSeconds": 708,
+              "vehiclesServed": 158,
+              "pedestriansServed": 36,
+              "vehicleBacklog": 153,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 40699,
+              "pedestrianDelay": 1051,
+              "meanObservedVehicleDelay": 130.86495176848874,
+              "meanObservedPedestrianDelay": 28.405405405405407,
+              "longestVehicleWait": 302,
+              "longestPedestrianWait": 69,
+              "peakTotalQueue": 185,
+              "peakByApproach": [
+                83,
+                15,
+                78,
+                10
+              ],
+              "spillbackApproachSeconds": 734,
+              "vehiclesServed": 130,
+              "pedestriansServed": 35,
+              "vehicleBacklog": 181,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 6
+            }
+          }
+        },
+        {
+          "seed": 3217,
+          "observedVehicleEntries": [
+            112,
+            15,
+            111,
+            13
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 39637,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 157.91633466135457,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 348,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 156,
+              "peakByApproach": [
+                78,
+                4,
+                78,
+                6
+              ],
+              "spillbackApproachSeconds": 777,
+              "vehiclesServed": 95,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 156,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 32317,
+              "pedestrianDelay": 1735,
+              "meanObservedVehicleDelay": 128.75298804780877,
+              "meanObservedPedestrianDelay": 46.891891891891895,
+              "longestVehicleWait": 251,
+              "longestPedestrianWait": 108,
+              "peakTotalQueue": 124,
+              "peakByApproach": [
+                59,
+                7,
+                54,
+                10
+              ],
+              "spillbackApproachSeconds": 767,
+              "vehiclesServed": 130,
+              "pedestriansServed": 34,
+              "vehicleBacklog": 121,
+              "pedestrianBacklog": 3,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 25758,
+              "pedestrianDelay": 2300,
+              "meanObservedVehicleDelay": 102.62151394422311,
+              "meanObservedPedestrianDelay": 62.16216216216216,
+              "longestVehicleWait": 218,
+              "longestPedestrianWait": 153,
+              "peakTotalQueue": 98,
+              "peakByApproach": [
+                48,
+                5,
+                49,
+                7
+              ],
+              "spillbackApproachSeconds": 705,
+              "vehiclesServed": 157,
+              "pedestriansServed": 35,
+              "vehicleBacklog": 94,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 31263,
+              "pedestrianDelay": 1119,
+              "meanObservedVehicleDelay": 124.55378486055777,
+              "meanObservedPedestrianDelay": 30.243243243243242,
+              "longestVehicleWait": 260,
+              "longestPedestrianWait": 74,
+              "peakTotalQueue": 126,
+              "peakByApproach": [
+                64,
+                9,
+                58,
+                9
+              ],
+              "spillbackApproachSeconds": 749,
+              "vehiclesServed": 131,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 120,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 6
+            }
+          }
+        },
+        {
+          "seed": 3719,
+          "observedVehicleEntries": [
+            138,
+            9,
+            141,
+            8
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 41968,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 141.78378378378378,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 271,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 213,
+              "peakByApproach": [
+                105,
+                3,
+                105,
+                5
+              ],
+              "spillbackApproachSeconds": 581,
+              "vehiclesServed": 83,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 213,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 34978,
+              "pedestrianDelay": 1568,
+              "meanObservedVehicleDelay": 118.16891891891892,
+              "meanObservedPedestrianDelay": 42.37837837837838,
+              "longestVehicleWait": 239,
+              "longestPedestrianWait": 103,
+              "peakTotalQueue": 173,
+              "peakByApproach": [
+                83,
+                5,
+                82,
+                6
+              ],
+              "spillbackApproachSeconds": 567,
+              "vehiclesServed": 123,
+              "pedestriansServed": 33,
+              "vehicleBacklog": 173,
+              "pedestrianBacklog": 4,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 31069,
+              "pedestrianDelay": 2043,
+              "meanObservedVehicleDelay": 104.96283783783784,
+              "meanObservedPedestrianDelay": 55.21621621621622,
+              "longestVehicleWait": 228,
+              "longestPedestrianWait": 142,
+              "peakTotalQueue": 150,
+              "peakByApproach": [
+                81,
+                5,
+                78,
+                7
+              ],
+              "spillbackApproachSeconds": 556,
+              "vehiclesServed": 146,
+              "pedestriansServed": 27,
+              "vehicleBacklog": 150,
+              "pedestrianBacklog": 10,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 35378,
+              "pedestrianDelay": 1005,
+              "meanObservedVehicleDelay": 119.52027027027027,
+              "meanObservedPedestrianDelay": 27.16216216216216,
+              "longestVehicleWait": 233,
+              "longestPedestrianWait": 70,
+              "peakTotalQueue": 176,
+              "peakByApproach": [
+                86,
+                5,
+                85,
+                6
+              ],
+              "spillbackApproachSeconds": 554,
+              "vehiclesServed": 120,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 176,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 7
+            }
+          }
+        },
+        {
+          "seed": 4211,
+          "observedVehicleEntries": [
+            121,
+            20,
+            127,
+            11
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 47647,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 170.77777777777777,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 356,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 180,
+              "peakByApproach": [
+                88,
+                8,
+                94,
+                5
+              ],
+              "spillbackApproachSeconds": 733,
+              "vehiclesServed": 99,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 180,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 40570,
+              "pedestrianDelay": 1629,
+              "meanObservedVehicleDelay": 145.41218637992833,
+              "meanObservedPedestrianDelay": 44.027027027027025,
+              "longestVehicleWait": 295,
+              "longestPedestrianWait": 105,
+              "peakTotalQueue": 151,
+              "peakByApproach": [
+                62,
+                15,
+                68,
+                11
+              ],
+              "spillbackApproachSeconds": 733,
+              "vehiclesServed": 132,
+              "pedestriansServed": 35,
+              "vehicleBacklog": 147,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 35914,
+              "pedestrianDelay": 2518,
+              "meanObservedVehicleDelay": 128.72401433691758,
+              "meanObservedPedestrianDelay": 68.05405405405405,
+              "longestVehicleWait": 293,
+              "longestPedestrianWait": 172,
+              "peakTotalQueue": 129,
+              "peakByApproach": [
+                55,
+                14,
+                64,
+                11
+              ],
+              "spillbackApproachSeconds": 733,
+              "vehiclesServed": 157,
+              "pedestriansServed": 34,
+              "vehicleBacklog": 122,
+              "pedestrianBacklog": 3,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 40515,
+              "pedestrianDelay": 1049,
+              "meanObservedVehicleDelay": 145.21505376344086,
+              "meanObservedPedestrianDelay": 28.35135135135135,
+              "longestVehicleWait": 307,
+              "longestPedestrianWait": 78,
+              "peakTotalQueue": 157,
+              "peakByApproach": [
+                69,
+                12,
+                72,
+                11
+              ],
+              "spillbackApproachSeconds": 727,
+              "vehiclesServed": 127,
+              "pedestriansServed": 36,
+              "vehicleBacklog": 152,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 6
+            }
+          }
+        },
+        {
+          "seed": 4721,
+          "observedVehicleEntries": [
+            136,
+            21,
+            126,
+            15
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 40542,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 136.04697986577182,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 319,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 199,
+              "peakByApproach": [
+                104,
+                5,
+                90,
+                6
+              ],
+              "spillbackApproachSeconds": 688,
+              "vehiclesServed": 99,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 199,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 31513,
+              "pedestrianDelay": 1674,
+              "meanObservedVehicleDelay": 105.74832214765101,
+              "meanObservedPedestrianDelay": 45.24324324324324,
+              "longestVehicleWait": 229,
+              "longestPedestrianWait": 105,
+              "peakTotalQueue": 165,
+              "peakByApproach": [
+                82,
+                9,
+                74,
+                5
+              ],
+              "spillbackApproachSeconds": 636,
+              "vehiclesServed": 133,
+              "pedestriansServed": 34,
+              "vehicleBacklog": 165,
+              "pedestrianBacklog": 3,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 27782,
+              "pedestrianDelay": 2035,
+              "meanObservedVehicleDelay": 93.22818791946308,
+              "meanObservedPedestrianDelay": 55,
+              "longestVehicleWait": 203,
+              "longestPedestrianWait": 151,
+              "peakTotalQueue": 143,
+              "peakByApproach": [
+                67,
+                14,
+                63,
+                5
+              ],
+              "spillbackApproachSeconds": 552,
+              "vehiclesServed": 157,
+              "pedestriansServed": 31,
+              "vehicleBacklog": 141,
+              "pedestrianBacklog": 6,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 32061,
+              "pedestrianDelay": 1058,
+              "meanObservedVehicleDelay": 107.58724832214764,
+              "meanObservedPedestrianDelay": 28.594594594594593,
+              "longestVehicleWait": 231,
+              "longestPedestrianWait": 76,
+              "peakTotalQueue": 172,
+              "peakByApproach": [
+                85,
+                14,
+                67,
+                10
+              ],
+              "spillbackApproachSeconds": 552,
+              "vehiclesServed": 127,
+              "pedestriansServed": 35,
+              "vehicleBacklog": 171,
+              "pedestrianBacklog": 2,
+              "expeditedWalks": 5
+            }
+          }
+        },
+        {
+          "seed": 5227,
+          "observedVehicleEntries": [
+            112,
+            14,
+            142,
+            8
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 44481,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 161.16304347826087,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 346,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 196,
+              "peakByApproach": [
+                84,
+                5,
+                106,
+                3
+              ],
+              "spillbackApproachSeconds": 733,
+              "vehiclesServed": 80,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 196,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 36425,
+              "pedestrianDelay": 1497,
+              "meanObservedVehicleDelay": 131.9746376811594,
+              "meanObservedPedestrianDelay": 40.45945945945946,
+              "longestVehicleWait": 290,
+              "longestPedestrianWait": 97,
+              "peakTotalQueue": 154,
+              "peakByApproach": [
+                72,
+                6,
+                79,
+                5
+              ],
+              "spillbackApproachSeconds": 731,
+              "vehiclesServed": 124,
+              "pedestriansServed": 32,
+              "vehicleBacklog": 152,
+              "pedestrianBacklog": 5,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 31039,
+              "pedestrianDelay": 2449,
+              "meanObservedVehicleDelay": 112.46014492753623,
+              "meanObservedPedestrianDelay": 66.1891891891892,
+              "longestVehicleWait": 233,
+              "longestPedestrianWait": 179,
+              "peakTotalQueue": 130,
+              "peakByApproach": [
+                56,
+                10,
+                71,
+                5
+              ],
+              "spillbackApproachSeconds": 716,
+              "vehiclesServed": 150,
+              "pedestriansServed": 32,
+              "vehicleBacklog": 126,
+              "pedestrianBacklog": 5,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 36249,
+              "pedestrianDelay": 1044,
+              "meanObservedVehicleDelay": 131.33695652173913,
+              "meanObservedPedestrianDelay": 28.216216216216218,
+              "longestVehicleWait": 287,
+              "longestPedestrianWait": 67,
+              "peakTotalQueue": 160,
+              "peakByApproach": [
+                74,
+                10,
+                77,
+                5
+              ],
+              "spillbackApproachSeconds": 716,
+              "vehiclesServed": 120,
+              "pedestriansServed": 34,
+              "vehicleBacklog": 156,
+              "pedestrianBacklog": 3,
+              "expeditedWalks": 5
+            }
+          }
+        },
+        {
+          "seed": 5717,
+          "observedVehicleEntries": [
+            185,
+            13,
+            153,
+            10
+          ],
+          "pedestrians": 37,
+          "policies": {
+            "fixed": {
+              "vehicleDelay": 56405,
+              "pedestrianDelay": 1829,
+              "meanObservedVehicleDelay": 156.24653739612188,
+              "meanObservedPedestrianDelay": 49.432432432432435,
+              "longestVehicleWait": 340,
+              "longestPedestrianWait": 106,
+              "peakTotalQueue": 273,
+              "peakByApproach": [
+                153,
+                4,
+                117,
+                4
+              ],
+              "spillbackApproachSeconds": 693,
+              "vehiclesServed": 88,
+              "pedestriansServed": 37,
+              "vehicleBacklog": 273,
+              "pedestrianBacklog": 0,
+              "expeditedWalks": 0
+            },
+            "actuated": {
+              "vehicleDelay": 47641,
+              "pedestrianDelay": 1664,
+              "meanObservedVehicleDelay": 131.96952908587258,
+              "meanObservedPedestrianDelay": 44.972972972972975,
+              "longestVehicleWait": 280,
+              "longestPedestrianWait": 107,
+              "peakTotalQueue": 228,
+              "peakByApproach": [
+                116,
+                9,
+                105,
+                4
+              ],
+              "spillbackApproachSeconds": 671,
+              "vehiclesServed": 133,
+              "pedestriansServed": 34,
+              "vehicleBacklog": 228,
+              "pedestrianBacklog": 3,
+              "expeditedWalks": 0
+            },
+            "queueAware": {
+              "vehicleDelay": 42748,
+              "pedestrianDelay": 2260,
+              "meanObservedVehicleDelay": 118.41551246537396,
+              "meanObservedPedestrianDelay": 61.08108108108108,
+              "longestVehicleWait": 262,
+              "longestPedestrianWait": 157,
+              "peakTotalQueue": 202,
+              "peakByApproach": [
+                107,
+                7,
+                98,
+                9
+              ],
+              "spillbackApproachSeconds": 652,
+              "vehiclesServed": 159,
+              "pedestriansServed": 33,
+              "vehicleBacklog": 202,
+              "pedestrianBacklog": 4,
+              "expeditedWalks": 0
+            },
+            "protectedQueueAware": {
+              "vehicleDelay": 47325,
+              "pedestrianDelay": 1072,
+              "meanObservedVehicleDelay": 131.09418282548475,
+              "meanObservedPedestrianDelay": 28.972972972972972,
+              "longestVehicleWait": 289,
+              "longestPedestrianWait": 70,
+              "peakTotalQueue": 234,
+              "peakByApproach": [
+                125,
+                9,
+                109,
+                10
+              ],
+              "spillbackApproachSeconds": 652,
+              "vehiclesServed": 127,
+              "pedestriansServed": 36,
+              "vehicleBacklog": 234,
+              "pedestrianBacklog": 1,
+              "expeditedWalks": 5
+            }
+          }
+        }
+      ],
+      "calibrationSummary": {
+        "fixed": {
+          "vehicleDelay": {
+            "median": 45693.5,
+            "min": 22367,
+            "max": 56405
+          },
+          "pedestrianDelay": {
+            "median": 1829,
+            "min": 1829,
+            "max": 1829
+          },
+          "meanObservedVehicleDelay": {
+            "median": 156.29993536472762,
+            "min": 97.67248908296943,
+            "max": 170.77777777777777
+          },
+          "meanObservedPedestrianDelay": {
+            "median": 49.432432432432435,
+            "min": 49.432432432432435,
+            "max": 49.432432432432435
+          },
+          "longestVehicleWait": {
+            "median": 334,
+            "min": 271,
+            "max": 358
+          },
+          "longestPedestrianWait": {
+            "median": 106,
+            "min": 106,
+            "max": 106
+          },
+          "peakTotalQueue": {
+            "median": 203.5,
+            "min": 134,
+            "max": 273
+          },
+          "spillbackApproachSeconds": {
+            "median": 698,
+            "min": 458,
+            "max": 777
+          },
+          "vehiclesServed": {
+            "median": 91,
+            "min": 75,
+            "max": 99
+          },
+          "pedestriansServed": {
+            "median": 37,
+            "min": 37,
+            "max": 37
+          },
+          "vehicleBacklog": {
+            "median": 203.5,
+            "min": 134,
+            "max": 273
+          },
+          "pedestrianBacklog": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "expeditedWalks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "actuated": {
+          "vehicleDelay": {
+            "median": 38497.5,
+            "min": 17994,
+            "max": 47641
+          },
+          "pedestrianDelay": {
+            "median": 1627,
+            "min": 1497,
+            "max": 1735
+          },
+          "meanObservedVehicleDelay": {
+            "median": 131.7754622173549,
+            "min": 78.5764192139738,
+            "max": 145.41218637992833
+          },
+          "meanObservedPedestrianDelay": {
+            "median": 43.97297297297297,
+            "min": 40.45945945945946,
+            "max": 46.891891891891895
+          },
+          "longestVehicleWait": {
+            "median": 260,
+            "min": 197,
+            "max": 295
+          },
+          "longestPedestrianWait": {
+            "median": 105,
+            "min": 97,
+            "max": 108
+          },
+          "peakTotalQueue": {
+            "median": 169,
+            "min": 106,
+            "max": 228
+          },
+          "spillbackApproachSeconds": {
+            "median": 671,
+            "min": 441,
+            "max": 767
+          },
+          "vehiclesServed": {
+            "median": 129.5,
+            "min": 119,
+            "max": 133
+          },
+          "pedestriansServed": {
+            "median": 33.5,
+            "min": 32,
+            "max": 35
+          },
+          "vehicleBacklog": {
+            "median": 168.5,
+            "min": 106,
+            "max": 228
+          },
+          "pedestrianBacklog": {
+            "median": 3.5,
+            "min": 2,
+            "max": 5
+          },
+          "expeditedWalks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "queueAware": {
+          "vehicleDelay": {
+            "median": 32773.5,
+            "min": 14100,
+            "max": 42748
+          },
+          "pedestrianDelay": {
+            "median": 2232.5,
+            "min": 2025,
+            "max": 2518
+          },
+          "meanObservedVehicleDelay": {
+            "median": 111.66094063097069,
+            "min": 61.572052401746724,
+            "max": 128.72401433691758
+          },
+          "meanObservedPedestrianDelay": {
+            "median": 60.33783783783784,
+            "min": 54.729729729729726,
+            "max": 68.05405405405405
+          },
+          "longestVehicleWait": {
+            "median": 231.5,
+            "min": 177,
+            "max": 293
+          },
+          "longestPedestrianWait": {
+            "median": 151.5,
+            "min": 119,
+            "max": 179
+          },
+          "peakTotalQueue": {
+            "median": 146.5,
+            "min": 87,
+            "max": 202
+          },
+          "spillbackApproachSeconds": {
+            "median": 652.5,
+            "min": 276,
+            "max": 733
+          },
+          "vehiclesServed": {
+            "median": 152,
+            "min": 143,
+            "max": 159
+          },
+          "pedestriansServed": {
+            "median": 32,
+            "min": 27,
+            "max": 36
+          },
+          "vehicleBacklog": {
+            "median": 145.5,
+            "min": 85,
+            "max": 202
+          },
+          "pedestrianBacklog": {
+            "median": 5,
+            "min": 1,
+            "max": 10
+          },
+          "expeditedWalks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "protectedQueueAware": {
+          "vehicleDelay": {
+            "median": 38267.5,
+            "min": 18082,
+            "max": 47325
+          },
+          "pedestrianDelay": {
+            "median": 1054.5,
+            "min": 1005,
+            "max": 1162
+          },
+          "meanObservedVehicleDelay": {
+            "median": 130.97956729698674,
+            "min": 78.96069868995633,
+            "max": 145.21505376344086
+          },
+          "meanObservedPedestrianDelay": {
+            "median": 28.5,
+            "min": 27.16216216216216,
+            "max": 31.405405405405407
+          },
+          "longestVehicleWait": {
+            "median": 272.5,
+            "min": 214,
+            "max": 307
+          },
+          "longestPedestrianWait": {
+            "median": 72,
+            "min": 65,
+            "max": 78
+          },
+          "peakTotalQueue": {
+            "median": 174,
+            "min": 106,
+            "max": 234
+          },
+          "spillbackApproachSeconds": {
+            "median": 656.5,
+            "min": 382,
+            "max": 749
+          },
+          "vehiclesServed": {
+            "median": 125,
+            "min": 114,
+            "max": 131
+          },
+          "pedestriansServed": {
+            "median": 36,
+            "min": 34,
+            "max": 37
+          },
+          "vehicleBacklog": {
+            "median": 173.5,
+            "min": 106,
+            "max": 234
+          },
+          "pedestrianBacklog": {
+            "median": 1,
+            "min": 0,
+            "max": 3
+          },
+          "expeditedWalks": {
+            "median": 5,
+            "min": 5,
+            "max": 7
+          }
+        }
+      },
+      "chronologicalHoldout": {
+        "seed": null,
+        "observedVehicleEntries": [
+          135,
+          6,
+          147,
+          7
+        ],
+        "pedestrians": 37,
+        "policies": {
+          "fixed": {
+            "vehicleDelay": 49250,
+            "pedestrianDelay": 1829,
+            "meanObservedVehicleDelay": 166.94915254237287,
+            "meanObservedPedestrianDelay": 49.432432432432435,
+            "longestVehicleWait": 335,
+            "longestPedestrianWait": 106,
+            "peakTotalQueue": 217,
+            "peakByApproach": [
+              105,
+              2,
+              111,
+              4
+            ],
+            "spillbackApproachSeconds": 801,
+            "vehiclesServed": 78,
+            "pedestriansServed": 37,
+            "vehicleBacklog": 217,
+            "pedestrianBacklog": 0,
+            "expeditedWalks": 0
+          },
+          "actuated": {
+            "vehicleDelay": 37232,
+            "pedestrianDelay": 1681,
+            "meanObservedVehicleDelay": 126.21016949152542,
+            "meanObservedPedestrianDelay": 45.432432432432435,
+            "longestVehicleWait": 272,
+            "longestPedestrianWait": 102,
+            "peakTotalQueue": 167,
+            "peakByApproach": [
+              81,
+              5,
+              82,
+              5
+            ],
+            "spillbackApproachSeconds": 718,
+            "vehiclesServed": 128,
+            "pedestriansServed": 35,
+            "vehicleBacklog": 167,
+            "pedestrianBacklog": 2,
+            "expeditedWalks": 0
+          },
+          "queueAware": {
+            "vehicleDelay": 32336,
+            "pedestrianDelay": 2373,
+            "meanObservedVehicleDelay": 109.6135593220339,
+            "meanObservedPedestrianDelay": 64.13513513513513,
+            "longestVehicleWait": 218,
+            "longestPedestrianWait": 173,
+            "peakTotalQueue": 141,
+            "peakByApproach": [
+              67,
+              3,
+              66,
+              5
+            ],
+            "spillbackApproachSeconds": 694,
+            "vehiclesServed": 154,
+            "pedestriansServed": 34,
+            "vehicleBacklog": 141,
+            "pedestrianBacklog": 3,
+            "expeditedWalks": 0
+          },
+          "protectedQueueAware": {
+            "vehicleDelay": 38214,
+            "pedestrianDelay": 1056,
+            "meanObservedVehicleDelay": 129.53898305084746,
+            "meanObservedPedestrianDelay": 28.54054054054054,
+            "longestVehicleWait": 279,
+            "longestPedestrianWait": 82,
+            "peakTotalQueue": 171,
+            "peakByApproach": [
+              86,
+              3,
+              77,
+              5
+            ],
+            "spillbackApproachSeconds": 667,
+            "vehiclesServed": 125,
+            "pedestriansServed": 35,
+            "vehicleBacklog": 170,
+            "pedestrianBacklog": 2,
+            "expeditedWalks": 6
+          }
+        }
+      }
+    }
+  }
+}

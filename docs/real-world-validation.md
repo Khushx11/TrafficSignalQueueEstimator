@@ -268,3 +268,36 @@ vehicle delay, and under pedestrian surge the longest observed vehicle
 wait rose from 806.5 to 892.5 seconds versus intersection-wide fallback.
 These results do not establish a universal winner. The browser
 continues to preview phases using its existing policy.
+
+## Peachtree demand-calibrated policy comparison
+
+The [Peachtree benchmark](../results/peachtree-policy-benchmark.json)
+uses official NGSIM through-vehicle entry times from intersection 3.
+The [input artifact](../data/peachtree-intersection3-entry-counts.json)
+contains anonymous one-second counts and the hash of the aggregate
+source export. The first 450 seconds supply 30-second blocks for a
+12-seed bootstrap that preserves local arrival bursts. The following
+450 seconds are a chronological holdout. All policies see the same
+vehicle sequence and the same synthetic pedestrian calls per scenario.
+
+Reproduce from the checked-in aggregate with
+`node scripts/benchmark_peachtree_policies.js`. To regenerate the
+aggregate, query the [U.S. DOT NGSIM API](https://data.transportation.gov/Automobiles/Next-Generation-Simulation-NGSIM-Vehicle-Trajector/8ect-6jqj)
+for `vehicle_id,direction,min(global_time) as entered_ms`, where
+`location='peachtree' AND int_id='3' AND movement='1'`, grouped by
+`vehicle_id,direction` and ordered by `entered_ms`. Save the CSV and
+run `python3 scripts/prepare_peachtree_entries.py source.csv data/peachtree-intersection3-entry-counts.json`.
+
+On the single regular-walk holdout replay, the simulator gave mean observed vehicle delays of 166.9 seconds
+for fixed time, 126.2 for actuated, 109.6 for queue-aware, and 119.2
+for protected queue-aware. Pedestrian delay was 57.5, 41.2, 74.0 and
+41.9 seconds, respectively. In the pedestrian-surge replay the protected
+variant shortened pedestrian delay to 28.5 seconds versus 45.4 for
+actuated, while vehicle delay rose from 126.2 to 129.5 seconds.
+
+The calibration covers the input demand shape only. Observed
+intersection entries already reflect the historical signal and are a
+proxy for upstream arrivals. Pedestrian arrivals, phase durations,
+discharge rates and lane storage were not calibrated against the site.
+This benchmark does not validate intersection delay or spillback
+against field measurements.

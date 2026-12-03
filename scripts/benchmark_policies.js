@@ -44,7 +44,7 @@ function simulate(input, policy, sensor = null) {
 
   for (const [time, event] of input.entries()) {
     event.vehicles.forEach((arrived, i) => {
-      if (arrived) upstream[i].push(time);
+      for (let n = 0; n < Number(arrived); n++) upstream[i].push(time);
       if (upstream[i].length && queues[i].length < storage[i]) queues[i].push(upstream[i].shift());
     });
     if (event.pedestrian) pedestrians.push(time);
