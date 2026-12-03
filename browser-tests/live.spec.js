@@ -89,6 +89,14 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   await expect(page.locator("#review-frame")).toBeVisible();
   await page.getByRole("button", {name: "Return live"}).click();
   await expect(page.locator("#review-frame")).toBeHidden();
+  await page.route("**/live-frame", route => route.fulfill({
+    json: {lanes: {
+      "lane-1": {count: null, state: "uncertain", reason: "view_unusable"},
+      "lane-2": {count: null, state: "uncertain", reason: "view_unusable"},
+    }, tracks: []},
+  }));
+  await expect(page.locator("#health")).toHaveText("View unusable");
+  await expect(page.locator("#priority")).toContainText("Withheld");
   await page.route("**/live-frame", route => route.abort());
   await expect(page.locator("#paused")).toBeVisible({timeout: 6500});
   await expect(page.locator("#freshness")).toContainText("Analysis stale");

@@ -49,3 +49,34 @@ To run the pairing acceptance test against a configured server, use `QUEUE_PAIR_
 Transfer only the public certificate of the local test CA to the phone if you use one. Keep private keys on the Mac and outside version control. The phone OS requires the owner to approve camera access and certificate trust. Once paired, check that the preview advances, calibration points line up after changing viewport size, and stopping the phone removes the source on the Mac.
 
 For field validation, use permission-cleared fixed footage from the same camera and compare against independently annotated per-lane queue counts. Record camera position, lane geometry, light-cycle coverage and visibility. Use [the annotation protocol](annotation.md) and report error and coverage together. A successful phone connection verifies transport. Queue accuracy requires count labels from real footage.
+
+### Automated recorded-camera check
+
+The live endpoint checks for near-black or featureless frames before
+vehicle inference. It reports `uncertain` with reason `view_unusable`,
+clears the tracker state and withholds priority until fresh evidence
+arrives. This is a conservative quality check for covered views.
+
+Start an isolated model server and run the check with a locally
+available copy of the Peachtree preview or another recorded clip.
+
+```bash
+.venv/bin/python scripts/serve.py --weights data/local/yolo11n.pt --port 8021
+.venv/bin/python scripts/verify_live_replay.py runs/peachtree-upload.mp4 \
+  runs/live-recorded-acceptance.json --seconds 30
+```
+
+The script paces JPEG submissions and inserts black and uniform images.
+It verifies that real recorded frames produce tracks and covered
+frames produce uncertain counts. The report records local HTTP
+latency and missed scheduled submissions. It has no phone hardware,
+camera-to-overlay timing, view-movement detection or audited queue
+labels. Use the browser tests separately to check stale results,
+reconnect and the displayed withholding reason.
+
+The [recorded run](../results/live-recorded-acceptance.json) completed
+83 submissions, including 11 injected covers. All covers produced
+uncertain counts. On recorded frames, local HTTP latency was 26.2 ms
+median and 49.8 ms p95. The scheduler missed three submissions in the
+30-second run. Queue counts were unscored because this clip has no
+independent reference attached to the smoke-test region.

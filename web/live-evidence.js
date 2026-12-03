@@ -13,11 +13,12 @@ function updateStatus() {
   const age = lastResult ? (performance.now() - lastResult) / 1000 : null;
   const stale = age !== null && age * 1000 > freshnessLimit();
   const paused = cameraState === "live" && (stale || (lastResult === 0 && laneLayouts().some(ready)));
+  const unusable = Object.values(latestStates).some(result => result.reason === "view_unusable");
   const state = {
     offline: ["Offline", ""],
     connecting: ["Connecting", "warn"],
     disconnected: ["Reconnecting", "bad"],
-    live: paused ? ["Poor", "warn"] : age === null ? ["Video live", "good"] :
+    live: paused ? ["Poor", "warn"] : unusable ? ["View unusable", "warn"] : age === null ? ["Video live", "good"] :
       lastLatency > 500 ? ["Fair", "warn"] : ["Excellent", "good"],
   }[cameraState];
   monitor.dataset.camera = cameraState;
@@ -38,6 +39,7 @@ function updateStatus() {
 function displayCount(result) {
   if (lastResult && !freshAt) return `Stale · ${((performance.now() - lastResult) / 1000).toFixed(1)} s`;
   if (result?.state === "lower_bound") return `${result.count}+ vehicles · beyond view`;
+  if (result?.reason === "view_unusable") return "Uncertain · camera view unusable";
   if (result?.count == null) return "Uncertain · insufficient evidence";
   return result.count ? `${result.count} ${result.count === 1 ? "vehicle" : "vehicles"}` : "No vehicles";
 }
@@ -148,6 +150,7 @@ function renderInspector() {
   byId("inspect-evidence").textContent = `${lane.width || "—"} m wide · ${lane.depth || "—"} m visible · ${ids.length ? "Queued tracks " + ids.map(id => "#" + id).join(", ") : "No verified queue tracks"}${score}${age}`;
   const group = liveApproaches.find(item => item.name === (lane.approach || laneLabel(inspectedLane)));
   byId("inspect-reason").textContent = !freshAt ? "Withheld · waiting for fresh analysis." :
+    result?.reason === "view_unusable" ? "Withheld · camera view is too dark or featureless." :
     result?.state === "lower_bound" ? "Withheld · the queue extends beyond the calibrated view." :
     result?.state !== "estimate" ? "Withheld · evidence is insufficient for a count." :
     group?.incomplete ? "Withheld · another lane in this approach has incomplete evidence." :
@@ -201,7 +204,7 @@ function recordEvidence(state) {
     const result = state.lanes[lane.id];
     return {time, timestamp: new Date(time).toISOString(), camera: cameraKey, lane: lane.id,
       label: lane.name || lane.id, state: result?.state || "uncertain", count: result?.count ?? null,
-      threshold: lane.threshold, model: state.model ?? null};
+      reason: result?.reason ?? null, threshold: lane.threshold, model: state.model ?? null};
   });
   const frame = {time, camera: cameraKey, rows, preview: image.toDataURL("image/jpeg", .45)};
   samples.push(frame);
@@ -255,7 +258,7 @@ function seekFrame(frame) {
 function exportRows(format) {
   const rows = samples.flatMap(frame => frame.rows);
   if (!rows.length) { byId("review-position").textContent = "There are no results to export."; return; }
-  const fields = ["timestamp", "camera", "lane", "label", "state", "count", "threshold", "model"];
+  const fields = ["timestamp", "camera", "lane", "label", "state", "count", "reason", "threshold", "model"];
   const quote = value => {
     const string = String(value ?? "");
     return '"' + (/^[=+@\-\t\r]/.test(string) ? "'" : "") + string.replaceAll('"', '""') + '"';

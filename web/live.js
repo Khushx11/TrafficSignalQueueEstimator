@@ -323,7 +323,9 @@ function show(state) {
     .sort((a, b) => b.minimum - a.minimum)[0];
   byId("priority").textContent = candidate
     ? `Simulation only · recommend ${candidate.name} next.`
-    : "Simulation only · no priority recommendation.";
+    : counts.some(result => result.reason === "view_unusable")
+      ? "Withheld · camera view is too dark or featureless."
+      : "Simulation only · no priority recommendation.";
   renderCoverage();
   recordEvidence(state);
   renderInspector();

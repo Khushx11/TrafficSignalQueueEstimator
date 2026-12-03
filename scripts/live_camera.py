@@ -64,7 +64,16 @@ class LiveCamera:
         if not all(isinstance(value, str) and 1 <= len(value) <= 32 for value in ids) or len(set(ids)) != len(ids):
             raise ValueError("Lane IDs must be unique")
         key = (session, lanes, w, h)
+        grey = cv2.cvtColor(cv2.resize(frame, (96, 64), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+        # Screen only near-black and near-uniform frames. Low light alone is not an occlusion label.
+        blocked_view = float(np.percentile(grey, 98)) <= 12 or float(grey.std()) <= 2
         with self.lock:
+            if blocked_view:
+                self.key = None
+                state = {"state": "uncertain", "count": None, "visible_ids": [], "recovered_ids": [],
+                         "tail_distance": None, "confidence": 0.0, "reason": "view_unusable"}
+                return {"inference_ms": None, "model": self.weights.name, "tracks": [],
+                        **(state if legacy else {"lanes": {lane: state for lane in ids}})}
             if key != self.key or self.last is None or now - self.last > 4:
                 self.geometry = {lane["id"]: lane_geometry(lane["points"], lane["width"], lane["depth"], w, h)
                                  for lane in lanes}
