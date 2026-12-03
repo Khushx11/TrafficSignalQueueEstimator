@@ -46,6 +46,19 @@ waiting-track call in the simulator. A [Peachtree demand-calibrated
 benchmark](results/peachtree-policy-benchmark.json) compares four policies
 on observed vehicle-entry profiles with synthetic pedestrian calls.
 
+### Try the demo without a camera
+
+Choose **Try demo feed** with the camera off. The bundled synthetic clip
+uses precomputed queue evidence. Select a lane to inspect its estimate,
+lower bound or uncertain state. Open **Intersection** to see coverage and
+the reason for a simulated recommendation, then export a **Session
+manifest** from **Review** alongside the count records.
+
+Camera connection, analysis activity and result freshness are reported
+separately. Remote camera tiles show periodic previews. The Performance
+popover reports timing for the local request and server analysis. Physical
+phone-to-overlay timing still needs measurement.
+
 ### Verification and limitations
 
 [Project audit and open gaps](docs/project-audit.md) · [Captioned replay walkthrough on the default branch](https://github.com/Khushx11/TrafficSignalQueueEstimator#guided-replay).
@@ -67,8 +80,8 @@ on observed vehicle-entry profiles with synthetic pedestrian calls.
 - [Signal policy benchmark](results/signal-policy-benchmark.json) and
   [sensor-fault study](results/signal-policy-sensor-faults.json) compare
   fixed-time, actuated and queue-aware policies with paired synthetic
-  arrivals. Pedestrian requests in the monitor are manual and timings
-  are for simulation. A calibrated-network test and independently
+  arrivals. The monitor supports presence-based calls in calibrated pedestrian zones
+  and manual simulated requests. It does not connect to a signal controller. A calibrated-network test and independently
   labelled, intersection-held-out queue evaluation remain open.
 
 ## Run the local workspace
