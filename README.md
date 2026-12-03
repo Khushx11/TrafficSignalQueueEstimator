@@ -39,6 +39,9 @@ withholds estimates until the lane layout is saved for that view.
 
 ### Verification and limitations
 
+- **Physical phone connection.** The project owner successfully connected
+  an iPhone and an Android phone. Session duration, device/browser details,
+  camera-to-overlay latency and reconnect behaviour were not recorded.
 - [Recorded live replay](results/live-recorded-acceptance.json) exercises
   the actual YOLO and tracking endpoint. Covered or featureless frames
   return **Uncertain**. The movement check replays a controlled image

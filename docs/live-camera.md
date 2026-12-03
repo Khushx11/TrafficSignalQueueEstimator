@@ -50,6 +50,11 @@ To run the pairing acceptance test against a configured server, use `QUEUE_PAIR_
 
 ### Physical-device and field acceptance
 
+The project owner reported successful physical camera connections from
+an iPhone and an Android phone. This confirms basic connectivity on
+those devices. The connection method, device/browser details, session
+duration, latency and reconnect behaviour were not recorded.
+
 Transfer only the public certificate of the local test CA to the phone if you use one. Keep private keys on the Mac and outside version control. The phone OS requires the owner to approve camera access and certificate trust. Once paired, check that the preview advances, calibration points line up after changing viewport size, and stopping the phone removes the source on the Mac.
 
 For field validation, use permission-cleared fixed footage from the same camera and compare against independently annotated per-lane queue counts. Record camera position, lane geometry, light-cycle coverage and visibility. Use [the annotation protocol](annotation.md) and report error and coverage together. A successful phone connection verifies transport. Queue accuracy requires count labels from real footage.
