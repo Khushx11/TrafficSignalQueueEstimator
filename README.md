@@ -33,7 +33,9 @@ pairing through an optional private HTTPS listener. Open **Calibrate** to
 mark a stop line and up to eight lanes in the active view. Tap a lane
 label to inspect the count, tracked evidence and priority threshold.
 Use **Intersection** for the simulated phase order and **Review** to
-export session evidence. [Live setup and phone pairing](docs/live-camera.md).
+export session evidence. Changing the camera frame's aspect ratio
+withholds estimates until the lane layout is saved for that view.
+[Live setup and phone pairing](docs/live-camera.md).
 
 ### Verification and limitations
 

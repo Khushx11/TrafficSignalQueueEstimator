@@ -8,6 +8,26 @@ const points = [];
 const redoPoints = [];
 let cameraKey = "", cameraName = "", cameraState = "offline", reconnectTimer;
 let lastResult = 0, lastLatency = null;
+let sourceAspect = 0, layoutWarning = "";
+const aspectMatches = (a, b) => Number.isFinite(a) && Math.abs(a / b - 1) <= .02;
+
+function saveLayout() {
+  localStorage.setItem(layoutKey(), JSON.stringify({aspect: sourceAspect, lanes: laneLayouts()}));
+}
+
+function syncSourceGeometry() {
+  if (!stream || !video.videoWidth || !video.videoHeight) return;
+  const aspect = video.videoWidth / video.videoHeight;
+  if (!sourceAspect) {
+    sourceAspect = aspect;
+    restoreLayout();
+  } else if (!aspectMatches(sourceAspect, aspect)) {
+    sourceAspect = aspect;
+    layoutWarning = "Camera frame changed. Recalibrate and save the layout.";
+    resetLanes();
+    renderCoverage();
+  }
+}
 let latestStates = {};
 const freshnessLimit = () => Math.max(1, Math.min(10, byId("fresh-limit").valueAsNumber || 2.5)) * 1000;
 const layoutKey = () => `traffic-monitor-layout-v1:${cameraKey}`;
@@ -15,7 +35,14 @@ const layoutKey = () => `traffic-monitor-layout-v1:${cameraKey}`;
 function savedLayout() {
   try {
     const saved = JSON.parse(localStorage.getItem(layoutKey()));
-    return Array.isArray(saved) && saved.length ? saved : [null];
+    if (Array.isArray(saved)) {
+      layoutWarning = "Check the saved lane marks for this view, then save the layout.";
+      return saved.length ? saved : [null];
+    }
+    if (!Array.isArray(saved?.lanes) || !saved.lanes.length) return [null];
+    if (aspectMatches(saved.aspect, sourceAspect)) return saved.lanes;
+    layoutWarning = "Saved layout uses a different camera frame. Recalibrate and save.";
+    return [null];
   } catch { return [null]; }
 }
 
@@ -117,7 +144,7 @@ function invalidate() {
   renderInspector();
   byId("queue").textContent = "Uncertain";
   byId("total-queue").textContent = "";
-  byId("priority").textContent = "Simulation only · awaiting evidence.";
+  byId("priority").textContent = layoutWarning ? "Withheld · " + layoutWarning : "Simulation only · awaiting evidence.";
   draw();
 }
 
@@ -250,6 +277,8 @@ function drawLane(ctx, points, {w, h, x, y}, index) {
 }
 
 function stop() {
+  sourceAspect = 0;
+  layoutWarning = "";
   if (typeof stopPairedCamera === "function") stopPairedCamera();
   clearTimeout(reconnectTimer);
   cameraState = "offline";
@@ -336,6 +365,7 @@ function show(state) {
 }
 
 async function sample() {
+  syncSourceGeometry();
   updateStatus();
   if (freshAt && performance.now() - freshAt > freshnessLimit()) {
     freshAt = 0;
@@ -351,7 +381,7 @@ async function sample() {
     renderInspector();
     draw();
   }
-  if (!stream || request || video.readyState < 2) return;
+  if (!stream || request || !sourceAspect || layoutWarning || video.readyState < 2) return;
   const layouts = laneLayouts().filter(ready).map(({id, points, width, depth}) => ({id, points, width, depth}));
   if (!layouts.length) return;
   if (video.currentTime === frameTime) return;
@@ -408,7 +438,9 @@ function attachCamera(input, key, name, reconnect) {
   cameraKey = key;
   cameraName = name;
   cameraState = "live";
-  restoreLayout();
+  sourceAspect = 0;
+  layoutWarning = "";
+  resetLanes();
   stream.getVideoTracks()[0].addEventListener("ended", () => {
     const frozen = byId("disconnected-frame");
     if (video.readyState >= 2) {
@@ -480,7 +512,11 @@ byId("stop").addEventListener("click", () => {
 });
 byId("reset").addEventListener("click", () => { points.length = 0; invalidate(); });
 for (const id of ["width", "depth", "threshold", "approach", "lane-name"]) byId(id).addEventListener("input", invalidate);
-video.addEventListener("resize", draw);
+video.addEventListener("resize", () => {
+  syncSourceGeometry();
+  updateStatus();
+  draw();
+});
 function setDrawer(id) {
   byId("lane-menu").hidden = true;
   for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"], ["source", "camera-settings"], ["phases", "phase-settings"], ["pair", "pair-settings"], ["settings", "monitor-settings"], ["review", "review-settings"]]) {
@@ -549,12 +585,13 @@ byId("remove-lane").addEventListener("click", () => {
   session = crypto.randomUUID();
 });
 byId("done").addEventListener("click", () => {
-  if (!laneLayouts().every(ready) || !stream) {
+  if (!laneLayouts().every(ready) || !stream || !sourceAspect) {
     byId("layout-feedback").textContent = "Mark four points and enter dimensions for every lane before saving.";
     return;
   }
-  try { localStorage.setItem(layoutKey(), JSON.stringify(laneLayouts())); }
+  try { saveLayout(); }
   catch { byId("layout-feedback").textContent = "Browser storage is unavailable."; return; }
+  layoutWarning = "";
   session = crypto.randomUUID();
   invalidate();
   setDrawer(null);

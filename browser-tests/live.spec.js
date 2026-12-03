@@ -11,7 +11,7 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
     ];
     navigator.mediaDevices.getUserMedia = async constraints => {
       window.lastCameraRequest = constraints;
-      const source = document.createElement("canvas");
+      const source = window.mockCameraCanvas = document.createElement("canvas");
       source.width = 640;
       source.height = 480;
       const context = source.getContext("2d");
@@ -111,6 +111,15 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   await expect(page.locator("#health")).toHaveText("Reconnecting");
   await expect(page.locator("#health")).toHaveText("Poor");
   await expect(page.getByRole("button", {name: /Lane 2 · Uncertain/})).toBeVisible();
+  await page.setViewportSize({width: 1050, height: 690});
+  await expect(page.getByRole("button", {name: /Lane 2 · Uncertain/})).toBeVisible();
+  await page.evaluate(() => {
+    window.mockCameraCanvas.width = 480;
+    window.mockCameraCanvas.height = 640;
+  });
+  await expect(page.locator("#paused")).toContainText("Camera frame changed");
+  await expect(page.locator("#health")).toHaveText("Calibration needed");
+  await expect(page.locator("#lane-labels button")).toHaveCount(0);
   await page.getByRole("button", {name: "Display"}).click();
   await page.getByRole("checkbox", {name: "Queue and priority"}).uncheck();
   await expect(page.locator("#queue-panel")).toBeHidden();

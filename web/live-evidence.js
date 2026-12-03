@@ -18,7 +18,7 @@ function updateStatus() {
     offline: ["Offline", ""],
     connecting: ["Connecting", "warn"],
     disconnected: ["Reconnecting", "bad"],
-    live: paused ? ["Poor", "warn"] : unusable ? ["View unusable", "warn"] : age === null ? ["Video live", "good"] :
+    live: layoutWarning ? ["Calibration needed", "warn"] : paused ? ["Poor", "warn"] : unusable ? ["View unusable", "warn"] : age === null ? ["Video live", "good"] :
       lastLatency > 500 ? ["Fair", "warn"] : ["Excellent", "good"],
   }[cameraState];
   monitor.dataset.camera = cameraState;
@@ -30,7 +30,9 @@ function updateStatus() {
     age === null ? "Analysis idle" :
     `${lastLatency === null ? "Delay unavailable" : lastLatency + " ms"} · ${age.toFixed(1)} s ago`;
   byId("freshness").dataset.tone = stale ? "warn" : "";
-  byId("paused").hidden = !paused;
+  byId("paused").hidden = !paused && !layoutWarning;
+  const warning = layoutWarning || "Video live · Analysis paused";
+  if (byId("paused").textContent !== warning) byId("paused").textContent = warning;
   byId("monitor-toggle").textContent = stream ? "Stop monitoring" : "Start monitoring";
   byId("monitor-toggle").dataset.active = String(!!stream);
   byId("monitor-toggle").disabled = cameraState === "connecting";
@@ -302,7 +304,7 @@ byId("apply-threshold").addEventListener("click", () => {
   const threshold = byId("inspect-threshold").valueAsNumber;
   if (inspectedLane === activeLane) byId("threshold").value = threshold;
   else lanes[inspectedLane].threshold = threshold;
-  try { localStorage.setItem(layoutKey(), JSON.stringify(laneLayouts())); }
+  try { if (!layoutWarning) saveLayout(); }
   catch { byId("status").textContent = "Threshold changed for this session. Browser storage is unavailable."; }
   invalidate();
   renderInspector();
