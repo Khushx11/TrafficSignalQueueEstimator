@@ -182,3 +182,13 @@ manually, hold walk requests or cancel the pending call. The
 automatic-call explanation describes the trigger. Review records
 priority changes and pedestrian events when a sampled frame is
 available.
+
+With multiple calibrated lanes, the selected lane keeps its full
+label and the other lanes use compact count chips. All retain their
+full accessible labels. The monitor tries positions along each lane
+before placing nearby chips farther apart. Dense layouts on small
+screens may still require hiding a label.
+
+The monitor samples a low-resolution copy of the video twice per
+second. Bright or low-contrast views use opaque control backgrounds
+to improve readability. This changes the interface only.

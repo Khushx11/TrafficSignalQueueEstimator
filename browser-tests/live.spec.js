@@ -34,6 +34,7 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   await expect(page.locator("#camera")).toHaveCSS("height", "720px");
   await page.locator("#welcome-start").click();
   await expect.poll(() => page.locator("#camera").evaluate(video => video.videoWidth)).toBe(640);
+  await expect(page.locator("#monitor")).toHaveClass(/solid-overlay/);
   await page.getByRole("button", {name: "Calibrate"}).click();
   const overlay = page.locator("#overlay");
   for (const [x, y] of [[250, 500], [600, 500], [550, 280], [300, 280]]) {
@@ -60,6 +61,12 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   await page.getByRole("button", {name: "Save layout"}).click();
   await submitted;
   await expect(page.locator("#queue")).toHaveText("14");
+  await expect(page.locator("#lane-labels .lane-chip")).toHaveText("11");
+  const chips = await page.locator("#lane-labels button").evaluateAll(items =>
+    items.map(item => item.getBoundingClientRect().toJSON()));
+  expect(chips.every(chip => chip.width >= 44 && chip.height >= 44)).toBe(true);
+  const [a, b] = chips;
+  expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top).toBe(true);
   await expect(page.locator("#priority")).toContainText("recommend North");
   await page.getByRole("button", {name: "Intersection", exact: true}).click();
   await expect(page.locator("#approach-counts")).toHaveText("North · 25");

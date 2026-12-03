@@ -4,6 +4,30 @@ const byId = id => document.getElementById(id);
 const video = byId("camera");
 const overlay = byId("overlay");
 const image = document.createElement("canvas");
+const contrastProbe = document.createElement("canvas");
+contrastProbe.width = 24;
+contrastProbe.height = 16;
+const contrastContext = contrastProbe.getContext("2d", {willReadFrequently: true});
+let lastContrastSample = -Infinity;
+
+function updateVideoContrast() {
+  const now = performance.now();
+  if (!stream || video.readyState < 2 || now - lastContrastSample < 500) return;
+  lastContrastSample = now;
+  contrastContext.drawImage(video, 0, 0, contrastProbe.width, contrastProbe.height);
+  const pixels = contrastContext.getImageData(0, 0, contrastProbe.width, contrastProbe.height).data;
+  let sum = 0, squares = 0, bright = 0;
+  for (let i = 0; i < pixels.length; i += 4) {
+    const luma = .2126 * pixels[i] + .7152 * pixels[i + 1] + .0722 * pixels[i + 2];
+    sum += luma;
+    squares += luma * luma;
+    bright += Number(luma > 220);
+  }
+  const count = pixels.length / 4;
+  const mean = sum / count;
+  const variance = squares / count - mean * mean;
+  monitor.classList.toggle("solid-overlay", mean > 155 || bright / count > .2 || variance < 225);
+}
 const points = [];
 const redoPoints = [];
 let cameraKey = "", cameraName = "", cameraState = "offline", reconnectTimer;
@@ -300,6 +324,8 @@ function drawLane(ctx, points, {w, h, x, y}, index) {
 }
 
 function stop() {
+  monitor.classList.remove("solid-overlay");
+  lastContrastSample = -Infinity;
   const stoppedClient = inferenceClient;
   inferenceClient = undefined;
   cameraAtCapacity = false;
@@ -391,6 +417,7 @@ function show(state) {
 
 async function sample() {
   syncSourceGeometry();
+  updateVideoContrast();
   updateStatus();
   if (freshAt && performance.now() - freshAt > freshnessLimit()) {
     freshAt = 0;

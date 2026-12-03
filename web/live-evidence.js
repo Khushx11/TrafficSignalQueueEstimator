@@ -67,7 +67,11 @@ function renderLaneLabels() {
   root.hidden = !stream || !byId("show-labels").checked;
   const {w, h, x, y} = view();
   const active = new Set();
-  laneLayouts().forEach((lane, index) => {
+  const placed = [];
+  const layouts = laneLayouts().map((lane, index) => ({lane, index}));
+  const selected = byId("lane-inspector").hidden ? activeLane : inspectedLane;
+  layouts.sort((a, b) => Number(b.index === selected) - Number(a.index === selected));
+  layouts.forEach(({lane, index}) => {
     if (lane?.points.length !== 4 || hiddenLaneLabels.has(cameraKey + ":" + lane.id) || !w || !h) return;
     active.add(index);
     let button = laneButtons.get(index);
@@ -91,15 +95,41 @@ function renderLaneLabels() {
       root.append(button);
       laneButtons.set(index, button);
     }
-    const anchor = tailPoint(index) || lane.points.slice(0, 2)
-      .reduce(([a, b], [u, v]) => [a + u / 2, b + v / 2], [0, 0]);
-    button.style.left = `${Math.max(86, Math.min(root.clientWidth - 86, x + anchor[0] * w))}px`;
-    button.style.top = `${Math.max(100, Math.min(root.clientHeight - 76, y + anchor[1] * h))}px`;
+    const midpoint = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const stop = midpoint(...lane.points.slice(0, 2));
+    const upstream = midpoint(...lane.points.slice(2));
+    const anchor = tailPoint(index) || midpoint(stop, upstream);
     const result = latestStates[lane.id];
     const pedestrian = latestPedestrians[lane.id];
     const label = lane.kind === "pedestrian" ? pedestrian?.state === "waiting" && freshAt
       ? "Waiting detected" : "Pedestrian zone" : displayCount(result);
-    button.textContent = `${laneLabel(index)} · ${label}`;
+    const accessible = `${laneLabel(index)} · ${label}`;
+    button.setAttribute("aria-label", accessible);
+    const stale = !!lastResult && !freshAt;
+    button.textContent = index === selected || layouts.length === 1 ? accessible :
+      stale ? "Stale" : lane.kind === "pedestrian" ? (pedestrian?.state === "waiting" && freshAt ? "Walk" : "Ped") :
+      result?.count == null ? "?" : `${result.count}${result.state === "lower_bound" ? "+" : ""}`;
+    button.classList.toggle("lane-chip", index !== selected && layouts.length > 1);
+    const bw = button.offsetWidth || 44, bh = button.offsetHeight || 44;
+    const offsets = [0, .18, -.18, .36, -.36, .55, -.55];
+    const candidates = offsets.map(offset => [
+      x + (anchor[0] + offset * (upstream[0] - stop[0])) * w,
+      y + (anchor[1] + offset * (upstream[1] - stop[1])) * h,
+    ]);
+    for (const offset of [1, -1, 2, -2, 3, -3]) {
+      candidates.push([candidates[0][0] + offset * (bw + 6), candidates[0][1]]);
+      candidates.push([candidates[0][0], candidates[0][1] + offset * (bh + 6)]);
+    }
+    const bounds = candidates.map(([cx, bottom]) => {
+      const left = Math.max(4, Math.min(root.clientWidth - bw - 4, cx - bw / 2));
+      const top = Math.max(80, Math.min(root.clientHeight - bh - 48, bottom - bh));
+      return {left, top, right: left + bw, bottom: top + bh};
+    });
+    const chosen = bounds.find(rect => placed.every(other => rect.right + 4 <= other.left ||
+      other.right + 4 <= rect.left || rect.bottom + 4 <= other.top || other.bottom + 4 <= rect.top)) || bounds[0];
+    placed.push(chosen);
+    button.style.left = `${chosen.left}px`;
+    button.style.top = `${chosen.top}px`;
     button.dataset.stale = String(!!lastResult && !freshAt);
     button.dataset.tone = result?.state === "estimate" && freshAt ? "" : "warn";
     if (result?.state === "lower_bound" && freshAt) button.title = "Queue reaches the calibrated view edge.";

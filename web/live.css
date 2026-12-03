@@ -382,3 +382,15 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 #coverage-list [data-approach="west"] { grid-area: west; }
 #coverage-list .uncovered { border-style: dashed; border-color: #657482; background: #17232d; }
 #coverage-list .overlap { border-color: #d1a454; background: #3c3020; }
+
+#lane-labels button { translate: none; min-width: 44px; }
+#lane-labels .lane-chip { font-variant-numeric: tabular-nums; }
+.stage.solid-overlay .controls > :is(button, a) {
+  --glass: #243542;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.stage.solid-overlay .controls > .primary { --glass: #0a57b8; }
+.stage.solid-overlay .controls > #stop { --glass: #72323b; }
+.stage.solid-overlay .controls > [aria-expanded="true"] { --glass: #355c56; }
+.stage.solid-overlay .status-row .panel { background: #101922; }
