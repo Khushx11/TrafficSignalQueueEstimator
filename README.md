@@ -28,6 +28,17 @@ intersections.
 
 The [live-camera-monitor branch](https://github.com/Khushx11/TrafficSignalQueueEstimator/tree/live-camera-monitor#live-monitor) adds phone and local camera input, simultaneous views, lane calibration, and automatic pedestrian waiting calls for the signal simulator. The project owner tested iPhone and Android connectivity individually. Two simulated phones were tested in parallel. A [Peachtree policy comparison](https://github.com/Khushx11/TrafficSignalQueueEstimator/blob/live-camera-monitor/results/peachtree-policy-benchmark.json) calibrates vehicle demand from observed entries. Field queue accuracy and full site calibration remain open. [Project audit](https://github.com/Khushx11/TrafficSignalQueueEstimator/blob/live-camera-monitor/docs/project-audit.md)
 
+## Choose a workspace
+
+| Workspace | Start here | What you can inspect |
+| --- | --- | --- |
+| Recording review | [Guided replay](#guided-replay) | Recorded video, lane counts and synchronised evidence. |
+| Live Monitor | [Live demo and setup](https://github.com/Khushx11/TrafficSignalQueueEstimator/tree/live-camera-monitor#live-monitor) | Camera pairing, lane calibration, up to four views and queue evidence. Try the synthetic demo without camera permission. |
+| Signal policy simulation | [Peachtree benchmark](https://github.com/Khushx11/TrafficSignalQueueEstimator/blob/live-camera-monitor/results/peachtree-policy-benchmark.json) | Policy comparisons with observed vehicle demand and synthetic pedestrian calls. |
+
+Phase recommendations are simulated. Physical multi-camera endurance, field
+queue accuracy and pedestrian-call accuracy remain unmeasured.
+
 ## Guided replay
 
 Scrub the bundled synthetic intersection replay and run the four-approach signal simulation.
