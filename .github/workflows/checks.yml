@@ -24,6 +24,24 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test two paired phones through the private HTTPS relay
+        run: |
+          python -m pip install -r requirements-phone.txt
+          test_dir="$(mktemp -d)"
+          touch "$test_dir/unused-checkpoint.pt"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
+            -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1' \
+            -keyout "$test_dir/key.pem" -out "$test_dir/cert.pem"
+          python scripts/serve.py --weights "$test_dir/unused-checkpoint.pt" --port 8020 \
+            --phone-bind 127.0.0.1 --phone-origin https://127.0.0.1:8443 \
+            --phone-cert "$test_dir/cert.pem" --phone-key "$test_dir/key.pem" &
+          relay_pid=$!
+          trap 'kill "$relay_pid"' EXIT
+          curl -fsS --retry 12 --retry-connrefused http://127.0.0.1:8020/live.html -o /dev/null
+          QUEUE_PAIR_MONITOR=http://127.0.0.1:8020/live.html npm test -- phone.spec.js
   inference:
     runs-on: ubuntu-latest
     steps:

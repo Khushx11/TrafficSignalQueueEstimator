@@ -46,6 +46,8 @@ on observed vehicle-entry profiles with synthetic pedestrian calls.
 
 ### Verification and limitations
 
+[Project audit and open gaps](docs/project-audit.md) · [Captioned replay walkthrough on the default branch](https://github.com/Khushx11/TrafficSignalQueueEstimator#guided-replay).
+
 - **Physical phone connection.** The project owner successfully connected
   an iPhone and an Android phone. Session duration, device/browser details,
   camera-to-overlay latency and reconnect behaviour were not recorded.
