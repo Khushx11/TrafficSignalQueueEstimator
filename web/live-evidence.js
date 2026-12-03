@@ -305,6 +305,9 @@ function collapseChrome(enabled) {
 byId("source-pill").addEventListener("click", () => byId("source").click());
 byId("monitor-toggle").addEventListener("click", () => byId(stream ? "stop" : "start").click());
 byId("pair").addEventListener("click", () => setDrawer(byId("pair-settings").hidden ? "pair-settings" : null));
+byId("continuity-setup").addEventListener("click", () => {
+  window.open("https://support.apple.com/en-au/102546", "_blank", "noopener,noreferrer");
+});
 byId("pair-source").addEventListener("click", () => byId("source").click());
 byId("settings").addEventListener("click", () => setDrawer(byId("monitor-settings").hidden ? "monitor-settings" : null));
 byId("review").addEventListener("click", () => {

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Traffic Signal Queue Estimator · Live Monitor</title>
-<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="live.css?v=phone-actions">
 <script src="priority.js" defer></script>
 <script src="live.js" defer></script>
-<script src="live-evidence.js" defer></script>
+<script src="live-evidence.js?v=phone-actions" defer></script>
 <script src="live-pair.js" defer></script>
 <script src="live-views.js" defer></script>
 </head>
@@ -65,7 +65,7 @@
     <div id="pair-invite" hidden><img id="pair-qr" alt="Phone camera pairing QR code"><strong id="pair-code"></strong><a id="pair-url" target="_blank" rel="noopener noreferrer">Manual pairing link</a></div>
     <div class="row">
       <button id="pair-source" type="button">Choose video input</button>
-      <a class="drawer-action" href="https://support.apple.com/en-au/102546" target="_blank" rel="noopener noreferrer">Continuity Camera setup</a>
+      <button id="continuity-setup" type="button">Continuity Camera setup</button>
     </div>
   </section>
   <section id="monitor-settings" class="drawer panel" hidden>
