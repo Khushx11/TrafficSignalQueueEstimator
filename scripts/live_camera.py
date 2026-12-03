@@ -40,6 +40,9 @@ class LiveCamera:
         self.lock = Lock()
         self.key = None
         self.last = None
+        self.reference_key = None
+        self.reference = None
+        self.moved = False
 
     def analyze(self, session, points, width, depth, jpeg, lanes=None):
         import cv2
@@ -68,10 +71,30 @@ class LiveCamera:
         # Screen only near-black and near-uniform frames. Low light alone is not an occlusion label.
         blocked_view = float(np.percentile(grey, 98)) <= 12 or float(grey.std()) <= 2
         with self.lock:
+            if key != self.reference_key:
+                self.reference_key = key
+                self.reference = None
+                self.moved = False
+            reason = None
             if blocked_view:
+                reason = "view_unusable"
+            elif self.moved:
+                reason = "camera_moved"
+            else:
+                current_view = grey.astype(np.float32)
+                if self.reference is None:
+                    self.reference = current_view
+                else:
+                    window = cv2.createHanningWindow((96, 64), cv2.CV_32F)
+                    # phaseCorrelate may modify its inputs when given a window.
+                    (dx, dy), response = cv2.phaseCorrelate(self.reference.copy(), current_view, window)
+                    if response >= .45 and (abs(dx) >= 6 or abs(dy) >= 4):
+                        self.moved = True
+                        reason = "camera_moved"
+            if reason:
                 self.key = None
                 state = {"state": "uncertain", "count": None, "visible_ids": [], "recovered_ids": [],
-                         "tail_distance": None, "confidence": 0.0, "reason": "view_unusable"}
+                         "tail_distance": None, "confidence": 0.0, "reason": reason}
                 return {"inference_ms": None, "model": self.weights.name, "tracks": [],
                         **(state if legacy else {"lanes": {lane: state for lane in ids}})}
             if key != self.key or self.last is None or now - self.last > 4:

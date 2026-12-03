@@ -3,86 +3,98 @@
   "recording_sha256": "e51b589b7f9de3111f5487ec7b00f1cfba89786dd613160fdc2f56a1cd5e743c",
   "duration_s": 30.0,
   "interval_s": 0.35,
-  "missed_scheduled_samples": 3,
+  "missed_scheduled_samples": 4,
   "recording_http_ms": {
-    "median": 26.2,
-    "p95": 49.8
+    "median": 26.9,
+    "p95": 58.2
   },
   "states": {
     "uncertain": 21,
-    "estimate": 62
+    "estimate": 61
   },
   "injected_inputs": {
-    "recording": 72,
+    "recording": 71,
     "black": 6,
     "uniform": 5
   },
   "checkpoint": "yolo11n.pt",
+  "movement_check": {
+    "reference": {
+      "state": "uncertain",
+      "reason": null,
+      "count": null
+    },
+    "shifted": {
+      "state": "uncertain",
+      "reason": "camera_moved",
+      "count": null
+    },
+    "shift_latched": {
+      "state": "uncertain",
+      "reason": "camera_moved",
+      "count": null
+    },
+    "recalibrated": {
+      "state": "uncertain",
+      "reason": null,
+      "count": null
+    }
+  },
   "samples": [
     {
       "time_s": 0.0,
       "input": "recording",
-      "http_ms": 1635.6,
-      "inference_ms": 641,
+      "http_ms": 1965.4,
+      "inference_ms": 837,
       "state": "uncertain",
       "count": null,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 1.653,
+      "time_s": 2.001,
       "input": "recording",
-      "http_ms": 28.0,
-      "inference_ms": 25,
+      "http_ms": 37.2,
+      "inference_ms": 31,
       "state": "uncertain",
       "count": null,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 1.755,
+      "time_s": 2.105,
       "input": "recording",
-      "http_ms": 58.8,
-      "inference_ms": 54,
+      "http_ms": 124.2,
+      "inference_ms": 120,
       "state": "uncertain",
       "count": null,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 2.104,
+      "time_s": 2.454,
       "input": "recording",
-      "http_ms": 27.0,
-      "inference_ms": 24,
+      "http_ms": 62.0,
+      "inference_ms": 50,
       "state": "uncertain",
       "count": null,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 2.455,
+      "time_s": 2.802,
       "input": "recording",
-      "http_ms": 28.4,
-      "inference_ms": 25,
+      "http_ms": 46.0,
+      "inference_ms": 41,
       "state": "uncertain",
       "count": null,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 2.805,
-      "input": "recording",
-      "http_ms": 26.2,
-      "inference_ms": 23,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 3.151,
+      "time_s": 3.153,
       "input": "black",
-      "http_ms": 2.5,
+      "http_ms": 2.6,
       "inference_ms": null,
       "state": "uncertain",
       "count": null,
@@ -90,9 +102,9 @@
       "tracks": 0
     },
     {
-      "time_s": 3.505,
+      "time_s": 3.502,
       "input": "black",
-      "http_ms": 6.6,
+      "http_ms": 3.3,
       "inference_ms": null,
       "state": "uncertain",
       "count": null,
@@ -100,9 +112,9 @@
       "tracks": 0
     },
     {
-      "time_s": 3.855,
+      "time_s": 3.852,
       "input": "black",
-      "http_ms": 5.7,
+      "http_ms": 3.9,
       "inference_ms": null,
       "state": "uncertain",
       "count": null,
@@ -110,9 +122,9 @@
       "tracks": 0
     },
     {
-      "time_s": 4.205,
+      "time_s": 4.202,
       "input": "black",
-      "http_ms": 5.4,
+      "http_ms": 6.1,
       "inference_ms": null,
       "state": "uncertain",
       "count": null,
@@ -120,7 +132,7 @@
       "tracks": 0
     },
     {
-      "time_s": 4.555,
+      "time_s": 4.552,
       "input": "black",
       "http_ms": 4.4,
       "inference_ms": null,
@@ -132,7 +144,7 @@
     {
       "time_s": 4.905,
       "input": "black",
-      "http_ms": 4.7,
+      "http_ms": 3.1,
       "inference_ms": null,
       "state": "uncertain",
       "count": null,
@@ -142,7 +154,7 @@
     {
       "time_s": 5.255,
       "input": "uniform",
-      "http_ms": 5.5,
+      "http_ms": 3.7,
       "inference_ms": null,
       "state": "uncertain",
       "count": null,
@@ -150,9 +162,9 @@
       "tracks": 0
     },
     {
-      "time_s": 5.605,
+      "time_s": 5.602,
       "input": "uniform",
-      "http_ms": 5.5,
+      "http_ms": 3.6,
       "inference_ms": null,
       "state": "uncertain",
       "count": null,
@@ -160,9 +172,9 @@
       "tracks": 0
     },
     {
-      "time_s": 5.955,
+      "time_s": 5.952,
       "input": "uniform",
-      "http_ms": 5.1,
+      "http_ms": 2.4,
       "inference_ms": null,
       "state": "uncertain",
       "count": null,
@@ -170,9 +182,9 @@
       "tracks": 0
     },
     {
-      "time_s": 6.305,
+      "time_s": 6.302,
       "input": "uniform",
-      "http_ms": 5.7,
+      "http_ms": 4.5,
       "inference_ms": null,
       "state": "uncertain",
       "count": null,
@@ -180,9 +192,9 @@
       "tracks": 0
     },
     {
-      "time_s": 6.655,
+      "time_s": 6.653,
       "input": "uniform",
-      "http_ms": 6.3,
+      "http_ms": 3.9,
       "inference_ms": null,
       "state": "uncertain",
       "count": null,
@@ -190,30 +202,30 @@
       "tracks": 0
     },
     {
-      "time_s": 7.005,
+      "time_s": 7.002,
       "input": "recording",
-      "http_ms": 84.6,
-      "inference_ms": 50,
+      "http_ms": 82.6,
+      "inference_ms": 57,
       "state": "uncertain",
       "count": null,
       "reason": null,
       "tracks": 2
     },
     {
-      "time_s": 7.351,
+      "time_s": 7.352,
       "input": "recording",
-      "http_ms": 31.5,
-      "inference_ms": 28,
+      "http_ms": 40.6,
+      "inference_ms": 34,
       "state": "uncertain",
       "count": null,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 7.701,
+      "time_s": 7.705,
       "input": "recording",
-      "http_ms": 57.6,
-      "inference_ms": 53,
+      "http_ms": 29.6,
+      "inference_ms": 26,
       "state": "uncertain",
       "count": null,
       "reason": null,
@@ -222,28 +234,28 @@
     {
       "time_s": 8.055,
       "input": "recording",
-      "http_ms": 33.2,
-      "inference_ms": 29,
+      "http_ms": 27.6,
+      "inference_ms": 24,
       "state": "uncertain",
       "count": null,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 8.405,
+      "time_s": 8.402,
       "input": "recording",
-      "http_ms": 34.7,
-      "inference_ms": 30,
+      "http_ms": 31.8,
+      "inference_ms": 28,
       "state": "uncertain",
       "count": null,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 8.751,
+      "time_s": 8.755,
       "input": "recording",
-      "http_ms": 30.4,
-      "inference_ms": 27,
+      "http_ms": 30.2,
+      "inference_ms": 26,
       "state": "estimate",
       "count": 1,
       "reason": null,
@@ -252,17 +264,17 @@
     {
       "time_s": 9.105,
       "input": "recording",
-      "http_ms": 33.1,
-      "inference_ms": 29,
+      "http_ms": 28.8,
+      "inference_ms": 25,
       "state": "estimate",
       "count": 1,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 9.451,
+      "time_s": 9.454,
       "input": "recording",
-      "http_ms": 30.4,
+      "http_ms": 29.8,
       "inference_ms": 26,
       "state": "estimate",
       "count": 1,
@@ -272,18 +284,18 @@
     {
       "time_s": 9.805,
       "input": "recording",
-      "http_ms": 28.0,
-      "inference_ms": 24,
+      "http_ms": 29.4,
+      "inference_ms": 25,
       "state": "estimate",
       "count": 1,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 10.151,
+      "time_s": 10.154,
       "input": "recording",
-      "http_ms": 27.7,
-      "inference_ms": 24,
+      "http_ms": 54.3,
+      "inference_ms": 48,
       "state": "estimate",
       "count": 1,
       "reason": null,
@@ -292,255 +304,15 @@
     {
       "time_s": 10.505,
       "input": "recording",
-      "http_ms": 27.3,
-      "inference_ms": 24,
+      "http_ms": 41.8,
+      "inference_ms": 37,
       "state": "estimate",
       "count": 1,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 10.851,
-      "input": "recording",
-      "http_ms": 28.6,
-      "inference_ms": 25,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 11.205,
-      "input": "recording",
-      "http_ms": 30.9,
-      "inference_ms": 27,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 11.555,
-      "input": "recording",
-      "http_ms": 28.9,
-      "inference_ms": 25,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 11.902,
-      "input": "recording",
-      "http_ms": 27.3,
-      "inference_ms": 24,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 12.255,
-      "input": "recording",
-      "http_ms": 27.7,
-      "inference_ms": 24,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 12.601,
-      "input": "recording",
-      "http_ms": 26.5,
-      "inference_ms": 23,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 12.952,
-      "input": "recording",
-      "http_ms": 27.7,
-      "inference_ms": 24,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 13.305,
-      "input": "recording",
-      "http_ms": 25.7,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 13.653,
-      "input": "recording",
-      "http_ms": 27.2,
-      "inference_ms": 24,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 14.005,
-      "input": "recording",
-      "http_ms": 26.0,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 14.352,
-      "input": "recording",
-      "http_ms": 25.6,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 14.705,
-      "input": "recording",
-      "http_ms": 26.3,
-      "inference_ms": 23,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 15.055,
-      "input": "recording",
-      "http_ms": 25.8,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 15.405,
-      "input": "recording",
-      "http_ms": 26.2,
-      "inference_ms": 23,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 15.755,
-      "input": "recording",
-      "http_ms": 27.9,
-      "inference_ms": 24,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 2
-    },
-    {
-      "time_s": 16.105,
-      "input": "recording",
-      "http_ms": 27.5,
-      "inference_ms": 24,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 16.455,
-      "input": "recording",
-      "http_ms": 26.1,
-      "inference_ms": 23,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 16.801,
-      "input": "recording",
-      "http_ms": 26.1,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 17.152,
-      "input": "recording",
-      "http_ms": 26.0,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 17.505,
-      "input": "recording",
-      "http_ms": 26.6,
-      "inference_ms": 23,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 17.851,
-      "input": "recording",
-      "http_ms": 26.8,
-      "inference_ms": 23,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 18.201,
-      "input": "recording",
-      "http_ms": 29.4,
-      "inference_ms": 26,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 18.55,
-      "input": "recording",
-      "http_ms": 26.1,
-      "inference_ms": 23,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 18.905,
-      "input": "recording",
-      "http_ms": 25.7,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 19.255,
+      "time_s": 10.852,
       "input": "recording",
       "http_ms": 27.4,
       "inference_ms": 24,
@@ -550,99 +322,9 @@
       "tracks": 1
     },
     {
-      "time_s": 19.605,
+      "time_s": 11.2,
       "input": "recording",
-      "http_ms": 25.4,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 19.952,
-      "input": "recording",
-      "http_ms": 25.6,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 20.305,
-      "input": "recording",
-      "http_ms": 26.2,
-      "inference_ms": 23,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 20.655,
-      "input": "recording",
-      "http_ms": 25.7,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 21.005,
-      "input": "recording",
-      "http_ms": 25.6,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 21.355,
-      "input": "recording",
-      "http_ms": 25.7,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 21.705,
-      "input": "recording",
-      "http_ms": 25.8,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 22.055,
-      "input": "recording",
-      "http_ms": 25.9,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 22.405,
-      "input": "recording",
-      "http_ms": 25.3,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 22.755,
-      "input": "recording",
-      "http_ms": 30.8,
+      "http_ms": 27.7,
       "inference_ms": 24,
       "state": "estimate",
       "count": 1,
@@ -650,9 +332,29 @@
       "tracks": 1
     },
     {
-      "time_s": 23.105,
+      "time_s": 11.555,
       "input": "recording",
-      "http_ms": 25.9,
+      "http_ms": 27.7,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 11.905,
+      "input": "recording",
+      "http_ms": 26.6,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 12.255,
+      "input": "recording",
+      "http_ms": 26.1,
       "inference_ms": 22,
       "state": "estimate",
       "count": 1,
@@ -660,9 +362,49 @@
       "tracks": 1
     },
     {
-      "time_s": 23.455,
+      "time_s": 12.605,
       "input": "recording",
-      "http_ms": 28.1,
+      "http_ms": 26.4,
+      "inference_ms": 22,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 12.955,
+      "input": "recording",
+      "http_ms": 26.4,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 13.3,
+      "input": "recording",
+      "http_ms": 42.6,
+      "inference_ms": 38,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 13.652,
+      "input": "recording",
+      "http_ms": 27.5,
+      "inference_ms": 24,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 14.003,
+      "input": "recording",
+      "http_ms": 28.5,
       "inference_ms": 25,
       "state": "estimate",
       "count": 1,
@@ -670,9 +412,9 @@
       "tracks": 1
     },
     {
-      "time_s": 23.805,
+      "time_s": 14.355,
       "input": "recording",
-      "http_ms": 25.7,
+      "http_ms": 26.1,
       "inference_ms": 22,
       "state": "estimate",
       "count": 1,
@@ -680,57 +422,7 @@
       "tracks": 1
     },
     {
-      "time_s": 24.155,
-      "input": "recording",
-      "http_ms": 25.8,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 24.505,
-      "input": "recording",
-      "http_ms": 25.4,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 24.855,
-      "input": "recording",
-      "http_ms": 25.8,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 25.205,
-      "input": "recording",
-      "http_ms": 25.8,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 25.551,
-      "input": "recording",
-      "http_ms": 25.9,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 25.905,
+      "time_s": 14.703,
       "input": "recording",
       "http_ms": 26.0,
       "inference_ms": 22,
@@ -740,9 +432,9 @@
       "tracks": 1
     },
     {
-      "time_s": 26.255,
+      "time_s": 15.051,
       "input": "recording",
-      "http_ms": 26.2,
+      "http_ms": 26.1,
       "inference_ms": 22,
       "state": "estimate",
       "count": 1,
@@ -750,29 +442,9 @@
       "tracks": 1
     },
     {
-      "time_s": 26.602,
+      "time_s": 15.402,
       "input": "recording",
-      "http_ms": 43.4,
-      "inference_ms": 40,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 26.95,
-      "input": "recording",
-      "http_ms": 25.9,
-      "inference_ms": 22,
-      "state": "estimate",
-      "count": 1,
-      "reason": null,
-      "tracks": 1
-    },
-    {
-      "time_s": 27.305,
-      "input": "recording",
-      "http_ms": 28.1,
+      "http_ms": 28.2,
       "inference_ms": 24,
       "state": "estimate",
       "count": 1,
@@ -780,17 +452,67 @@
       "tracks": 1
     },
     {
-      "time_s": 27.655,
+      "time_s": 15.752,
       "input": "recording",
-      "http_ms": 25.6,
-      "inference_ms": 22,
+      "http_ms": 26.9,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 2
+    },
+    {
+      "time_s": 16.102,
+      "input": "recording",
+      "http_ms": 26.5,
+      "inference_ms": 23,
       "state": "estimate",
       "count": 1,
       "reason": null,
       "tracks": 1
     },
     {
-      "time_s": 28.005,
+      "time_s": 16.452,
+      "input": "recording",
+      "http_ms": 26.3,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 16.805,
+      "input": "recording",
+      "http_ms": 27.0,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 17.152,
+      "input": "recording",
+      "http_ms": 26.7,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 17.505,
+      "input": "recording",
+      "http_ms": 26.5,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 17.855,
       "input": "recording",
       "http_ms": 25.8,
       "inference_ms": 22,
@@ -800,7 +522,297 @@
       "tracks": 1
     },
     {
-      "time_s": 28.351,
+      "time_s": 18.203,
+      "input": "recording",
+      "http_ms": 26.1,
+      "inference_ms": 22,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 18.552,
+      "input": "recording",
+      "http_ms": 27.4,
+      "inference_ms": 24,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 18.902,
+      "input": "recording",
+      "http_ms": 27.0,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 19.255,
+      "input": "recording",
+      "http_ms": 29.4,
+      "inference_ms": 26,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 19.602,
+      "input": "recording",
+      "http_ms": 27.4,
+      "inference_ms": 24,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 19.952,
+      "input": "recording",
+      "http_ms": 26.3,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 20.305,
+      "input": "recording",
+      "http_ms": 25.9,
+      "inference_ms": 22,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 20.655,
+      "input": "recording",
+      "http_ms": 26.0,
+      "inference_ms": 22,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 21.002,
+      "input": "recording",
+      "http_ms": 25.8,
+      "inference_ms": 22,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 21.35,
+      "input": "recording",
+      "http_ms": 31.4,
+      "inference_ms": 27,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 21.702,
+      "input": "recording",
+      "http_ms": 26.4,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 22.054,
+      "input": "recording",
+      "http_ms": 25.8,
+      "inference_ms": 22,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 22.405,
+      "input": "recording",
+      "http_ms": 25.7,
+      "inference_ms": 22,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 22.755,
+      "input": "recording",
+      "http_ms": 26.9,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 23.105,
+      "input": "recording",
+      "http_ms": 26.3,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 23.453,
+      "input": "recording",
+      "http_ms": 26.4,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 23.805,
+      "input": "recording",
+      "http_ms": 26.9,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 24.155,
+      "input": "recording",
+      "http_ms": 26.4,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 24.505,
+      "input": "recording",
+      "http_ms": 26.1,
+      "inference_ms": 22,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 24.855,
+      "input": "recording",
+      "http_ms": 26.2,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 25.205,
+      "input": "recording",
+      "http_ms": 25.7,
+      "inference_ms": 22,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 25.552,
+      "input": "recording",
+      "http_ms": 26.3,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 25.905,
+      "input": "recording",
+      "http_ms": 25.9,
+      "inference_ms": 22,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 26.255,
+      "input": "recording",
+      "http_ms": 26.4,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 26.605,
+      "input": "recording",
+      "http_ms": 27.7,
+      "inference_ms": 24,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 26.954,
+      "input": "recording",
+      "http_ms": 28.1,
+      "inference_ms": 24,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 27.302,
+      "input": "recording",
+      "http_ms": 27.0,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 27.652,
+      "input": "recording",
+      "http_ms": 27.2,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 28.005,
+      "input": "recording",
+      "http_ms": 26.3,
+      "inference_ms": 23,
+      "state": "estimate",
+      "count": 1,
+      "reason": null,
+      "tracks": 1
+    },
+    {
+      "time_s": 28.355,
       "input": "recording",
       "http_ms": 26.0,
       "inference_ms": 22,
@@ -812,8 +824,8 @@
     {
       "time_s": 28.705,
       "input": "recording",
-      "http_ms": 26.6,
-      "inference_ms": 23,
+      "http_ms": 25.7,
+      "inference_ms": 22,
       "state": "estimate",
       "count": 1,
       "reason": null,
@@ -832,7 +844,7 @@
     {
       "time_s": 29.405,
       "input": "recording",
-      "http_ms": 25.7,
+      "http_ms": 26.1,
       "inference_ms": 22,
       "state": "estimate",
       "count": 1,
@@ -842,7 +854,7 @@
     {
       "time_s": 29.755,
       "input": "recording",
-      "http_ms": 25.8,
+      "http_ms": 25.4,
       "inference_ms": 22,
       "state": "estimate",
       "count": 1,

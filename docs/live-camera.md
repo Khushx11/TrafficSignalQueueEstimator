@@ -55,7 +55,13 @@ For field validation, use permission-cleared fixed footage from the same camera 
 The live endpoint checks for near-black or featureless frames before
 vehicle inference. It reports `uncertain` with reason `view_unusable`,
 clears the tracker state and withholds priority until fresh evidence
-arrives. This is a conservative quality check for covered views.
+arrives. This is a conservative quality check for covered views. For a usable
+frame, the endpoint also checks for a substantial image translation
+relative to the first usable frame of the calibration session. A
+detected shift withholds priority until the operator checks the
+geometry and saves the layout again. This screening check detects
+certain translations. Rotations, perspective changes and low-confidence
+matches need different checks.
 
 Start an isolated model server and run the check with a locally
 available copy of the Peachtree preview or another recorded clip.
@@ -70,13 +76,14 @@ The script paces JPEG submissions and inserts black and uniform images.
 It verifies that real recorded frames produce tracks and covered
 frames produce uncertain counts. The report records local HTTP
 latency and missed scheduled submissions. It has no phone hardware,
-camera-to-overlay timing, view-movement detection or audited queue
+camera-to-overlay timing, physical mount movement or audited queue
 labels. Use the browser tests separately to check stale results,
 reconnect and the displayed withholding reason.
 
-The [recorded run](../results/live-recorded-acceptance.json) completed
-83 submissions, including 11 injected covers. All covers produced
-uncertain counts. On recorded frames, local HTTP latency was 26.2 ms
-median and 49.8 ms p95. The scheduler missed three submissions in the
-30-second run. Queue counts were unscored because this clip has no
-independent reference attached to the smoke-test region.
+The [recorded run](../results/live-recorded-acceptance.json) reports
+the submission counts, local latency and count states. A separate
+movement check takes a recorded reference frame, translates it 10%
+horizontally, confirms that the warning stays latched, and verifies
+that starting a new calibration session clears the warning. Queue
+accuracy remains unscored because the smoke-test region has no
+independent count reference.

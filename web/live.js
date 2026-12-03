@@ -323,7 +323,9 @@ function show(state) {
     .sort((a, b) => b.minimum - a.minimum)[0];
   byId("priority").textContent = candidate
     ? `Simulation only · recommend ${candidate.name} next.`
-    : counts.some(result => result.reason === "view_unusable")
+    : counts.some(result => result.reason === "camera_moved")
+      ? "Withheld · camera shifted. Check and save the lane layout."
+      : counts.some(result => result.reason === "view_unusable")
       ? "Withheld · camera view is too dark or featureless."
       : "Simulation only · no priority recommendation.";
   renderCoverage();
@@ -553,6 +555,8 @@ byId("done").addEventListener("click", () => {
   }
   try { localStorage.setItem(layoutKey(), JSON.stringify(laneLayouts())); }
   catch { byId("layout-feedback").textContent = "Browser storage is unavailable."; return; }
+  session = crypto.randomUUID();
+  invalidate();
   setDrawer(null);
   byId("calibrate").focus();
 });

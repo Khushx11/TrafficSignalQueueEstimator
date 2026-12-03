@@ -32,6 +32,22 @@ def main():
     lane = {"id": "smoke-region", "points": [[.10, .90], [.90, .90], [.90, .10], [.10, .10]],
             "width": 4, "depth": 35}
     session = uuid4().hex
+    def submit(frame, camera_session):
+        h, w = frame.shape[:2]
+        if max(w, h) > 640:
+            scale = 640 / max(w, h)
+            frame = cv2.resize(frame, (round(w * scale), round(h * scale)))
+        ok, jpeg = cv2.imencode(".jpg", frame)
+        if not ok:
+            raise RuntimeError("Could not encode sampled frame")
+        layout = quote(json.dumps({"session": camera_session, "lanes": [lane]}))
+        request = Request(root + "/live-frame", data=jpeg.tobytes(),
+                          headers={"Origin": root, "X-Live-Layout": layout})
+        started = monotonic()
+        with urlopen(request, timeout=10) as response:
+            data = json.load(response)
+        return data, (monotonic() - started) * 1000
+
     elapsed_start = monotonic()
     interval = .35
     results = []
@@ -54,20 +70,7 @@ def main():
             raise RuntimeError("Could not decode requested frame")
         if mode != "recording":
             frame = np.full_like(frame, 0 if mode == "black" else 170)
-        h, w = frame.shape[:2]
-        if max(w, h) > 640:
-            scale = 640 / max(w, h)
-            frame = cv2.resize(frame, (round(w * scale), round(h * scale)))
-        ok, jpeg = cv2.imencode(".jpg", frame)
-        if not ok:
-            raise RuntimeError("Could not encode sampled frame")
-        layout = quote(json.dumps({"session": session, "lanes": [lane]}))
-        request = Request(root + "/live-frame", data=jpeg.tobytes(),
-                          headers={"Origin": root, "X-Live-Layout": layout})
-        started = monotonic()
-        with urlopen(request, timeout=10) as response:
-            data = json.load(response)
-        latency = (monotonic() - started) * 1000
+        data, latency = submit(frame, session)
         result = data["lanes"][lane["id"]]
         if mode != "recording":
             assert (result["state"], result["count"], result.get("reason"), data["tracks"]) == (
@@ -79,14 +82,37 @@ def main():
 
     real = [row for row in results if row["input"] == "recording"]
     assert real and any(row["tracks"] for row in real), "No vehicle tracks observed in recording"
+    assert not any(row["reason"] == "camera_moved" for row in real), "Unexpected shift in fixed-view footage"
     assert all(any(row["input"] == mode for row in results) for mode in ("black", "uniform"))
     latencies = np.percentile([row["http_ms"] for row in real], [50, 95]).round(1).tolist()
+    clip.set(cv2.CAP_PROP_POS_FRAMES, 0)
+    ok, reference = clip.read()
+    assert ok
+    h, w = reference.shape[:2]
+    shifted = cv2.warpAffine(reference, np.float32([[1, 0, w * .10], [0, 1, 0]]), (w, h),
+                             borderMode=cv2.BORDER_REFLECT)
+    movement = {}
+    movement_session = uuid4().hex
+    for name, frame, current_session in (
+        ("reference", reference, movement_session),
+        ("shifted", shifted, movement_session),
+        ("shift_latched", reference, movement_session),
+        ("recalibrated", shifted, uuid4().hex),
+    ):
+        response, _ = submit(frame, current_session)
+        row = response["lanes"][lane["id"]]
+        movement[name] = {"state": row["state"], "reason": row.get("reason"), "count": row["count"]}
+        if name in {"shifted", "shift_latched"}:
+            assert (row["state"], row["count"], row.get("reason")) == ("uncertain", None, "camera_moved")
+        else:
+            assert row.get("reason") != "camera_moved"
+
     summary = {"recording": args.recording.name, "recording_sha256": sha256(args.recording.read_bytes()).hexdigest(),
                "duration_s": args.seconds, "interval_s": interval, "missed_scheduled_samples": missed,
                "recording_http_ms": dict(zip(("median", "p95"), latencies)),
                "states": dict(Counter(row["state"] for row in results)),
                "injected_inputs": dict(Counter(row["input"] for row in results)),
-               "checkpoint": data["model"], "samples": results}
+               "checkpoint": data["model"], "movement_check": movement, "samples": results}
     args.output.write_text(json.dumps(summary, indent=2) + "\n")
     clip.release()
 

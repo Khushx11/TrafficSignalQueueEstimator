@@ -13,7 +13,7 @@ function updateStatus() {
   const age = lastResult ? (performance.now() - lastResult) / 1000 : null;
   const stale = age !== null && age * 1000 > freshnessLimit();
   const paused = cameraState === "live" && (stale || (lastResult === 0 && laneLayouts().some(ready)));
-  const unusable = Object.values(latestStates).some(result => result.reason === "view_unusable");
+  const unusable = Object.values(latestStates).some(result => ["view_unusable", "camera_moved"].includes(result.reason));
   const state = {
     offline: ["Offline", ""],
     connecting: ["Connecting", "warn"],
@@ -39,6 +39,7 @@ function updateStatus() {
 function displayCount(result) {
   if (lastResult && !freshAt) return `Stale · ${((performance.now() - lastResult) / 1000).toFixed(1)} s`;
   if (result?.state === "lower_bound") return `${result.count}+ vehicles · beyond view`;
+  if (result?.reason === "camera_moved") return "Uncertain · recalibrate camera";
   if (result?.reason === "view_unusable") return "Uncertain · camera view unusable";
   if (result?.count == null) return "Uncertain · insufficient evidence";
   return result.count ? `${result.count} ${result.count === 1 ? "vehicle" : "vehicles"}` : "No vehicles";
@@ -150,6 +151,7 @@ function renderInspector() {
   byId("inspect-evidence").textContent = `${lane.width || "—"} m wide · ${lane.depth || "—"} m visible · ${ids.length ? "Queued tracks " + ids.map(id => "#" + id).join(", ") : "No verified queue tracks"}${score}${age}`;
   const group = liveApproaches.find(item => item.name === (lane.approach || laneLabel(inspectedLane)));
   byId("inspect-reason").textContent = !freshAt ? "Withheld · waiting for fresh analysis." :
+    result?.reason === "camera_moved" ? "Withheld · the view shifted. Check the lane marks and save the layout again." :
     result?.reason === "view_unusable" ? "Withheld · camera view is too dark or featureless." :
     result?.state === "lower_bound" ? "Withheld · the queue extends beyond the calibrated view." :
     result?.state !== "estimate" ? "Withheld · evidence is insufficient for a count." :

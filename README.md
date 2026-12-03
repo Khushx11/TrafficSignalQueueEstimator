@@ -24,6 +24,37 @@ intersections.
   The supplied [synthetic fixture](fixtures/occlusion.json) exercises queue
   state transitions. Australian external validation is pending.
 
+## Live Monitor
+
+After starting the local inference server below, open
+[Live Monitor](http://127.0.0.1:8000/live.html). The full-screen workspace
+supports a local camera, Apple Continuity Camera, and Android or iPhone
+pairing through an optional private HTTPS listener. Open **Calibrate** to
+mark a stop line and up to eight lanes in the active view. Tap a lane
+label to inspect the count, tracked evidence and priority threshold.
+Use **Intersection** for the simulated phase order and **Review** to
+export session evidence. [Live setup and phone pairing](docs/live-camera.md).
+
+### Verification and limitations
+
+- [Recorded live replay](results/live-recorded-acceptance.json) exercises
+  the actual YOLO and tracking endpoint. Covered or featureless frames
+  return **Uncertain**. The movement check replays a controlled image
+  shift and verifies that the estimate stays withheld until a new
+  calibration session. These tests measure local HTTP response time and
+  do not establish physical phone latency or field counting accuracy.
+- [Offline YOLO benchmark](results/offline-yolo-checkpoint-benchmark.json)
+  compares five checkpoints across six conditions. TrafficCAM-only led
+  its TrafficCAM test on count MAE (9.91 vehicles per image). The longer
+  mixed run reached 0.80 on MIO-TCD reserved images versus 0.81 for the
+  five-epoch run. MIO-TCD camera identities are unavailable.
+- [Signal policy benchmark](results/signal-policy-benchmark.json) and
+  [sensor-fault study](results/signal-policy-sensor-faults.json) compare
+  fixed-time, actuated and queue-aware policies with paired synthetic
+  arrivals. Pedestrian requests in the monitor are manual and timings
+  are for simulation. A calibrated-network test and independently
+  labelled, intersection-held-out queue evaluation remain open.
+
 ## Run the local workspace
 
 Use Python 3.9 or later. The video dependency file records the versions used on
