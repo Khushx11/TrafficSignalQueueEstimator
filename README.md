@@ -24,6 +24,10 @@ intersections.
   The supplied [synthetic fixture](fixtures/occlusion.json) exercises queue
   state transitions. Australian external validation is pending.
 
+## Live Monitor
+
+The [live-camera-monitor branch](https://github.com/Khushx11/TrafficSignalQueueEstimator/tree/live-camera-monitor#live-monitor) adds phone and local camera input, simultaneous views, lane calibration, and automatic pedestrian waiting calls for the signal simulator. The project owner tested iPhone and Android connectivity individually. Two simulated phones were tested in parallel. A [Peachtree policy comparison](https://github.com/Khushx11/TrafficSignalQueueEstimator/blob/live-camera-monitor/results/peachtree-policy-benchmark.json) calibrates vehicle demand from observed entries. Field queue accuracy and full site calibration remain open. [Project audit](https://github.com/Khushx11/TrafficSignalQueueEstimator/blob/live-camera-monitor/docs/project-audit.md)
+
 ## Guided replay
 
 Scrub the bundled synthetic intersection replay and run the four-approach signal simulation.
