@@ -248,3 +248,23 @@ approach samples per run. Missing data and false-zero estimates require
 different checks. These results evaluate policy sensitivity to
 synthetic faults. They do not measure phone reliability, estimate
 actual detector fault rates, or change the monitor's simulator.
+
+### Selective fallback for partial outages
+
+The same benchmark also tests selective fallback. With some counts
+missing, the policy continues queue-aware service for approaches with
+available counts. It gives the longest-unserved blind approach a fixed
+18-second green when its last green started at least 45 seconds ago,
+or when there is no observed vehicle demand. Selection waits for a
+phase boundary, so 45 seconds is a trigger. Pedestrian protection
+takes precedence. A complete outage uses the existing round-robin
+fallback. Synthetic silent undercount remains undetected.
+
+Under the asymmetric east-only outage, selective fallback reduced
+median vehicle delay from 251.4 to 230.0 seconds versus intersection-wide
+fallback. Pedestrian delay increased from 35.5 to 36.4 seconds. Under
+balanced demand selective fallback fell between the other policies on
+vehicle delay, and under pedestrian surge the longest observed vehicle
+wait rose from 806.5 to 892.5 seconds versus intersection-wide fallback.
+These results do not establish a universal winner. The browser
+continues to preview phases using its existing policy.

@@ -19,17 +19,23 @@ for (const name of ["balanced", "asymmetric", "pedestrianSurge"]) {
       const fixed = simulate(input, "fixed");
       const fallback = simulate(input, "protectedQueueAware", {observe, fallback: true});
       const zeroFill = simulate(input, "protectedQueueAware", {observe, fallback: false});
-      for (const policy of [fallback, zeroFill]) {
+      const selective = simulate(input, "protectedQueueAware", {observe, fallback: "selective"});
+      for (const policy of [fallback, zeroFill, selective]) {
         assert.equal(policy.vehiclesServed + policy.vehicleBacklog, fixed.vehiclesServed + fixed.vehicleBacklog);
         assert.equal(policy.pedestriansServed + policy.pedestrianBacklog, fixed.pedestriansServed + fixed.pedestrianBacklog);
       }
       if (fault === "eastOutage") assert.equal(fallback.unavailableSamples, duration / 3);
       if (fault === "allOutage") assert.equal(fallback.unavailableSamples, 4 * duration / 3);
-      if (fault === "clear" || fault === "eastUndercount") assert.deepEqual(fallback, zeroFill);
+      if (fault === "clear" || fault === "eastUndercount") {
+        assert.deepEqual(selective, zeroFill);
+        assert.deepEqual(fallback, zeroFill);
+      }
       else assert.ok(fallback.fallbackPhases > 0);
-      return {seed: seeds[i], policies: {fixed, fallback, zeroFill}};
+      if (fault === "allOutage") assert.deepEqual(selective, fallback);
+      if (fault === "eastOutage") assert.ok(selective.fallbackPhases > 0);
+      return {seed: seeds[i], policies: {fixed, fallback, zeroFill, selective}};
     });
-    load[fault] = {runs, summary: Object.fromEntries(["fixed", "fallback", "zeroFill"]
+    load[fault] = {runs, summary: Object.fromEntries(["fixed", "fallback", "zeroFill", "selective"]
       .map(policy => [policy, summarise(runs, policy)]))};
   }
   scenarios[name] = load;

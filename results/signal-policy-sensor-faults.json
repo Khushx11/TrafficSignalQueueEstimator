@@ -90,6 +90,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 65728,
+                "pedestrianDelay": 1699,
+                "meanObservedVehicleDelay": 104.99680511182109,
+                "meanObservedPedestrianDelay": 39.51162790697674,
+                "longestVehicleWait": 267,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 52,
+                "peakByApproach": [
+                  20,
+                  27,
+                  18,
+                  25
+                ],
+                "spillbackApproachSeconds": 213,
+                "vehiclesServed": 586,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 40,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 17,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -142,6 +166,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 28663,
+                "pedestrianDelay": 1499,
+                "meanObservedVehicleDelay": 52.88376383763838,
+                "meanObservedPedestrianDelay": 31.229166666666668,
+                "longestVehicleWait": 137,
+                "longestPedestrianWait": 71,
+                "peakTotalQueue": 38,
+                "peakByApproach": [
+                  17,
+                  13,
+                  11,
+                  15
+                ],
+                "spillbackApproachSeconds": 35,
+                "vehiclesServed": 517,
+                "pedestriansServed": 47,
+                "vehicleBacklog": 25,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 7,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 28663,
                 "pedestrianDelay": 1499,
                 "meanObservedVehicleDelay": 52.88376383763838,
@@ -238,6 +286,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 45954,
+                "pedestrianDelay": 1134,
+                "meanObservedVehicleDelay": 73.40894568690096,
+                "meanObservedPedestrianDelay": 34.36363636363637,
+                "longestVehicleWait": 217,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 46,
+                "peakByApproach": [
+                  20,
+                  16,
+                  15,
+                  20
+                ],
+                "spillbackApproachSeconds": 65,
+                "vehiclesServed": 597,
+                "pedestriansServed": 31,
+                "vehicleBacklog": 29,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 12,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -290,6 +362,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 55719,
+                "pedestrianDelay": 2192,
+                "meanObservedVehicleDelay": 90.89559543230017,
+                "meanObservedPedestrianDelay": 39.85454545454545,
+                "longestVehicleWait": 272,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 70,
+                "peakByApproach": [
+                  23,
+                  23,
+                  20,
+                  30
+                ],
+                "spillbackApproachSeconds": 490,
+                "vehiclesServed": 562,
+                "pedestriansServed": 53,
+                "vehicleBacklog": 51,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 14,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 55719,
                 "pedestrianDelay": 2192,
                 "meanObservedVehicleDelay": 90.89559543230017,
@@ -386,6 +482,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 60130,
+                "pedestrianDelay": 1706,
+                "meanObservedVehicleDelay": 99.71807628524047,
+                "meanObservedPedestrianDelay": 37.08695652173913,
+                "longestVehicleWait": 268,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 54,
+                "peakByApproach": [
+                  24,
+                  20,
+                  24,
+                  21
+                ],
+                "spillbackApproachSeconds": 760,
+                "vehiclesServed": 552,
+                "pedestriansServed": 46,
+                "vehicleBacklog": 51,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 17,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -438,6 +558,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 40052,
+                "pedestrianDelay": 1411,
+                "meanObservedVehicleDelay": 66.0924092409241,
+                "meanObservedPedestrianDelay": 39.19444444444444,
+                "longestVehicleWait": 195,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 43,
+                "peakByApproach": [
+                  15,
+                  17,
+                  20,
+                  17
+                ],
+                "spillbackApproachSeconds": 43,
+                "vehiclesServed": 563,
+                "pedestriansServed": 36,
+                "vehicleBacklog": 43,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 11,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 40052,
                 "pedestrianDelay": 1411,
                 "meanObservedVehicleDelay": 66.0924092409241,
@@ -534,6 +678,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 48951,
+                "pedestrianDelay": 1101,
+                "meanObservedVehicleDelay": 77.57686212361331,
+                "meanObservedPedestrianDelay": 32.38235294117647,
+                "longestVehicleWait": 227,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 48,
+                "peakByApproach": [
+                  17,
+                  17,
+                  26,
+                  22
+                ],
+                "spillbackApproachSeconds": 232,
+                "vehiclesServed": 584,
+                "pedestriansServed": 33,
+                "vehicleBacklog": 47,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 10,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -586,6 +754,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 47609,
+                "pedestrianDelay": 1662,
+                "meanObservedVehicleDelay": 79.48080133555926,
+                "meanObservedPedestrianDelay": 42.61538461538461,
+                "longestVehicleWait": 209,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 45,
+                "peakByApproach": [
+                  24,
+                  19,
+                  19,
+                  20
+                ],
+                "spillbackApproachSeconds": 264,
+                "vehiclesServed": 580,
+                "pedestriansServed": 35,
+                "vehicleBacklog": 19,
+                "pedestrianBacklog": 4,
+                "expeditedWalks": 10,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 47609,
                 "pedestrianDelay": 1662,
                 "meanObservedVehicleDelay": 79.48080133555926,
@@ -682,6 +874,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 49301,
+                "pedestrianDelay": 1848,
+                "meanObservedVehicleDelay": 84.41952054794521,
+                "meanObservedPedestrianDelay": 38.5,
+                "longestVehicleWait": 235,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 46,
+                "peakByApproach": [
+                  22,
+                  17,
+                  17,
+                  21
+                ],
+                "spillbackApproachSeconds": 331,
+                "vehiclesServed": 553,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 31,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 17,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -734,6 +950,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 44898,
+                "pedestrianDelay": 1357,
+                "meanObservedVehicleDelay": 71.72204472843451,
+                "meanObservedPedestrianDelay": 31.558139534883722,
+                "longestVehicleWait": 250,
+                "longestPedestrianWait": 72,
+                "peakTotalQueue": 54,
+                "peakByApproach": [
+                  19,
+                  18,
+                  15,
+                  22
+                ],
+                "spillbackApproachSeconds": 191,
+                "vehiclesServed": 581,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 45,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 11,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 44898,
                 "pedestrianDelay": 1357,
                 "meanObservedVehicleDelay": 71.72204472843451,
@@ -830,6 +1070,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 51555,
+                "pedestrianDelay": 1771,
+                "meanObservedVehicleDelay": 84.65517241379311,
+                "meanObservedPedestrianDelay": 36.895833333333336,
+                "longestVehicleWait": 251,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 52,
+                "peakByApproach": [
+                  18,
+                  19,
+                  21,
+                  23
+                ],
+                "spillbackApproachSeconds": 219,
+                "vehiclesServed": 564,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 45,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 14,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -882,6 +1146,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 70503,
+                "pedestrianDelay": 2027,
+                "meanObservedVehicleDelay": 109.30697674418604,
+                "meanObservedPedestrianDelay": 38.24528301886792,
+                "longestVehicleWait": 350,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 67,
+                "peakByApproach": [
+                  24,
+                  32,
+                  21,
+                  19
+                ],
+                "spillbackApproachSeconds": 543,
+                "vehiclesServed": 585,
+                "pedestriansServed": 52,
+                "vehicleBacklog": 60,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 14,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 70503,
                 "pedestrianDelay": 2027,
                 "meanObservedVehicleDelay": 109.30697674418604,
@@ -1139,6 +1427,88 @@
               "min": 0,
               "max": 0
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 49126,
+              "min": 28663,
+              "max": 70503
+            },
+            "pedestrianDelay": {
+              "median": 1680.5,
+              "min": 1101,
+              "max": 2192
+            },
+            "meanObservedVehicleDelay": {
+              "median": 81.95016094175224,
+              "min": 52.88376383763838,
+              "max": 109.30697674418604
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 37.666119770303524,
+              "min": 31.229166666666668,
+              "max": 42.61538461538461
+            },
+            "longestVehicleWait": {
+              "median": 242.5,
+              "min": 137,
+              "max": 350
+            },
+            "longestPedestrianWait": {
+              "median": 82,
+              "min": 71,
+              "max": 85
+            },
+            "peakTotalQueue": {
+              "median": 50,
+              "min": 38,
+              "max": 70
+            },
+            "spillbackApproachSeconds": {
+              "median": 225.5,
+              "min": 35,
+              "max": 760
+            },
+            "vehiclesServed": {
+              "median": 572,
+              "min": 517,
+              "max": 597
+            },
+            "pedestriansServed": {
+              "median": 44,
+              "min": 31,
+              "max": 53
+            },
+            "vehicleBacklog": {
+              "median": 44,
+              "min": 19,
+              "max": 60
+            },
+            "pedestrianBacklog": {
+              "median": 1,
+              "min": 0,
+              "max": 4
+            },
+            "expeditedWalks": {
+              "median": 13,
+              "min": 7,
+              "max": 17
+            },
+            "fallbackPhases": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "falseEmptySamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "unavailableSamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
           }
         }
       },
@@ -1215,6 +1585,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 61618,
+                "pedestrianDelay": 1664,
+                "meanObservedVehicleDelay": 98.43130990415335,
+                "meanObservedPedestrianDelay": 38.69767441860465,
+                "longestVehicleWait": 328,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 56,
+                "peakByApproach": [
+                  21,
+                  30,
+                  20,
+                  20
+                ],
+                "spillbackApproachSeconds": 268,
+                "vehiclesServed": 576,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 50,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 14,
+                "fallbackPhases": 8,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -1287,6 +1681,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 7,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 32564,
+                "pedestrianDelay": 1401,
+                "meanObservedVehicleDelay": 60.08118081180812,
+                "meanObservedPedestrianDelay": 29.1875,
+                "longestVehicleWait": 171,
+                "longestPedestrianWait": 68,
+                "peakTotalQueue": 34,
+                "peakByApproach": [
+                  16,
+                  12,
+                  13,
+                  18
+                ],
+                "spillbackApproachSeconds": 1,
+                "vehiclesServed": 518,
+                "pedestriansServed": 45,
+                "vehicleBacklog": 24,
+                "pedestrianBacklog": 3,
+                "expeditedWalks": 10,
+                "fallbackPhases": 12,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -1363,6 +1781,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 59407,
+                "pedestrianDelay": 1269,
+                "meanObservedVehicleDelay": 94.89936102236422,
+                "meanObservedPedestrianDelay": 38.45454545454545,
+                "longestVehicleWait": 280,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 51,
+                "peakByApproach": [
+                  23,
+                  26,
+                  18,
+                  21
+                ],
+                "spillbackApproachSeconds": 230,
+                "vehiclesServed": 587,
+                "pedestriansServed": 31,
+                "vehicleBacklog": 39,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 12,
+                "fallbackPhases": 10,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -1435,6 +1877,30 @@
                 "pedestrianBacklog": 2,
                 "expeditedWalks": 17,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 69307,
+                "pedestrianDelay": 1888,
+                "meanObservedVehicleDelay": 113.06199021207178,
+                "meanObservedPedestrianDelay": 34.32727272727273,
+                "longestVehicleWait": 424,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 80,
+                "peakByApproach": [
+                  19,
+                  37,
+                  20,
+                  26
+                ],
+                "spillbackApproachSeconds": 723,
+                "vehiclesServed": 557,
+                "pedestriansServed": 53,
+                "vehicleBacklog": 56,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 14,
+                "fallbackPhases": 10,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -1511,6 +1977,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 56219,
+                "pedestrianDelay": 1699,
+                "meanObservedVehicleDelay": 93.23217247097844,
+                "meanObservedPedestrianDelay": 36.93478260869565,
+                "longestVehicleWait": 270,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 59,
+                "peakByApproach": [
+                  21,
+                  26,
+                  20,
+                  23
+                ],
+                "spillbackApproachSeconds": 410,
+                "vehiclesServed": 544,
+                "pedestriansServed": 46,
+                "vehicleBacklog": 59,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 16,
+                "fallbackPhases": 9,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -1583,6 +2073,30 @@
                 "pedestrianBacklog": 1,
                 "expeditedWalks": 10,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 55812,
+                "pedestrianDelay": 1615,
+                "meanObservedVehicleDelay": 92.0990099009901,
+                "meanObservedPedestrianDelay": 44.861111111111114,
+                "longestVehicleWait": 336,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 52,
+                "peakByApproach": [
+                  16,
+                  31,
+                  22,
+                  19
+                ],
+                "spillbackApproachSeconds": 211,
+                "vehiclesServed": 560,
+                "pedestriansServed": 35,
+                "vehicleBacklog": 46,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 14,
+                "fallbackPhases": 10,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -1659,6 +2173,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 61907,
+                "pedestrianDelay": 1309,
+                "meanObservedVehicleDelay": 98.1093502377179,
+                "meanObservedPedestrianDelay": 38.5,
+                "longestVehicleWait": 405,
+                "longestPedestrianWait": 77,
+                "peakTotalQueue": 61,
+                "peakByApproach": [
+                  18,
+                  34,
+                  23,
+                  23
+                ],
+                "spillbackApproachSeconds": 551,
+                "vehiclesServed": 581,
+                "pedestriansServed": 29,
+                "vehicleBacklog": 50,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 9,
+                "fallbackPhases": 8,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -1731,6 +2269,30 @@
                 "pedestrianBacklog": 4,
                 "expeditedWalks": 13,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 51691,
+                "pedestrianDelay": 1584,
+                "meanObservedVehicleDelay": 86.29549248747914,
+                "meanObservedPedestrianDelay": 40.61538461538461,
+                "longestVehicleWait": 229,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 46,
+                "peakByApproach": [
+                  21,
+                  21,
+                  20,
+                  21
+                ],
+                "spillbackApproachSeconds": 284,
+                "vehiclesServed": 572,
+                "pedestriansServed": 39,
+                "vehicleBacklog": 27,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 11,
+                "fallbackPhases": 9,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -1807,6 +2369,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 52592,
+                "pedestrianDelay": 1912,
+                "meanObservedVehicleDelay": 90.05479452054794,
+                "meanObservedPedestrianDelay": 39.833333333333336,
+                "longestVehicleWait": 373,
+                "longestPedestrianWait": 78,
+                "peakTotalQueue": 50,
+                "peakByApproach": [
+                  18,
+                  28,
+                  17,
+                  18
+                ],
+                "spillbackApproachSeconds": 152,
+                "vehiclesServed": 548,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 36,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 17,
+                "fallbackPhases": 10,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -1879,6 +2465,30 @@
                 "pedestrianBacklog": 1,
                 "expeditedWalks": 10,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 55623,
+                "pedestrianDelay": 1658,
+                "meanObservedVehicleDelay": 88.85463258785943,
+                "meanObservedPedestrianDelay": 38.55813953488372,
+                "longestVehicleWait": 256,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 61,
+                "peakByApproach": [
+                  20,
+                  25,
+                  22,
+                  27
+                ],
+                "spillbackApproachSeconds": 428,
+                "vehiclesServed": 570,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 56,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 12,
+                "fallbackPhases": 10,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -1955,6 +2565,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 65299,
+                "pedestrianDelay": 1714,
+                "meanObservedVehicleDelay": 107.22331691297208,
+                "meanObservedPedestrianDelay": 35.708333333333336,
+                "longestVehicleWait": 367,
+                "longestPedestrianWait": 76,
+                "peakTotalQueue": 64,
+                "peakByApproach": [
+                  19,
+                  35,
+                  17,
+                  26
+                ],
+                "spillbackApproachSeconds": 576,
+                "vehiclesServed": 548,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 61,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 15,
+                "fallbackPhases": 10,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -2027,6 +2661,30 @@
                 "pedestrianBacklog": 2,
                 "expeditedWalks": 14,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 75269,
+                "pedestrianDelay": 2083,
+                "meanObservedVehicleDelay": 116.69612403100776,
+                "meanObservedPedestrianDelay": 39.301886792452834,
+                "longestVehicleWait": 492,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 73,
+                "peakByApproach": [
+                  23,
+                  50,
+                  21,
+                  16
+                ],
+                "spillbackApproachSeconds": 986,
+                "vehiclesServed": 575,
+                "pedestriansServed": 52,
+                "vehicleBacklog": 70,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 13,
+                "fallbackPhases": 6,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -2264,6 +2922,88 @@
               "min": 600,
               "max": 600
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 57813,
+              "min": 32564,
+              "max": 75269
+            },
+            "pedestrianDelay": {
+              "median": 1661,
+              "min": 1269,
+              "max": 2083
+            },
+            "meanObservedVehicleDelay": {
+              "median": 94.06576674667133,
+              "min": 60.08118081180812,
+              "max": 116.69612403100776
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 38.52906976744186,
+              "min": 29.1875,
+              "max": 44.861111111111114
+            },
+            "longestVehicleWait": {
+              "median": 332,
+              "min": 171,
+              "max": 492
+            },
+            "longestPedestrianWait": {
+              "median": 81,
+              "min": 68,
+              "max": 85
+            },
+            "peakTotalQueue": {
+              "median": 57.5,
+              "min": 34,
+              "max": 80
+            },
+            "spillbackApproachSeconds": {
+              "median": 347,
+              "min": 1,
+              "max": 986
+            },
+            "vehiclesServed": {
+              "median": 565,
+              "min": 518,
+              "max": 587
+            },
+            "pedestriansServed": {
+              "median": 43.5,
+              "min": 29,
+              "max": 53
+            },
+            "vehicleBacklog": {
+              "median": 50,
+              "min": 24,
+              "max": 70
+            },
+            "pedestrianBacklog": {
+              "median": 1,
+              "min": 0,
+              "max": 5
+            },
+            "expeditedWalks": {
+              "median": 13.5,
+              "min": 9,
+              "max": 17
+            },
+            "fallbackPhases": {
+              "median": 10,
+              "min": 6,
+              "max": 12
+            },
+            "falseEmptySamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "unavailableSamples": {
+              "median": 600,
+              "min": 600,
+              "max": 600
+            }
           }
         }
       },
@@ -2340,6 +3080,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 66857,
+                "pedestrianDelay": 1738,
+                "meanObservedVehicleDelay": 106.80031948881789,
+                "meanObservedPedestrianDelay": 40.41860465116279,
+                "longestVehicleWait": 398,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 59,
+                "peakByApproach": [
+                  22,
+                  22,
+                  30,
+                  24
+                ],
+                "spillbackApproachSeconds": 906,
+                "vehiclesServed": 573,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 53,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 14,
+                "fallbackPhases": 18,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -2412,6 +3176,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 8,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 33853,
+                "pedestrianDelay": 1462,
+                "meanObservedVehicleDelay": 62.45940959409594,
+                "meanObservedPedestrianDelay": 30.458333333333332,
+                "longestVehicleWait": 165,
+                "longestPedestrianWait": 67,
+                "peakTotalQueue": 41,
+                "peakByApproach": [
+                  15,
+                  17,
+                  13,
+                  13
+                ],
+                "spillbackApproachSeconds": 0,
+                "vehiclesServed": 508,
+                "pedestriansServed": 47,
+                "vehicleBacklog": 34,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 10,
+                "fallbackPhases": 18,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -2488,6 +3276,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 55859,
+                "pedestrianDelay": 1091,
+                "meanObservedVehicleDelay": 89.23162939297124,
+                "meanObservedPedestrianDelay": 33.06060606060606,
+                "longestVehicleWait": 283,
+                "longestPedestrianWait": 68,
+                "peakTotalQueue": 47,
+                "peakByApproach": [
+                  27,
+                  14,
+                  22,
+                  19
+                ],
+                "spillbackApproachSeconds": 352,
+                "vehiclesServed": 590,
+                "pedestriansServed": 31,
+                "vehicleBacklog": 36,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 8,
+                "fallbackPhases": 21,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -2560,6 +3372,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 8,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 68511,
+                "pedestrianDelay": 1936,
+                "meanObservedVehicleDelay": 111.76345840130506,
+                "meanObservedPedestrianDelay": 35.2,
+                "longestVehicleWait": 349,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 82,
+                "peakByApproach": [
+                  21,
+                  18,
+                  31,
+                  35
+                ],
+                "spillbackApproachSeconds": 1128,
+                "vehiclesServed": 545,
+                "pedestriansServed": 53,
+                "vehicleBacklog": 68,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 14,
+                "fallbackPhases": 20,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -2636,6 +3472,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 64951,
+                "pedestrianDelay": 1591,
+                "meanObservedVehicleDelay": 107.71310116086235,
+                "meanObservedPedestrianDelay": 34.58695652173913,
+                "longestVehicleWait": 369,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 58,
+                "peakByApproach": [
+                  30,
+                  17,
+                  23,
+                  20
+                ],
+                "spillbackApproachSeconds": 899,
+                "vehiclesServed": 545,
+                "pedestriansServed": 46,
+                "vehicleBacklog": 58,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 14,
+                "fallbackPhases": 17,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -2708,6 +3568,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 8,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 56802,
+                "pedestrianDelay": 1614,
+                "meanObservedVehicleDelay": 93.73267326732673,
+                "meanObservedPedestrianDelay": 44.833333333333336,
+                "longestVehicleWait": 317,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 55,
+                "peakByApproach": [
+                  17,
+                  29,
+                  28,
+                  18
+                ],
+                "spillbackApproachSeconds": 277,
+                "vehiclesServed": 551,
+                "pedestriansServed": 36,
+                "vehicleBacklog": 55,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 15,
+                "fallbackPhases": 20,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -2784,6 +3668,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 58351,
+                "pedestrianDelay": 1101,
+                "meanObservedVehicleDelay": 92.47385103011094,
+                "meanObservedPedestrianDelay": 32.38235294117647,
+                "longestVehicleWait": 279,
+                "longestPedestrianWait": 80,
+                "peakTotalQueue": 62,
+                "peakByApproach": [
+                  29,
+                  21,
+                  18,
+                  21
+                ],
+                "spillbackApproachSeconds": 385,
+                "vehiclesServed": 577,
+                "pedestriansServed": 33,
+                "vehicleBacklog": 54,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 7,
+                "fallbackPhases": 19,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -2856,6 +3764,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 8,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 60841,
+                "pedestrianDelay": 1620,
+                "meanObservedVehicleDelay": 101.57095158597663,
+                "meanObservedPedestrianDelay": 41.53846153846154,
+                "longestVehicleWait": 349,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 58,
+                "peakByApproach": [
+                  38,
+                  21,
+                  21,
+                  19
+                ],
+                "spillbackApproachSeconds": 843,
+                "vehiclesServed": 555,
+                "pedestriansServed": 38,
+                "vehicleBacklog": 44,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 11,
+                "fallbackPhases": 20,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -2932,6 +3864,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 59907,
+                "pedestrianDelay": 1711,
+                "meanObservedVehicleDelay": 102.58047945205479,
+                "meanObservedPedestrianDelay": 35.645833333333336,
+                "longestVehicleWait": 312,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 54,
+                "peakByApproach": [
+                  32,
+                  17,
+                  19,
+                  21
+                ],
+                "spillbackApproachSeconds": 708,
+                "vehiclesServed": 541,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 43,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 17,
+                "fallbackPhases": 14,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -3004,6 +3960,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 6,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 58199,
+                "pedestrianDelay": 1504,
+                "meanObservedVehicleDelay": 92.96964856230032,
+                "meanObservedPedestrianDelay": 34.97674418604651,
+                "longestVehicleWait": 271,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 62,
+                "peakByApproach": [
+                  22,
+                  20,
+                  21,
+                  27
+                ],
+                "spillbackApproachSeconds": 410,
+                "vehiclesServed": 568,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 58,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 11,
+                "fallbackPhases": 21,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -3080,6 +4060,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 64752,
+                "pedestrianDelay": 1669,
+                "meanObservedVehicleDelay": 106.32512315270937,
+                "meanObservedPedestrianDelay": 34.770833333333336,
+                "longestVehicleWait": 366,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 67,
+                "peakByApproach": [
+                  21,
+                  25,
+                  20,
+                  39
+                ],
+                "spillbackApproachSeconds": 511,
+                "vehiclesServed": 547,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 62,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 13,
+                "fallbackPhases": 17,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -3152,6 +4156,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 9,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 91074,
+                "pedestrianDelay": 1909,
+                "meanObservedVehicleDelay": 141.2,
+                "meanObservedPedestrianDelay": 36.0188679245283,
+                "longestVehicleWait": 386,
+                "longestPedestrianWait": 78,
+                "peakTotalQueue": 90,
+                "peakByApproach": [
+                  29,
+                  30,
+                  35,
+                  32
+                ],
+                "spillbackApproachSeconds": 1915,
+                "vehiclesServed": 562,
+                "pedestriansServed": 53,
+                "vehicleBacklog": 83,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 15,
+                "fallbackPhases": 15,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -3389,6 +4417,88 @@
               "min": 2400,
               "max": 2400
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 60374,
+              "min": 33853,
+              "max": 91074
+            },
+            "pedestrianDelay": {
+              "median": 1617,
+              "min": 1091,
+              "max": 1936
+            },
+            "meanObservedVehicleDelay": {
+              "median": 102.07571551901572,
+              "min": 62.45940959409594,
+              "max": 141.2
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 35.08837209302325,
+              "min": 30.458333333333332,
+              "max": 44.833333333333336
+            },
+            "longestVehicleWait": {
+              "median": 333,
+              "min": 165,
+              "max": 398
+            },
+            "longestPedestrianWait": {
+              "median": 81,
+              "min": 67,
+              "max": 85
+            },
+            "peakTotalQueue": {
+              "median": 58.5,
+              "min": 41,
+              "max": 90
+            },
+            "spillbackApproachSeconds": {
+              "median": 609.5,
+              "min": 0,
+              "max": 1915
+            },
+            "vehiclesServed": {
+              "median": 553,
+              "min": 508,
+              "max": 590
+            },
+            "pedestriansServed": {
+              "median": 44,
+              "min": 31,
+              "max": 53
+            },
+            "vehicleBacklog": {
+              "median": 54.5,
+              "min": 34,
+              "max": 83
+            },
+            "pedestrianBacklog": {
+              "median": 1,
+              "min": 0,
+              "max": 2
+            },
+            "expeditedWalks": {
+              "median": 13.5,
+              "min": 7,
+              "max": 17
+            },
+            "fallbackPhases": {
+              "median": 18.5,
+              "min": 14,
+              "max": 21
+            },
+            "falseEmptySamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "unavailableSamples": {
+              "median": 2400,
+              "min": 2400,
+              "max": 2400
+            }
           }
         }
       },
@@ -3443,6 +4553,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 72825,
+                "pedestrianDelay": 1898,
+                "meanObservedVehicleDelay": 116.33386581469648,
+                "meanObservedPedestrianDelay": 44.13953488372093,
+                "longestVehicleWait": 404,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 59,
+                "peakByApproach": [
+                  19,
+                  36,
+                  16,
+                  21
+                ],
+                "spillbackApproachSeconds": 764,
+                "vehiclesServed": 576,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 50,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 16,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 25,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 72825,
                 "pedestrianDelay": 1898,
                 "meanObservedVehicleDelay": 116.33386581469648,
@@ -3539,6 +4673,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 242,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 30070,
+                "pedestrianDelay": 1436,
+                "meanObservedVehicleDelay": 55.47970479704797,
+                "meanObservedPedestrianDelay": 29.916666666666668,
+                "longestVehicleWait": 204,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 34,
+                "peakByApproach": [
+                  13,
+                  16,
+                  13,
+                  14
+                ],
+                "spillbackApproachSeconds": 0,
+                "vehiclesServed": 514,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 28,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 6,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 242,
+                "unavailableSamples": 0
               }
             }
           },
@@ -3591,6 +4749,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 54354,
+                "pedestrianDelay": 1314,
+                "meanObservedVehicleDelay": 86.82747603833866,
+                "meanObservedPedestrianDelay": 39.81818181818182,
+                "longestVehicleWait": 330,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 52,
+                "peakByApproach": [
+                  23,
+                  28,
+                  14,
+                  18
+                ],
+                "spillbackApproachSeconds": 97,
+                "vehiclesServed": 589,
+                "pedestriansServed": 31,
+                "vehicleBacklog": 37,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 10,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 54,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 54354,
                 "pedestrianDelay": 1314,
                 "meanObservedVehicleDelay": 86.82747603833866,
@@ -3687,6 +4869,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 14,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 63914,
+                "pedestrianDelay": 1942,
+                "meanObservedVehicleDelay": 104.2642740619902,
+                "meanObservedPedestrianDelay": 35.30909090909091,
+                "longestVehicleWait": 322,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 71,
+                "peakByApproach": [
+                  20,
+                  28,
+                  21,
+                  26
+                ],
+                "spillbackApproachSeconds": 499,
+                "vehiclesServed": 567,
+                "pedestriansServed": 53,
+                "vehicleBacklog": 46,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 13,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 14,
+                "unavailableSamples": 0
               }
             }
           },
@@ -3739,6 +4945,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 65215,
+                "pedestrianDelay": 1726,
+                "meanObservedVehicleDelay": 108.15091210613599,
+                "meanObservedPedestrianDelay": 37.52173913043478,
+                "longestVehicleWait": 354,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 58,
+                "peakByApproach": [
+                  20,
+                  28,
+                  19,
+                  18
+                ],
+                "spillbackApproachSeconds": 345,
+                "vehiclesServed": 546,
+                "pedestriansServed": 46,
+                "vehicleBacklog": 57,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 16,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 64,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 65215,
                 "pedestrianDelay": 1726,
                 "meanObservedVehicleDelay": 108.15091210613599,
@@ -3835,6 +5065,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 25,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 55007,
+                "pedestrianDelay": 1512,
+                "meanObservedVehicleDelay": 90.77062706270627,
+                "meanObservedPedestrianDelay": 42,
+                "longestVehicleWait": 358,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 53,
+                "peakByApproach": [
+                  18,
+                  30,
+                  16,
+                  17
+                ],
+                "spillbackApproachSeconds": 218,
+                "vehiclesServed": 553,
+                "pedestriansServed": 36,
+                "vehicleBacklog": 53,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 13,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 25,
+                "unavailableSamples": 0
               }
             }
           },
@@ -3887,6 +5141,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 54932,
+                "pedestrianDelay": 1093,
+                "meanObservedVehicleDelay": 87.0554675118859,
+                "meanObservedPedestrianDelay": 32.14705882352941,
+                "longestVehicleWait": 319,
+                "longestPedestrianWait": 66,
+                "peakTotalQueue": 53,
+                "peakByApproach": [
+                  15,
+                  28,
+                  19,
+                  19
+                ],
+                "spillbackApproachSeconds": 141,
+                "vehiclesServed": 579,
+                "pedestriansServed": 33,
+                "vehicleBacklog": 52,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 6,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 63,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 54932,
                 "pedestrianDelay": 1093,
                 "meanObservedVehicleDelay": 87.0554675118859,
@@ -3983,6 +5261,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 73,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 55736,
+                "pedestrianDelay": 1540,
+                "meanObservedVehicleDelay": 93.04841402337229,
+                "meanObservedPedestrianDelay": 39.48717948717949,
+                "longestVehicleWait": 317,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 52,
+                "peakByApproach": [
+                  18,
+                  26,
+                  19,
+                  15
+                ],
+                "spillbackApproachSeconds": 99,
+                "vehiclesServed": 565,
+                "pedestriansServed": 38,
+                "vehicleBacklog": 34,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 13,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 73,
+                "unavailableSamples": 0
               }
             }
           },
@@ -4035,6 +5337,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 57284,
+                "pedestrianDelay": 1719,
+                "meanObservedVehicleDelay": 98.08904109589041,
+                "meanObservedPedestrianDelay": 35.8125,
+                "longestVehicleWait": 323,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 51,
+                "peakByApproach": [
+                  22,
+                  24,
+                  17,
+                  19
+                ],
+                "spillbackApproachSeconds": 146,
+                "vehiclesServed": 546,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 38,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 16,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 72,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 57284,
                 "pedestrianDelay": 1719,
                 "meanObservedVehicleDelay": 98.08904109589041,
@@ -4131,6 +5457,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 77,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 53002,
+                "pedestrianDelay": 1715,
+                "meanObservedVehicleDelay": 84.66773162939297,
+                "meanObservedPedestrianDelay": 39.883720930232556,
+                "longestVehicleWait": 314,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 62,
+                "peakByApproach": [
+                  18,
+                  27,
+                  16,
+                  20
+                ],
+                "spillbackApproachSeconds": 144,
+                "vehiclesServed": 573,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 53,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 10,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 77,
+                "unavailableSamples": 0
               }
             }
           },
@@ -4205,6 +5555,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 1,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 56831,
+                "pedestrianDelay": 1719,
+                "meanObservedVehicleDelay": 93.31855500821018,
+                "meanObservedPedestrianDelay": 35.8125,
+                "longestVehicleWait": 281,
+                "longestPedestrianWait": 80,
+                "peakTotalQueue": 50,
+                "peakByApproach": [
+                  14,
+                  26,
+                  15,
+                  17
+                ],
+                "spillbackApproachSeconds": 21,
+                "vehiclesServed": 568,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 41,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 11,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 1,
+                "unavailableSamples": 0
               }
             }
           },
@@ -4257,6 +5631,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 75790,
+                "pedestrianDelay": 1946,
+                "meanObservedVehicleDelay": 117.50387596899225,
+                "meanObservedPedestrianDelay": 36.716981132075475,
+                "longestVehicleWait": 514,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 72,
+                "peakByApproach": [
+                  18,
+                  45,
+                  19,
+                  16
+                ],
+                "spillbackApproachSeconds": 826,
+                "vehiclesServed": 579,
+                "pedestriansServed": 53,
+                "vehicleBacklog": 66,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 13,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 33,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 75790,
                 "pedestrianDelay": 1946,
                 "meanObservedVehicleDelay": 117.50387596899225,
@@ -4514,6 +5912,88 @@
               "min": 0,
               "max": 0
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 56283.5,
+              "min": 30070,
+              "max": 75790
+            },
+            "pedestrianDelay": {
+              "median": 1717,
+              "min": 1093,
+              "max": 1946
+            },
+            "meanObservedVehicleDelay": {
+              "median": 93.18348451579124,
+              "min": 55.47970479704797,
+              "max": 117.50387596899225
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 37.11936013125513,
+              "min": 29.916666666666668,
+              "max": 44.13953488372093
+            },
+            "longestVehicleWait": {
+              "median": 322.5,
+              "min": 204,
+              "max": 514
+            },
+            "longestPedestrianWait": {
+              "median": 81.5,
+              "min": 66,
+              "max": 85
+            },
+            "peakTotalQueue": {
+              "median": 53,
+              "min": 34,
+              "max": 72
+            },
+            "spillbackApproachSeconds": {
+              "median": 145,
+              "min": 0,
+              "max": 826
+            },
+            "vehiclesServed": {
+              "median": 567.5,
+              "min": 514,
+              "max": 589
+            },
+            "pedestriansServed": {
+              "median": 44,
+              "min": 31,
+              "max": 53
+            },
+            "vehicleBacklog": {
+              "median": 48,
+              "min": 28,
+              "max": 66
+            },
+            "pedestrianBacklog": {
+              "median": 0.5,
+              "min": 0,
+              "max": 2
+            },
+            "expeditedWalks": {
+              "median": 13,
+              "min": 6,
+              "max": 16
+            },
+            "fallbackPhases": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "falseEmptySamples": {
+              "median": 58.5,
+              "min": 1,
+              "max": 242
+            },
+            "unavailableSamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
           }
         }
       }
@@ -4570,6 +6050,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 192030,
+                "pedestrianDelay": 1482,
+                "meanObservedVehicleDelay": 252.67105263157896,
+                "meanObservedPedestrianDelay": 34.46511627906977,
+                "longestVehicleWait": 840,
+                "longestPedestrianWait": 71,
+                "peakTotalQueue": 202,
+                "peakByApproach": [
+                  13,
+                  189,
+                  11,
+                  15
+                ],
+                "spillbackApproachSeconds": 1547,
+                "vehiclesServed": 558,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 202,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 15,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 192030,
                 "pedestrianDelay": 1482,
                 "meanObservedVehicleDelay": 252.67105263157896,
@@ -4666,6 +6170,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 129402,
+                "pedestrianDelay": 1649,
+                "meanObservedVehicleDelay": 188.35807860262008,
+                "meanObservedPedestrianDelay": 34.354166666666664,
+                "longestVehicleWait": 606,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 145,
+                "peakByApproach": [
+                  11,
+                  135,
+                  10,
+                  14
+                ],
+                "spillbackApproachSeconds": 1501,
+                "vehiclesServed": 548,
+                "pedestriansServed": 45,
+                "vehicleBacklog": 139,
+                "pedestrianBacklog": 3,
+                "expeditedWalks": 11,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -4718,6 +6246,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 152066,
+                "pedestrianDelay": 1237,
+                "meanObservedVehicleDelay": 208.59533607681755,
+                "meanObservedPedestrianDelay": 37.484848484848484,
+                "longestVehicleWait": 746,
+                "longestPedestrianWait": 75,
+                "peakTotalQueue": 151,
+                "peakByApproach": [
+                  14,
+                  138,
+                  10,
+                  15
+                ],
+                "spillbackApproachSeconds": 1543,
+                "vehiclesServed": 581,
+                "pedestriansServed": 31,
+                "vehicleBacklog": 148,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 8,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 152066,
                 "pedestrianDelay": 1237,
                 "meanObservedVehicleDelay": 208.59533607681755,
@@ -4814,6 +6366,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 167585,
+                "pedestrianDelay": 2043,
+                "meanObservedVehicleDelay": 232.11218836565098,
+                "meanObservedPedestrianDelay": 37.14545454545455,
+                "longestVehicleWait": 749,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 183,
+                "peakByApproach": [
+                  12,
+                  172,
+                  10,
+                  21
+                ],
+                "spillbackApproachSeconds": 1539,
+                "vehiclesServed": 548,
+                "pedestriansServed": 53,
+                "vehicleBacklog": 174,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 13,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -4866,6 +6442,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 146997,
+                "pedestrianDelay": 1816,
+                "meanObservedVehicleDelay": 210.5974212034384,
+                "meanObservedPedestrianDelay": 39.47826086956522,
+                "longestVehicleWait": 730,
+                "longestPedestrianWait": 76,
+                "peakTotalQueue": 155,
+                "peakByApproach": [
+                  14,
+                  140,
+                  13,
+                  15
+                ],
+                "spillbackApproachSeconds": 1323,
+                "vehiclesServed": 543,
+                "pedestriansServed": 46,
+                "vehicleBacklog": 155,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 14,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 146997,
                 "pedestrianDelay": 1816,
                 "meanObservedVehicleDelay": 210.5974212034384,
@@ -4962,6 +6562,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 179498,
+                "pedestrianDelay": 1579,
+                "meanObservedVehicleDelay": 234.02607561929597,
+                "meanObservedPedestrianDelay": 43.861111111111114,
+                "longestVehicleWait": 781,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 206,
+                "peakByApproach": [
+                  15,
+                  197,
+                  9,
+                  13
+                ],
+                "spillbackApproachSeconds": 1472,
+                "vehiclesServed": 561,
+                "pedestriansServed": 36,
+                "vehicleBacklog": 206,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 13,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -5014,6 +6638,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 158002,
+                "pedestrianDelay": 1103,
+                "meanObservedVehicleDelay": 208.44591029023746,
+                "meanObservedPedestrianDelay": 32.44117647058823,
+                "longestVehicleWait": 673,
+                "longestPedestrianWait": 76,
+                "peakTotalQueue": 179,
+                "peakByApproach": [
+                  10,
+                  162,
+                  9,
+                  17
+                ],
+                "spillbackApproachSeconds": 1509,
+                "vehiclesServed": 581,
+                "pedestriansServed": 33,
+                "vehicleBacklog": 177,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 5,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 158002,
                 "pedestrianDelay": 1103,
                 "meanObservedVehicleDelay": 208.44591029023746,
@@ -5110,6 +6758,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 139503,
+                "pedestrianDelay": 1407,
+                "meanObservedVehicleDelay": 200.1477761836442,
+                "meanObservedPedestrianDelay": 36.07692307692308,
+                "longestVehicleWait": 698,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 141,
+                "peakByApproach": [
+                  15,
+                  128,
+                  9,
+                  15
+                ],
+                "spillbackApproachSeconds": 1418,
+                "vehiclesServed": 565,
+                "pedestriansServed": 39,
+                "vehicleBacklog": 132,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 12,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -5162,6 +6834,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 210080,
+                "pedestrianDelay": 1812,
+                "meanObservedVehicleDelay": 286.6030013642565,
+                "meanObservedPedestrianDelay": 37.75,
+                "longestVehicleWait": 933,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 209,
+                "peakByApproach": [
+                  15,
+                  197,
+                  10,
+                  15
+                ],
+                "spillbackApproachSeconds": 1548,
+                "vehiclesServed": 536,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 197,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 16,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 210080,
                 "pedestrianDelay": 1812,
                 "meanObservedVehicleDelay": 286.6030013642565,
@@ -5258,6 +6954,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 140226,
+                "pedestrianDelay": 1406,
+                "meanObservedVehicleDelay": 186.22310756972112,
+                "meanObservedPedestrianDelay": 32.69767441860465,
+                "longestVehicleWait": 698,
+                "longestPedestrianWait": 66,
+                "peakTotalQueue": 180,
+                "peakByApproach": [
+                  11,
+                  162,
+                  11,
+                  21
+                ],
+                "spillbackApproachSeconds": 1331,
+                "vehiclesServed": 579,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 174,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 10,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -5332,6 +7052,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 185212,
+                "pedestrianDelay": 1712,
+                "meanObservedVehicleDelay": 244.989417989418,
+                "meanObservedPedestrianDelay": 35.666666666666664,
+                "longestVehicleWait": 843,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 210,
+                "peakByApproach": [
+                  15,
+                  197,
+                  11,
+                  15
+                ],
+                "spillbackApproachSeconds": 1559,
+                "vehiclesServed": 549,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 207,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 12,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -5384,6 +7128,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 194956,
+                "pedestrianDelay": 1860,
+                "meanObservedVehicleDelay": 254.51174934725847,
+                "meanObservedPedestrianDelay": 35.094339622641506,
+                "longestVehicleWait": 851,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 216,
+                "peakByApproach": [
+                  16,
+                  200,
+                  10,
+                  17
+                ],
+                "spillbackApproachSeconds": 1516,
+                "vehiclesServed": 550,
+                "pedestriansServed": 52,
+                "vehicleBacklog": 216,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 14,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 194956,
                 "pedestrianDelay": 1860,
                 "meanObservedVehicleDelay": 254.51174934725847,
@@ -5641,6 +7409,88 @@
               "min": 0,
               "max": 0
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 162793.5,
+              "min": 129402,
+              "max": 210080
+            },
+            "pedestrianDelay": {
+              "median": 1614,
+              "min": 1103,
+              "max": 2043
+            },
+            "meanObservedVehicleDelay": {
+              "median": 221.35480478454468,
+              "min": 186.22310756972112,
+              "max": 286.6030013642565
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 35.871794871794876,
+              "min": 32.44117647058823,
+              "max": 43.861111111111114
+            },
+            "longestVehicleWait": {
+              "median": 747.5,
+              "min": 606,
+              "max": 933
+            },
+            "longestPedestrianWait": {
+              "median": 79,
+              "min": 66,
+              "max": 84
+            },
+            "peakTotalQueue": {
+              "median": 181.5,
+              "min": 141,
+              "max": 216
+            },
+            "spillbackApproachSeconds": {
+              "median": 1512.5,
+              "min": 1323,
+              "max": 1559
+            },
+            "vehiclesServed": {
+              "median": 554,
+              "min": 536,
+              "max": 581
+            },
+            "pedestriansServed": {
+              "median": 43.5,
+              "min": 31,
+              "max": 53
+            },
+            "vehicleBacklog": {
+              "median": 175.5,
+              "min": 132,
+              "max": 216
+            },
+            "pedestrianBacklog": {
+              "median": 1,
+              "min": 0,
+              "max": 3
+            },
+            "expeditedWalks": {
+              "median": 12.5,
+              "min": 5,
+              "max": 16
+            },
+            "fallbackPhases": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "falseEmptySamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "unavailableSamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
           }
         }
       },
@@ -5717,6 +7567,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 203543,
+                "pedestrianDelay": 1739,
+                "meanObservedVehicleDelay": 267.81973684210527,
+                "meanObservedPedestrianDelay": 40.44186046511628,
+                "longestVehicleWait": 869,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 213,
+                "peakByApproach": [
+                  14,
+                  191,
+                  11,
+                  17
+                ],
+                "spillbackApproachSeconds": 1583,
+                "vehiclesServed": 549,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 211,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 18,
+                "fallbackPhases": 12,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -5789,6 +7663,30 @@
                 "pedestrianBacklog": 1,
                 "expeditedWalks": 11,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 121993,
+                "pedestrianDelay": 1489,
+                "meanObservedVehicleDelay": 177.57350800582242,
+                "meanObservedPedestrianDelay": 31.020833333333332,
+                "longestVehicleWait": 566,
+                "longestPedestrianWait": 74,
+                "peakTotalQueue": 145,
+                "peakByApproach": [
+                  12,
+                  129,
+                  10,
+                  16
+                ],
+                "spillbackApproachSeconds": 1410,
+                "vehiclesServed": 550,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 137,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 10,
+                "fallbackPhases": 8,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -5865,6 +7763,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 153274,
+                "pedestrianDelay": 1308,
+                "meanObservedVehicleDelay": 210.25240054869684,
+                "meanObservedPedestrianDelay": 39.63636363636363,
+                "longestVehicleWait": 714,
+                "longestPedestrianWait": 77,
+                "peakTotalQueue": 148,
+                "peakByApproach": [
+                  16,
+                  130,
+                  13,
+                  19
+                ],
+                "spillbackApproachSeconds": 1510,
+                "vehiclesServed": 585,
+                "pedestriansServed": 31,
+                "vehicleBacklog": 144,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 7,
+                "fallbackPhases": 9,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -5937,6 +7859,30 @@
                 "pedestrianBacklog": 2,
                 "expeditedWalks": 12,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 177562,
+                "pedestrianDelay": 2010,
+                "meanObservedVehicleDelay": 245.93074792243766,
+                "meanObservedPedestrianDelay": 36.54545454545455,
+                "longestVehicleWait": 817,
+                "longestPedestrianWait": 80,
+                "peakTotalQueue": 198,
+                "peakByApproach": [
+                  16,
+                  185,
+                  11,
+                  22
+                ],
+                "spillbackApproachSeconds": 1559,
+                "vehiclesServed": 533,
+                "pedestriansServed": 53,
+                "vehicleBacklog": 189,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 15,
+                "fallbackPhases": 12,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -6013,6 +7959,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 158619,
+                "pedestrianDelay": 1752,
+                "meanObservedVehicleDelay": 227.24785100286533,
+                "meanObservedPedestrianDelay": 38.08695652173913,
+                "longestVehicleWait": 739,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 172,
+                "peakByApproach": [
+                  13,
+                  142,
+                  16,
+                  17
+                ],
+                "spillbackApproachSeconds": 1334,
+                "vehiclesServed": 526,
+                "pedestriansServed": 46,
+                "vehicleBacklog": 172,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 15,
+                "fallbackPhases": 11,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -6085,6 +8055,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 10,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 178086,
+                "pedestrianDelay": 1395,
+                "meanObservedVehicleDelay": 232.1851368970013,
+                "meanObservedPedestrianDelay": 38.75,
+                "longestVehicleWait": 787,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 209,
+                "peakByApproach": [
+                  12,
+                  197,
+                  13,
+                  22
+                ],
+                "spillbackApproachSeconds": 1454,
+                "vehiclesServed": 559,
+                "pedestriansServed": 36,
+                "vehicleBacklog": 208,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 12,
+                "fallbackPhases": 10,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -6161,6 +8155,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 172689,
+                "pedestrianDelay": 1151,
+                "meanObservedVehicleDelay": 227.82189973614777,
+                "meanObservedPedestrianDelay": 33.85294117647059,
+                "longestVehicleWait": 727,
+                "longestPedestrianWait": 72,
+                "peakTotalQueue": 191,
+                "peakByApproach": [
+                  14,
+                  173,
+                  12,
+                  20
+                ],
+                "spillbackApproachSeconds": 1546,
+                "vehiclesServed": 567,
+                "pedestriansServed": 33,
+                "vehicleBacklog": 191,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 10,
+                "fallbackPhases": 7,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -6233,6 +8251,30 @@
                 "pedestrianBacklog": 2,
                 "expeditedWalks": 10,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 133099,
+                "pedestrianDelay": 1400,
+                "meanObservedVehicleDelay": 190.95982783357246,
+                "meanObservedPedestrianDelay": 35.8974358974359,
+                "longestVehicleWait": 671,
+                "longestPedestrianWait": 75,
+                "peakTotalQueue": 138,
+                "peakByApproach": [
+                  19,
+                  122,
+                  10,
+                  18
+                ],
+                "spillbackApproachSeconds": 1434,
+                "vehiclesServed": 561,
+                "pedestriansServed": 38,
+                "vehicleBacklog": 136,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 12,
+                "fallbackPhases": 10,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -6309,6 +8351,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 207959,
+                "pedestrianDelay": 1631,
+                "meanObservedVehicleDelay": 283.7094133697135,
+                "meanObservedPedestrianDelay": 33.979166666666664,
+                "longestVehicleWait": 867,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 197,
+                "peakByApproach": [
+                  15,
+                  187,
+                  12,
+                  17
+                ],
+                "spillbackApproachSeconds": 1570,
+                "vehiclesServed": 548,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 185,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 12,
+                "fallbackPhases": 10,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -6381,6 +8447,30 @@
                 "pedestrianBacklog": 1,
                 "expeditedWalks": 5,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 142176,
+                "pedestrianDelay": 1349,
+                "meanObservedVehicleDelay": 188.81274900398407,
+                "meanObservedPedestrianDelay": 31.372093023255815,
+                "longestVehicleWait": 653,
+                "longestPedestrianWait": 69,
+                "peakTotalQueue": 174,
+                "peakByApproach": [
+                  14,
+                  151,
+                  9,
+                  25
+                ],
+                "spillbackApproachSeconds": 1476,
+                "vehiclesServed": 582,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 171,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 7,
+                "fallbackPhases": 11,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -6457,6 +8547,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 195707,
+                "pedestrianDelay": 1845,
+                "meanObservedVehicleDelay": 258.8716931216931,
+                "meanObservedPedestrianDelay": 38.4375,
+                "longestVehicleWait": 850,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 218,
+                "peakByApproach": [
+                  17,
+                  197,
+                  9,
+                  22
+                ],
+                "spillbackApproachSeconds": 1673,
+                "vehiclesServed": 540,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 216,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 14,
+                "fallbackPhases": 11,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -6529,6 +8643,30 @@
                 "pedestrianBacklog": 1,
                 "expeditedWalks": 15,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 211318,
+                "pedestrianDelay": 1925,
+                "meanObservedVehicleDelay": 275.8720626631854,
+                "meanObservedPedestrianDelay": 36.320754716981135,
+                "longestVehicleWait": 859,
+                "longestPedestrianWait": 78,
+                "peakTotalQueue": 232,
+                "peakByApproach": [
+                  17,
+                  204,
+                  11,
+                  21
+                ],
+                "spillbackApproachSeconds": 1564,
+                "vehiclesServed": 535,
+                "pedestriansServed": 52,
+                "vehicleBacklog": 231,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 15,
+                "fallbackPhases": 10,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -6766,6 +8904,88 @@
               "min": 600,
               "max": 600
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 175125.5,
+              "min": 121993,
+              "max": 211318
+            },
+            "pedestrianDelay": {
+              "median": 1560,
+              "min": 1151,
+              "max": 2010
+            },
+            "meanObservedVehicleDelay": {
+              "median": 230.00351831657454,
+              "min": 177.57350800582242,
+              "max": 283.7094133697135
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 36.433104631217844,
+              "min": 31.020833333333332,
+              "max": 40.44186046511628
+            },
+            "longestVehicleWait": {
+              "median": 763,
+              "min": 566,
+              "max": 869
+            },
+            "longestPedestrianWait": {
+              "median": 79,
+              "min": 69,
+              "max": 85
+            },
+            "peakTotalQueue": {
+              "median": 194,
+              "min": 138,
+              "max": 232
+            },
+            "spillbackApproachSeconds": {
+              "median": 1528,
+              "min": 1334,
+              "max": 1673
+            },
+            "vehiclesServed": {
+              "median": 549.5,
+              "min": 526,
+              "max": 585
+            },
+            "pedestriansServed": {
+              "median": 44,
+              "min": 31,
+              "max": 53
+            },
+            "vehicleBacklog": {
+              "median": 187,
+              "min": 136,
+              "max": 231
+            },
+            "pedestrianBacklog": {
+              "median": 1,
+              "min": 0,
+              "max": 2
+            },
+            "expeditedWalks": {
+              "median": 12,
+              "min": 7,
+              "max": 18
+            },
+            "fallbackPhases": {
+              "median": 10,
+              "min": 7,
+              "max": 12
+            },
+            "falseEmptySamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "unavailableSamples": {
+              "median": 600,
+              "min": 600,
+              "max": 600
+            }
           }
         }
       },
@@ -6842,6 +9062,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 215893,
+                "pedestrianDelay": 1505,
+                "meanObservedVehicleDelay": 284.06973684210527,
+                "meanObservedPedestrianDelay": 35,
+                "longestVehicleWait": 962,
+                "longestPedestrianWait": 75,
+                "peakTotalQueue": 226,
+                "peakByApproach": [
+                  11,
+                  214,
+                  11,
+                  17
+                ],
+                "spillbackApproachSeconds": 1559,
+                "vehiclesServed": 536,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 224,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 16,
+                "fallbackPhases": 18,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -6914,6 +9158,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 8,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 153234,
+                "pedestrianDelay": 1440,
+                "meanObservedVehicleDelay": 223.04803493449782,
+                "meanObservedPedestrianDelay": 30,
+                "longestVehicleWait": 733,
+                "longestPedestrianWait": 67,
+                "peakTotalQueue": 178,
+                "peakByApproach": [
+                  11,
+                  160,
+                  8,
+                  14
+                ],
+                "spillbackApproachSeconds": 1504,
+                "vehiclesServed": 512,
+                "pedestriansServed": 47,
+                "vehicleBacklog": 175,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 10,
+                "fallbackPhases": 18,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -6990,6 +9258,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 172232,
+                "pedestrianDelay": 1354,
+                "meanObservedVehicleDelay": 236.25788751714677,
+                "meanObservedPedestrianDelay": 41.03030303030303,
+                "longestVehicleWait": 852,
+                "longestPedestrianWait": 74,
+                "peakTotalQueue": 168,
+                "peakByApproach": [
+                  15,
+                  158,
+                  8,
+                  14
+                ],
+                "spillbackApproachSeconds": 1607,
+                "vehiclesServed": 564,
+                "pedestriansServed": 31,
+                "vehicleBacklog": 165,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 7,
+                "fallbackPhases": 16,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -7062,6 +9354,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 9,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 182337,
+                "pedestrianDelay": 1822,
+                "meanObservedVehicleDelay": 252.5443213296399,
+                "meanObservedPedestrianDelay": 33.127272727272725,
+                "longestVehicleWait": 851,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 201,
+                "peakByApproach": [
+                  11,
+                  194,
+                  9,
+                  20
+                ],
+                "spillbackApproachSeconds": 1524,
+                "vehiclesServed": 524,
+                "pedestriansServed": 53,
+                "vehicleBacklog": 198,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 14,
+                "fallbackPhases": 19,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -7138,6 +9454,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 157195,
+                "pedestrianDelay": 1657,
+                "meanObservedVehicleDelay": 225.2077363896848,
+                "meanObservedPedestrianDelay": 36.02173913043478,
+                "longestVehicleWait": 780,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 166,
+                "peakByApproach": [
+                  12,
+                  148,
+                  11,
+                  15
+                ],
+                "spillbackApproachSeconds": 1399,
+                "vehiclesServed": 532,
+                "pedestriansServed": 46,
+                "vehicleBacklog": 166,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 11,
+                "fallbackPhases": 20,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -7210,6 +9550,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 8,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 211127,
+                "pedestrianDelay": 1571,
+                "meanObservedVehicleDelay": 275.26336375488916,
+                "meanObservedPedestrianDelay": 43.638888888888886,
+                "longestVehicleWait": 873,
+                "longestPedestrianWait": 71,
+                "peakTotalQueue": 236,
+                "peakByApproach": [
+                  17,
+                  217,
+                  9,
+                  35
+                ],
+                "spillbackApproachSeconds": 2056,
+                "vehiclesServed": 531,
+                "pedestriansServed": 36,
+                "vehicleBacklog": 236,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 17,
+                "fallbackPhases": 20,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -7286,6 +9650,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 189628,
+                "pedestrianDelay": 931,
+                "meanObservedVehicleDelay": 250.1688654353562,
+                "meanObservedPedestrianDelay": 27.38235294117647,
+                "longestVehicleWait": 814,
+                "longestPedestrianWait": 70,
+                "peakTotalQueue": 216,
+                "peakByApproach": [
+                  14,
+                  196,
+                  8,
+                  20
+                ],
+                "spillbackApproachSeconds": 1565,
+                "vehiclesServed": 542,
+                "pedestriansServed": 34,
+                "vehicleBacklog": 216,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 5,
+                "fallbackPhases": 21,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -7358,6 +9746,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 10,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 165301,
+                "pedestrianDelay": 1503,
+                "meanObservedVehicleDelay": 237.16068866571018,
+                "meanObservedPedestrianDelay": 38.53846153846154,
+                "longestVehicleWait": 781,
+                "longestPedestrianWait": 72,
+                "peakTotalQueue": 164,
+                "peakByApproach": [
+                  19,
+                  149,
+                  11,
+                  15
+                ],
+                "spillbackApproachSeconds": 1570,
+                "vehiclesServed": 540,
+                "pedestriansServed": 38,
+                "vehicleBacklog": 157,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 12,
+                "fallbackPhases": 13,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -7434,6 +9846,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 221070,
+                "pedestrianDelay": 1663,
+                "meanObservedVehicleDelay": 301.5961800818554,
+                "meanObservedPedestrianDelay": 34.645833333333336,
+                "longestVehicleWait": 971,
+                "longestPedestrianWait": 77,
+                "peakTotalQueue": 215,
+                "peakByApproach": [
+                  14,
+                  205,
+                  10,
+                  19
+                ],
+                "spillbackApproachSeconds": 1586,
+                "vehiclesServed": 527,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 206,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 14,
+                "fallbackPhases": 11,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -7506,6 +9942,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 7,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 163111,
+                "pedestrianDelay": 1764,
+                "meanObservedVehicleDelay": 216.6148738379814,
+                "meanObservedPedestrianDelay": 41.02325581395349,
+                "longestVehicleWait": 788,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 203,
+                "peakByApproach": [
+                  13,
+                  181,
+                  8,
+                  21
+                ],
+                "spillbackApproachSeconds": 1401,
+                "vehiclesServed": 552,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 201,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 8,
+                "fallbackPhases": 20,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -7582,6 +10042,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 204681,
+                "pedestrianDelay": 1848,
+                "meanObservedVehicleDelay": 270.7420634920635,
+                "meanObservedPedestrianDelay": 38.5,
+                "longestVehicleWait": 927,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 229,
+                "peakByApproach": [
+                  13,
+                  213,
+                  9,
+                  19
+                ],
+                "spillbackApproachSeconds": 1678,
+                "vehiclesServed": 528,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 228,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 16,
+                "fallbackPhases": 14,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -7654,6 +10138,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 9,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 204686,
+                "pedestrianDelay": 1848,
+                "meanObservedVehicleDelay": 267.21409921671017,
+                "meanObservedPedestrianDelay": 34.867924528301884,
+                "longestVehicleWait": 883,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 233,
+                "peakByApproach": [
+                  15,
+                  211,
+                  13,
+                  17
+                ],
+                "spillbackApproachSeconds": 1520,
+                "vehiclesServed": 533,
+                "pedestriansServed": 52,
+                "vehicleBacklog": 233,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 14,
+                "fallbackPhases": 14,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -7891,6 +10399,88 @@
               "min": 2400,
               "max": 2400
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 185982.5,
+              "min": 153234,
+              "max": 221070
+            },
+            "pedestrianDelay": {
+              "median": 1614,
+              "min": 931,
+              "max": 1848
+            },
+            "meanObservedVehicleDelay": {
+              "median": 251.35659338249803,
+              "min": 216.6148738379814,
+              "max": 301.5961800818554
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 35.51086956521739,
+              "min": 27.38235294117647,
+              "max": 43.638888888888886
+            },
+            "longestVehicleWait": {
+              "median": 851.5,
+              "min": 733,
+              "max": 971
+            },
+            "longestPedestrianWait": {
+              "median": 76,
+              "min": 67,
+              "max": 85
+            },
+            "peakTotalQueue": {
+              "median": 209,
+              "min": 164,
+              "max": 236
+            },
+            "spillbackApproachSeconds": {
+              "median": 1562,
+              "min": 1399,
+              "max": 2056
+            },
+            "vehiclesServed": {
+              "median": 532.5,
+              "min": 512,
+              "max": 564
+            },
+            "pedestriansServed": {
+              "median": 44,
+              "min": 31,
+              "max": 53
+            },
+            "vehicleBacklog": {
+              "median": 203.5,
+              "min": 157,
+              "max": 236
+            },
+            "pedestrianBacklog": {
+              "median": 1,
+              "min": 0,
+              "max": 2
+            },
+            "expeditedWalks": {
+              "median": 13,
+              "min": 5,
+              "max": 17
+            },
+            "fallbackPhases": {
+              "median": 18,
+              "min": 11,
+              "max": 21
+            },
+            "falseEmptySamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "unavailableSamples": {
+              "median": 2400,
+              "min": 2400,
+              "max": 2400
+            }
           }
         }
       },
@@ -7945,6 +10535,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 240073,
+                "pedestrianDelay": 1503,
+                "meanObservedVehicleDelay": 315.8855263157895,
+                "meanObservedPedestrianDelay": 34.95348837209303,
+                "longestVehicleWait": 1097,
+                "longestPedestrianWait": 67,
+                "peakTotalQueue": 254,
+                "peakByApproach": [
+                  11,
+                  246,
+                  8,
+                  13
+                ],
+                "spillbackApproachSeconds": 1604,
+                "vehiclesServed": 507,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 253,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 17,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 7,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 240073,
                 "pedestrianDelay": 1503,
                 "meanObservedVehicleDelay": 315.8855263157895,
@@ -8041,6 +10655,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 16,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 174690,
+                "pedestrianDelay": 1431,
+                "meanObservedVehicleDelay": 254.27947598253274,
+                "meanObservedPedestrianDelay": 29.8125,
+                "longestVehicleWait": 794,
+                "longestPedestrianWait": 78,
+                "peakTotalQueue": 190,
+                "peakByApproach": [
+                  12,
+                  177,
+                  9,
+                  13
+                ],
+                "spillbackApproachSeconds": 1551,
+                "vehiclesServed": 504,
+                "pedestriansServed": 45,
+                "vehicleBacklog": 183,
+                "pedestrianBacklog": 3,
+                "expeditedWalks": 11,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 16,
+                "unavailableSamples": 0
               }
             }
           },
@@ -8093,6 +10731,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 142992,
+                "pedestrianDelay": 1025,
+                "meanObservedVehicleDelay": 196.14814814814815,
+                "meanObservedPedestrianDelay": 31.060606060606062,
+                "longestVehicleWait": 702,
+                "longestPedestrianWait": 77,
+                "peakTotalQueue": 144,
+                "peakByApproach": [
+                  14,
+                  130,
+                  9,
+                  13
+                ],
+                "spillbackApproachSeconds": 1503,
+                "vehiclesServed": 588,
+                "pedestriansServed": 33,
+                "vehicleBacklog": 141,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 3,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 5,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 142992,
                 "pedestrianDelay": 1025,
                 "meanObservedVehicleDelay": 196.14814814814815,
@@ -8189,6 +10851,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 9,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 178963,
+                "pedestrianDelay": 1710,
+                "meanObservedVehicleDelay": 247.87119113573408,
+                "meanObservedPedestrianDelay": 31.09090909090909,
+                "longestVehicleWait": 839,
+                "longestPedestrianWait": 74,
+                "peakTotalQueue": 200,
+                "peakByApproach": [
+                  10,
+                  192,
+                  10,
+                  22
+                ],
+                "spillbackApproachSeconds": 1504,
+                "vehiclesServed": 525,
+                "pedestriansServed": 55,
+                "vehicleBacklog": 197,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 11,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 9,
+                "unavailableSamples": 0
               }
             }
           },
@@ -8241,6 +10927,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 176015,
+                "pedestrianDelay": 1698,
+                "meanObservedVehicleDelay": 252.1704871060172,
+                "meanObservedPedestrianDelay": 36.91304347826087,
+                "longestVehicleWait": 893,
+                "longestPedestrianWait": 70,
+                "peakTotalQueue": 190,
+                "peakByApproach": [
+                  13,
+                  169,
+                  10,
+                  19
+                ],
+                "spillbackApproachSeconds": 1396,
+                "vehiclesServed": 508,
+                "pedestriansServed": 46,
+                "vehicleBacklog": 190,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 12,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 2,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 176015,
                 "pedestrianDelay": 1698,
                 "meanObservedVehicleDelay": 252.1704871060172,
@@ -8337,6 +11047,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 9,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 197985,
+                "pedestrianDelay": 1359,
+                "meanObservedVehicleDelay": 258.12907431551497,
+                "meanObservedPedestrianDelay": 37.75,
+                "longestVehicleWait": 890,
+                "longestPedestrianWait": 71,
+                "peakTotalQueue": 232,
+                "peakByApproach": [
+                  13,
+                  222,
+                  9,
+                  15
+                ],
+                "spillbackApproachSeconds": 1448,
+                "vehiclesServed": 535,
+                "pedestriansServed": 36,
+                "vehicleBacklog": 232,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 10,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 9,
+                "unavailableSamples": 0
               }
             }
           },
@@ -8389,6 +11123,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 189548,
+                "pedestrianDelay": 1156,
+                "meanObservedVehicleDelay": 250.06332453825857,
+                "meanObservedPedestrianDelay": 34,
+                "longestVehicleWait": 786,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 202,
+                "peakByApproach": [
+                  9,
+                  186,
+                  10,
+                  16
+                ],
+                "spillbackApproachSeconds": 1547,
+                "vehiclesServed": 556,
+                "pedestriansServed": 34,
+                "vehicleBacklog": 202,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 5,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 8,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 189548,
                 "pedestrianDelay": 1156,
                 "meanObservedVehicleDelay": 250.06332453825857,
@@ -8485,6 +11243,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 3,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 161769,
+                "pedestrianDelay": 1335,
+                "meanObservedVehicleDelay": 232.0932568149211,
+                "meanObservedPedestrianDelay": 34.23076923076923,
+                "longestVehicleWait": 768,
+                "longestPedestrianWait": 72,
+                "peakTotalQueue": 155,
+                "peakByApproach": [
+                  13,
+                  147,
+                  9,
+                  15
+                ],
+                "spillbackApproachSeconds": 1479,
+                "vehiclesServed": 547,
+                "pedestriansServed": 38,
+                "vehicleBacklog": 150,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 7,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 3,
+                "unavailableSamples": 0
               }
             }
           },
@@ -8537,6 +11319,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 235321,
+                "pedestrianDelay": 1452,
+                "meanObservedVehicleDelay": 321.0381991814461,
+                "meanObservedPedestrianDelay": 30.25,
+                "longestVehicleWait": 1102,
+                "longestPedestrianWait": 68,
+                "peakTotalQueue": 240,
+                "peakByApproach": [
+                  15,
+                  233,
+                  8,
+                  13
+                ],
+                "spillbackApproachSeconds": 1557,
+                "vehiclesServed": 502,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 231,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 14,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 4,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 235321,
                 "pedestrianDelay": 1452,
                 "meanObservedVehicleDelay": 321.0381991814461,
@@ -8633,6 +11439,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 13,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 176935,
+                "pedestrianDelay": 1266,
+                "meanObservedVehicleDelay": 234.9734395750332,
+                "meanObservedPedestrianDelay": 29.441860465116278,
+                "longestVehicleWait": 867,
+                "longestPedestrianWait": 67,
+                "peakTotalQueue": 216,
+                "peakByApproach": [
+                  12,
+                  197,
+                  11,
+                  19
+                ],
+                "spillbackApproachSeconds": 1399,
+                "vehiclesServed": 539,
+                "pedestriansServed": 42,
+                "vehicleBacklog": 214,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 9,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 13,
+                "unavailableSamples": 0
               }
             }
           },
@@ -8707,6 +11537,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 213130,
+                "pedestrianDelay": 1603,
+                "meanObservedVehicleDelay": 281.9179894179894,
+                "meanObservedPedestrianDelay": 33.395833333333336,
+                "longestVehicleWait": 982,
+                "longestPedestrianWait": 70,
+                "peakTotalQueue": 244,
+                "peakByApproach": [
+                  12,
+                  231,
+                  10,
+                  17
+                ],
+                "spillbackApproachSeconds": 1643,
+                "vehiclesServed": 513,
+                "pedestriansServed": 48,
+                "vehicleBacklog": 243,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 13,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -8759,6 +11613,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 218789,
+                "pedestrianDelay": 1793,
+                "meanObservedVehicleDelay": 285.6253263707572,
+                "meanObservedPedestrianDelay": 33.83018867924528,
+                "longestVehicleWait": 914,
+                "longestPedestrianWait": 71,
+                "peakTotalQueue": 240,
+                "peakByApproach": [
+                  16,
+                  216,
+                  10,
+                  15
+                ],
+                "spillbackApproachSeconds": 1519,
+                "vehiclesServed": 527,
+                "pedestriansServed": 52,
+                "vehicleBacklog": 239,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 14,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 218789,
                 "pedestrianDelay": 1793,
                 "meanObservedVehicleDelay": 285.6253263707572,
@@ -9016,6 +11894,88 @@
               "min": 0,
               "max": 0
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 184255.5,
+              "min": 142992,
+              "max": 240073
+            },
+            "pedestrianDelay": {
+              "median": 1441.5,
+              "min": 1025,
+              "max": 1793
+            },
+            "meanObservedVehicleDelay": {
+              "median": 253.22498154427495,
+              "min": 196.14814814814815,
+              "max": 321.0381991814461
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 33.61301100628931,
+              "min": 29.441860465116278,
+              "max": 37.75
+            },
+            "longestVehicleWait": {
+              "median": 878.5,
+              "min": 702,
+              "max": 1102
+            },
+            "longestPedestrianWait": {
+              "median": 71,
+              "min": 67,
+              "max": 81
+            },
+            "peakTotalQueue": {
+              "median": 209,
+              "min": 144,
+              "max": 254
+            },
+            "spillbackApproachSeconds": {
+              "median": 1511.5,
+              "min": 1396,
+              "max": 1643
+            },
+            "vehiclesServed": {
+              "median": 526,
+              "min": 502,
+              "max": 588
+            },
+            "pedestriansServed": {
+              "median": 43.5,
+              "min": 33,
+              "max": 55
+            },
+            "vehicleBacklog": {
+              "median": 208,
+              "min": 141,
+              "max": 253
+            },
+            "pedestrianBacklog": {
+              "median": 0,
+              "min": 0,
+              "max": 3
+            },
+            "expeditedWalks": {
+              "median": 11,
+              "min": 3,
+              "max": 17
+            },
+            "fallbackPhases": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "falseEmptySamples": {
+              "median": 6,
+              "min": 0,
+              "max": 16
+            },
+            "unavailableSamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
           }
         }
       }
@@ -9072,6 +12032,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 168907,
+                "pedestrianDelay": 6891,
+                "meanObservedVehicleDelay": 243.031654676259,
+                "meanObservedPedestrianDelay": 29.323404255319147,
+                "longestVehicleWait": 768,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 165,
+                "peakByApproach": [
+                  25,
+                  96,
+                  18,
+                  56
+                ],
+                "spillbackApproachSeconds": 2977,
+                "vehiclesServed": 532,
+                "pedestriansServed": 230,
+                "vehicleBacklog": 163,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 23,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 168907,
                 "pedestrianDelay": 6891,
                 "meanObservedVehicleDelay": 243.031654676259,
@@ -9168,6 +12152,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 92267,
+                "pedestrianDelay": 7545,
+                "meanObservedVehicleDelay": 147.6272,
+                "meanObservedPedestrianDelay": 30.670731707317074,
+                "longestVehicleWait": 499,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 116,
+                "peakByApproach": [
+                  21,
+                  66,
+                  16,
+                  41
+                ],
+                "spillbackApproachSeconds": 1448,
+                "vehiclesServed": 514,
+                "pedestriansServed": 239,
+                "vehicleBacklog": 111,
+                "pedestrianBacklog": 7,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -9220,6 +12228,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 163651,
+                "pedestrianDelay": 6535,
+                "meanObservedVehicleDelay": 239.25584795321637,
+                "meanObservedPedestrianDelay": 28.788546255506606,
+                "longestVehicleWait": 670,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 156,
+                "peakByApproach": [
+                  31,
+                  63,
+                  30,
+                  59
+                ],
+                "spillbackApproachSeconds": 4217,
+                "vehiclesServed": 533,
+                "pedestriansServed": 227,
+                "vehicleBacklog": 151,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 163651,
                 "pedestrianDelay": 6535,
                 "meanObservedVehicleDelay": 239.25584795321637,
@@ -9316,6 +12348,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 140305,
+                "pedestrianDelay": 7557,
+                "meanObservedVehicleDelay": 206.02790014684288,
+                "meanObservedPedestrianDelay": 30.349397590361445,
+                "longestVehicleWait": 670,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 170,
+                "peakByApproach": [
+                  25,
+                  86,
+                  37,
+                  50
+                ],
+                "spillbackApproachSeconds": 2591,
+                "vehiclesServed": 515,
+                "pedestriansServed": 245,
+                "vehicleBacklog": 166,
+                "pedestrianBacklog": 4,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -9368,6 +12424,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 140967,
+                "pedestrianDelay": 6407,
+                "meanObservedVehicleDelay": 212.94108761329306,
+                "meanObservedPedestrianDelay": 28.475555555555555,
+                "longestVehicleWait": 642,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 149,
+                "peakByApproach": [
+                  33,
+                  66,
+                  29,
+                  38
+                ],
+                "spillbackApproachSeconds": 3465,
+                "vehiclesServed": 513,
+                "pedestriansServed": 225,
+                "vehicleBacklog": 149,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 25,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 140967,
                 "pedestrianDelay": 6407,
                 "meanObservedVehicleDelay": 212.94108761329306,
@@ -9464,6 +12544,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 147413,
+                "pedestrianDelay": 6087,
+                "meanObservedVehicleDelay": 212.10503597122303,
+                "meanObservedPedestrianDelay": 30.587939698492463,
+                "longestVehicleWait": 643,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 155,
+                "peakByApproach": [
+                  25,
+                  86,
+                  23,
+                  44
+                ],
+                "spillbackApproachSeconds": 2795,
+                "vehiclesServed": 540,
+                "pedestriansServed": 198,
+                "vehicleBacklog": 155,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 22,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -9516,6 +12620,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 166141,
+                "pedestrianDelay": 6518,
+                "meanObservedVehicleDelay": 234.3314527503526,
+                "meanObservedPedestrianDelay": 29.228699551569505,
+                "longestVehicleWait": 698,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 203,
+                "peakByApproach": [
+                  29,
+                  83,
+                  39,
+                  79
+                ],
+                "spillbackApproachSeconds": 3360,
+                "vehiclesServed": 506,
+                "pedestriansServed": 222,
+                "vehicleBacklog": 203,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 25,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 166141,
                 "pedestrianDelay": 6518,
                 "meanObservedVehicleDelay": 234.3314527503526,
@@ -9612,6 +12740,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 152913,
+                "pedestrianDelay": 6306,
+                "meanObservedVehicleDelay": 229.94436090225565,
+                "meanObservedPedestrianDelay": 29.05990783410138,
+                "longestVehicleWait": 635,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 172,
+                "peakByApproach": [
+                  45,
+                  69,
+                  32,
+                  51
+                ],
+                "spillbackApproachSeconds": 3575,
+                "vehiclesServed": 498,
+                "pedestriansServed": 214,
+                "vehicleBacklog": 167,
+                "pedestrianBacklog": 3,
+                "expeditedWalks": 26,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -9664,6 +12816,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 172361,
+                "pedestrianDelay": 6738,
+                "meanObservedVehicleDelay": 250.1611030478955,
+                "meanObservedPedestrianDelay": 30.2152466367713,
+                "longestVehicleWait": 723,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 176,
+                "peakByApproach": [
+                  35,
+                  85,
+                  22,
+                  57
+                ],
+                "spillbackApproachSeconds": 3584,
+                "vehiclesServed": 523,
+                "pedestriansServed": 215,
+                "vehicleBacklog": 166,
+                "pedestrianBacklog": 8,
+                "expeditedWalks": 23,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 172361,
                 "pedestrianDelay": 6738,
                 "meanObservedVehicleDelay": 250.1611030478955,
@@ -9760,6 +12936,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 150245,
+                "pedestrianDelay": 7587,
+                "meanObservedVehicleDelay": 217.43125904486251,
+                "meanObservedPedestrianDelay": 31.22222222222222,
+                "longestVehicleWait": 686,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 170,
+                "peakByApproach": [
+                  22,
+                  82,
+                  25,
+                  68
+                ],
+                "spillbackApproachSeconds": 2739,
+                "vehiclesServed": 530,
+                "pedestriansServed": 232,
+                "vehicleBacklog": 161,
+                "pedestrianBacklog": 11,
+                "expeditedWalks": 23,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -9834,6 +13034,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 149379,
+                "pedestrianDelay": 7068,
+                "meanObservedVehicleDelay": 216.4913043478261,
+                "meanObservedPedestrianDelay": 30.46551724137931,
+                "longestVehicleWait": 655,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 156,
+                "peakByApproach": [
+                  22,
+                  84,
+                  20,
+                  56
+                ],
+                "spillbackApproachSeconds": 2612,
+                "vehiclesServed": 539,
+                "pedestriansServed": 227,
+                "vehicleBacklog": 151,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 23,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -9886,6 +13110,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 173207,
+                "pedestrianDelay": 7541,
+                "meanObservedVehicleDelay": 241.90921787709496,
+                "meanObservedPedestrianDelay": 30.779591836734692,
+                "longestVehicleWait": 727,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 192,
+                "peakByApproach": [
+                  32,
+                  98,
+                  30,
+                  55
+                ],
+                "spillbackApproachSeconds": 3568,
+                "vehiclesServed": 525,
+                "pedestriansServed": 240,
+                "vehicleBacklog": 191,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 173207,
                 "pedestrianDelay": 7541,
                 "meanObservedVehicleDelay": 241.90921787709496,
@@ -10143,6 +13391,88 @@
               "min": 0,
               "max": 0
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 151579,
+              "min": 92267,
+              "max": 173207
+            },
+            "pedestrianDelay": {
+              "median": 6814.5,
+              "min": 6087,
+              "max": 7587
+            },
+            "meanObservedVehicleDelay": {
+              "median": 223.68780997355907,
+              "min": 147.6272,
+              "max": 250.1611030478955
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 30.282322113566373,
+              "min": 28.475555555555555,
+              "max": 31.22222222222222
+            },
+            "longestVehicleWait": {
+              "median": 670,
+              "min": 499,
+              "max": 768
+            },
+            "longestPedestrianWait": {
+              "median": 84,
+              "min": 82,
+              "max": 85
+            },
+            "peakTotalQueue": {
+              "median": 167.5,
+              "min": 116,
+              "max": 203
+            },
+            "spillbackApproachSeconds": {
+              "median": 3168.5,
+              "min": 1448,
+              "max": 4217
+            },
+            "vehiclesServed": {
+              "median": 524,
+              "min": 498,
+              "max": 540
+            },
+            "pedestriansServed": {
+              "median": 227,
+              "min": 198,
+              "max": 245
+            },
+            "vehicleBacklog": {
+              "median": 162,
+              "min": 111,
+              "max": 203
+            },
+            "pedestrianBacklog": {
+              "median": 4.5,
+              "min": 0,
+              "max": 11
+            },
+            "expeditedWalks": {
+              "median": 24,
+              "min": 22,
+              "max": 26
+            },
+            "fallbackPhases": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "falseEmptySamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "unavailableSamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
           }
         }
       },
@@ -10219,6 +13549,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 166385,
+                "pedestrianDelay": 7716,
+                "meanObservedVehicleDelay": 239.40287769784172,
+                "meanObservedPedestrianDelay": 32.83404255319149,
+                "longestVehicleWait": 1054,
+                "longestPedestrianWait": 82,
+                "peakTotalQueue": 167,
+                "peakByApproach": [
+                  26,
+                  130,
+                  17,
+                  34
+                ],
+                "spillbackApproachSeconds": 2394,
+                "vehiclesServed": 530,
+                "pedestriansServed": 230,
+                "vehicleBacklog": 165,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 22,
+                "fallbackPhases": 9,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -10291,6 +13645,30 @@
                 "pedestrianBacklog": 3,
                 "expeditedWalks": 24,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 108953,
+                "pedestrianDelay": 7739,
+                "meanObservedVehicleDelay": 174.3248,
+                "meanObservedPedestrianDelay": 31.459349593495936,
+                "longestVehicleWait": 536,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 123,
+                "peakByApproach": [
+                  23,
+                  61,
+                  15,
+                  39
+                ],
+                "spillbackApproachSeconds": 1914,
+                "vehiclesServed": 503,
+                "pedestriansServed": 238,
+                "vehicleBacklog": 122,
+                "pedestrianBacklog": 8,
+                "expeditedWalks": 23,
+                "fallbackPhases": 9,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -10367,6 +13745,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 167283,
+                "pedestrianDelay": 7511,
+                "meanObservedVehicleDelay": 244.56578947368422,
+                "meanObservedPedestrianDelay": 33.08810572687225,
+                "longestVehicleWait": 1007,
+                "longestPedestrianWait": 80,
+                "peakTotalQueue": 162,
+                "peakByApproach": [
+                  20,
+                  105,
+                  23,
+                  42
+                ],
+                "spillbackApproachSeconds": 2875,
+                "vehiclesServed": 523,
+                "pedestriansServed": 224,
+                "vehicleBacklog": 161,
+                "pedestrianBacklog": 3,
+                "expeditedWalks": 23,
+                "fallbackPhases": 10,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -10439,6 +13841,30 @@
                 "pedestrianBacklog": 1,
                 "expeditedWalks": 24,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 129949,
+                "pedestrianDelay": 8155,
+                "meanObservedVehicleDelay": 190.8208516886931,
+                "meanObservedPedestrianDelay": 32.75100401606426,
+                "longestVehicleWait": 669,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 158,
+                "peakByApproach": [
+                  18,
+                  87,
+                  29,
+                  46
+                ],
+                "spillbackApproachSeconds": 2368,
+                "vehiclesServed": 532,
+                "pedestriansServed": 244,
+                "vehicleBacklog": 149,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 21,
+                "fallbackPhases": 10,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -10515,6 +13941,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 151061,
+                "pedestrianDelay": 7320,
+                "meanObservedVehicleDelay": 228.18882175226585,
+                "meanObservedPedestrianDelay": 32.53333333333333,
+                "longestVehicleWait": 1023,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 149,
+                "peakByApproach": [
+                  25,
+                  99,
+                  27,
+                  33
+                ],
+                "spillbackApproachSeconds": 2613,
+                "vehiclesServed": 513,
+                "pedestriansServed": 219,
+                "vehicleBacklog": 149,
+                "pedestrianBacklog": 6,
+                "expeditedWalks": 24,
+                "fallbackPhases": 11,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -10587,6 +14037,30 @@
                 "pedestrianBacklog": 1,
                 "expeditedWalks": 23,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 161594,
+                "pedestrianDelay": 6198,
+                "meanObservedVehicleDelay": 232.5093525179856,
+                "meanObservedPedestrianDelay": 31.14572864321608,
+                "longestVehicleWait": 797,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 173,
+                "peakByApproach": [
+                  26,
+                  108,
+                  22,
+                  44
+                ],
+                "spillbackApproachSeconds": 3180,
+                "vehiclesServed": 525,
+                "pedestriansServed": 196,
+                "vehicleBacklog": 170,
+                "pedestrianBacklog": 3,
+                "expeditedWalks": 22,
+                "fallbackPhases": 11,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -10663,6 +14137,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 147775,
+                "pedestrianDelay": 7202,
+                "meanObservedVehicleDelay": 208.42736248236955,
+                "meanObservedPedestrianDelay": 32.29596412556054,
+                "longestVehicleWait": 831,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 184,
+                "peakByApproach": [
+                  19,
+                  112,
+                  23,
+                  58
+                ],
+                "spillbackApproachSeconds": 2477,
+                "vehiclesServed": 527,
+                "pedestriansServed": 221,
+                "vehicleBacklog": 182,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 22,
+                "fallbackPhases": 9,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -10735,6 +14233,30 @@
                 "pedestrianBacklog": 3,
                 "expeditedWalks": 24,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 130360,
+                "pedestrianDelay": 6671,
+                "meanObservedVehicleDelay": 196.0300751879699,
+                "meanObservedPedestrianDelay": 30.741935483870968,
+                "longestVehicleWait": 862,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 150,
+                "peakByApproach": [
+                  36,
+                  94,
+                  20,
+                  29
+                ],
+                "spillbackApproachSeconds": 2127,
+                "vehiclesServed": 526,
+                "pedestriansServed": 212,
+                "vehicleBacklog": 139,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 22,
+                "fallbackPhases": 10,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -10811,6 +14333,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 194681,
+                "pedestrianDelay": 6906,
+                "meanObservedVehicleDelay": 282.55587808418,
+                "meanObservedPedestrianDelay": 30.968609865470853,
+                "longestVehicleWait": 875,
+                "longestPedestrianWait": 80,
+                "peakTotalQueue": 194,
+                "peakByApproach": [
+                  36,
+                  104,
+                  23,
+                  55
+                ],
+                "spillbackApproachSeconds": 3792,
+                "vehiclesServed": 501,
+                "pedestriansServed": 216,
+                "vehicleBacklog": 188,
+                "pedestrianBacklog": 7,
+                "expeditedWalks": 24,
+                "fallbackPhases": 11,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -10883,6 +14429,30 @@
                 "pedestrianBacklog": 9,
                 "expeditedWalks": 23,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 155456,
+                "pedestrianDelay": 7427,
+                "meanObservedVehicleDelay": 224.972503617945,
+                "meanObservedPedestrianDelay": 30.56378600823045,
+                "longestVehicleWait": 936,
+                "longestPedestrianWait": 78,
+                "peakTotalQueue": 177,
+                "peakByApproach": [
+                  19,
+                  115,
+                  21,
+                  53
+                ],
+                "spillbackApproachSeconds": 2403,
+                "vehiclesServed": 516,
+                "pedestriansServed": 240,
+                "vehicleBacklog": 175,
+                "pedestrianBacklog": 3,
+                "expeditedWalks": 23,
+                "fallbackPhases": 9,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -10959,6 +14529,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 167982,
+                "pedestrianDelay": 6939,
+                "meanObservedVehicleDelay": 243.45217391304348,
+                "meanObservedPedestrianDelay": 29.90948275862069,
+                "longestVehicleWait": 910,
+                "longestPedestrianWait": 80,
+                "peakTotalQueue": 180,
+                "peakByApproach": [
+                  19,
+                  115,
+                  18,
+                  52
+                ],
+                "spillbackApproachSeconds": 2522,
+                "vehiclesServed": 519,
+                "pedestriansServed": 226,
+                "vehicleBacklog": 171,
+                "pedestrianBacklog": 6,
+                "expeditedWalks": 24,
+                "fallbackPhases": 9,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
               }
             }
           },
@@ -11031,6 +14625,30 @@
                 "pedestrianBacklog": 5,
                 "expeditedWalks": 25,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 600
+              },
+              "selective": {
+                "vehicleDelay": 167650,
+                "pedestrianDelay": 7555,
+                "meanObservedVehicleDelay": 234.14804469273744,
+                "meanObservedPedestrianDelay": 30.836734693877553,
+                "longestVehicleWait": 974,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 184,
+                "peakByApproach": [
+                  22,
+                  133,
+                  19,
+                  35
+                ],
+                "spillbackApproachSeconds": 2440,
+                "vehiclesServed": 533,
+                "pedestriansServed": 240,
+                "vehicleBacklog": 183,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 22,
+                "fallbackPhases": 9,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 600
               }
@@ -11268,6 +14886,88 @@
               "min": 600,
               "max": 600
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 158525,
+              "min": 108953,
+              "max": 194681
+            },
+            "pedestrianDelay": {
+              "median": 7373.5,
+              "min": 6198,
+              "max": 8155
+            },
+            "meanObservedVehicleDelay": {
+              "median": 230.34908713512573,
+              "min": 174.3248,
+              "max": 282.55587808418
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 31.30253911835601,
+              "min": 29.90948275862069,
+              "max": 33.08810572687225
+            },
+            "longestVehicleWait": {
+              "median": 892.5,
+              "min": 536,
+              "max": 1054
+            },
+            "longestPedestrianWait": {
+              "median": 80.5,
+              "min": 78,
+              "max": 84
+            },
+            "peakTotalQueue": {
+              "median": 170,
+              "min": 123,
+              "max": 194
+            },
+            "spillbackApproachSeconds": {
+              "median": 2458.5,
+              "min": 1914,
+              "max": 3792
+            },
+            "vehiclesServed": {
+              "median": 524,
+              "min": 501,
+              "max": 533
+            },
+            "pedestriansServed": {
+              "median": 225,
+              "min": 196,
+              "max": 244
+            },
+            "vehicleBacklog": {
+              "median": 167.5,
+              "min": 122,
+              "max": 188
+            },
+            "pedestrianBacklog": {
+              "median": 5,
+              "min": 2,
+              "max": 8
+            },
+            "expeditedWalks": {
+              "median": 22.5,
+              "min": 21,
+              "max": 24
+            },
+            "fallbackPhases": {
+              "median": 9.5,
+              "min": 9,
+              "max": 11
+            },
+            "falseEmptySamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "unavailableSamples": {
+              "median": 600,
+              "min": 600,
+              "max": 600
+            }
           }
         }
       },
@@ -11344,6 +15044,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 186104,
+                "pedestrianDelay": 6888,
+                "meanObservedVehicleDelay": 267.7755395683453,
+                "meanObservedPedestrianDelay": 29.31063829787234,
+                "longestVehicleWait": 763,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 195,
+                "peakByApproach": [
+                  24,
+                  85,
+                  31,
+                  82
+                ],
+                "spillbackApproachSeconds": 3779,
+                "vehiclesServed": 500,
+                "pedestriansServed": 229,
+                "vehicleBacklog": 195,
+                "pedestrianBacklog": 6,
+                "expeditedWalks": 24,
+                "fallbackPhases": 17,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -11416,6 +15140,30 @@
                 "pedestrianBacklog": 1,
                 "expeditedWalks": 15,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 100862,
+                "pedestrianDelay": 7863,
+                "meanObservedVehicleDelay": 161.3792,
+                "meanObservedPedestrianDelay": 31.963414634146343,
+                "longestVehicleWait": 577,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 115,
+                "peakByApproach": [
+                  21,
+                  37,
+                  17,
+                  64
+                ],
+                "spillbackApproachSeconds": 1532,
+                "vehiclesServed": 511,
+                "pedestriansServed": 242,
+                "vehicleBacklog": 114,
+                "pedestrianBacklog": 4,
+                "expeditedWalks": 22,
+                "fallbackPhases": 14,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -11492,6 +15240,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 172744,
+                "pedestrianDelay": 6134,
+                "meanObservedVehicleDelay": 252.54970760233917,
+                "meanObservedPedestrianDelay": 27.02202643171806,
+                "longestVehicleWait": 893,
+                "longestPedestrianWait": 77,
+                "peakTotalQueue": 171,
+                "peakByApproach": [
+                  37,
+                  89,
+                  47,
+                  31
+                ],
+                "spillbackApproachSeconds": 3655,
+                "vehiclesServed": 513,
+                "pedestriansServed": 225,
+                "vehicleBacklog": 171,
+                "pedestrianBacklog": 2,
+                "expeditedWalks": 23,
+                "fallbackPhases": 17,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -11564,6 +15336,30 @@
                 "pedestrianBacklog": 1,
                 "expeditedWalks": 15,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 159736,
+                "pedestrianDelay": 7365,
+                "meanObservedVehicleDelay": 234.56093979441997,
+                "meanObservedPedestrianDelay": 29.57831325301205,
+                "longestVehicleWait": 840,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 184,
+                "peakByApproach": [
+                  25,
+                  107,
+                  44,
+                  36
+                ],
+                "spillbackApproachSeconds": 2720,
+                "vehiclesServed": 504,
+                "pedestriansServed": 244,
+                "vehicleBacklog": 177,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 23,
+                "fallbackPhases": 20,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -11640,6 +15436,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 149935,
+                "pedestrianDelay": 7277,
+                "meanObservedVehicleDelay": 226.48791540785498,
+                "meanObservedPedestrianDelay": 32.34222222222222,
+                "longestVehicleWait": 765,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 153,
+                "peakByApproach": [
+                  17,
+                  77,
+                  59,
+                  22
+                ],
+                "spillbackApproachSeconds": 2621,
+                "vehiclesServed": 509,
+                "pedestriansServed": 225,
+                "vehicleBacklog": 153,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 24,
+                "fallbackPhases": 17,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -11712,6 +15532,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 16,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 172236,
+                "pedestrianDelay": 5582,
+                "meanObservedVehicleDelay": 247.82158273381296,
+                "meanObservedPedestrianDelay": 28.050251256281406,
+                "longestVehicleWait": 982,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 175,
+                "peakByApproach": [
+                  35,
+                  130,
+                  23,
+                  30
+                ],
+                "spillbackApproachSeconds": 2942,
+                "vehiclesServed": 522,
+                "pedestriansServed": 196,
+                "vehicleBacklog": 173,
+                "pedestrianBacklog": 3,
+                "expeditedWalks": 22,
+                "fallbackPhases": 16,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -11788,6 +15632,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 155879,
+                "pedestrianDelay": 6841,
+                "meanObservedVehicleDelay": 219.85754583921016,
+                "meanObservedPedestrianDelay": 30.67713004484305,
+                "longestVehicleWait": 956,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 193,
+                "peakByApproach": [
+                  19,
+                  55,
+                  35,
+                  111
+                ],
+                "spillbackApproachSeconds": 2473,
+                "vehiclesServed": 516,
+                "pedestriansServed": 222,
+                "vehicleBacklog": 193,
+                "pedestrianBacklog": 1,
+                "expeditedWalks": 22,
+                "fallbackPhases": 17,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -11860,6 +15728,30 @@
                 "pedestrianBacklog": 1,
                 "expeditedWalks": 16,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 162137,
+                "pedestrianDelay": 6760,
+                "meanObservedVehicleDelay": 243.81503759398495,
+                "meanObservedPedestrianDelay": 31.152073732718893,
+                "longestVehicleWait": 630,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 176,
+                "peakByApproach": [
+                  26,
+                  62,
+                  53,
+                  56
+                ],
+                "spillbackApproachSeconds": 3691,
+                "vehiclesServed": 498,
+                "pedestriansServed": 214,
+                "vehicleBacklog": 167,
+                "pedestrianBacklog": 3,
+                "expeditedWalks": 24,
+                "fallbackPhases": 16,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -11936,6 +15828,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 182193,
+                "pedestrianDelay": 7520,
+                "meanObservedVehicleDelay": 264.4310595065312,
+                "meanObservedPedestrianDelay": 33.7219730941704,
+                "longestVehicleWait": 902,
+                "longestPedestrianWait": 81,
+                "peakTotalQueue": 177,
+                "peakByApproach": [
+                  46,
+                  102,
+                  18,
+                  41
+                ],
+                "spillbackApproachSeconds": 3577,
+                "vehiclesServed": 517,
+                "pedestriansServed": 217,
+                "vehicleBacklog": 172,
+                "pedestrianBacklog": 6,
+                "expeditedWalks": 22,
+                "fallbackPhases": 16,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -12008,6 +15924,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 15,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 169319,
+                "pedestrianDelay": 7022,
+                "meanObservedVehicleDelay": 245.03473227206948,
+                "meanObservedPedestrianDelay": 28.897119341563787,
+                "longestVehicleWait": 860,
+                "longestPedestrianWait": 79,
+                "peakTotalQueue": 195,
+                "peakByApproach": [
+                  47,
+                  45,
+                  19,
+                  103
+                ],
+                "spillbackApproachSeconds": 3307,
+                "vehiclesServed": 497,
+                "pedestriansServed": 237,
+                "vehicleBacklog": 194,
+                "pedestrianBacklog": 6,
+                "expeditedWalks": 24,
+                "fallbackPhases": 18,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -12084,6 +16024,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 153481,
+                "pedestrianDelay": 7781,
+                "meanObservedVehicleDelay": 222.43623188405797,
+                "meanObservedPedestrianDelay": 33.53879310344828,
+                "longestVehicleWait": 710,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 173,
+                "peakByApproach": [
+                  16,
+                  79,
+                  57,
+                  40
+                ],
+                "spillbackApproachSeconds": 3376,
+                "vehiclesServed": 521,
+                "pedestriansServed": 227,
+                "vehicleBacklog": 169,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 23,
+                "fallbackPhases": 14,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
               }
             }
           },
@@ -12156,6 +16120,30 @@
                 "pedestrianBacklog": 0,
                 "expeditedWalks": 14,
                 "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 2400
+              },
+              "selective": {
+                "vehicleDelay": 182878,
+                "pedestrianDelay": 7198,
+                "meanObservedVehicleDelay": 255.41620111731842,
+                "meanObservedPedestrianDelay": 29.379591836734694,
+                "longestVehicleWait": 773,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 207,
+                "peakByApproach": [
+                  27,
+                  88,
+                  33,
+                  75
+                ],
+                "spillbackApproachSeconds": 3630,
+                "vehiclesServed": 510,
+                "pedestriansServed": 240,
+                "vehicleBacklog": 206,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 24,
+                "fallbackPhases": 16,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 2400
               }
@@ -12393,6 +16381,88 @@
               "min": 2400,
               "max": 2400
             }
+          },
+          "selective": {
+            "vehicleDelay": {
+              "median": 165728,
+              "min": 100862,
+              "max": 186104
+            },
+            "pedestrianDelay": {
+              "median": 7110,
+              "min": 5582,
+              "max": 7863
+            },
+            "meanObservedVehicleDelay": {
+              "median": 244.42488493302722,
+              "min": 161.3792,
+              "max": 267.7755395683453
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 30.127721648927547,
+              "min": 27.02202643171806,
+              "max": 33.7219730941704
+            },
+            "longestVehicleWait": {
+              "median": 806.5,
+              "min": 577,
+              "max": 982
+            },
+            "longestPedestrianWait": {
+              "median": 83,
+              "min": 77,
+              "max": 85
+            },
+            "peakTotalQueue": {
+              "median": 176.5,
+              "min": 115,
+              "max": 207
+            },
+            "spillbackApproachSeconds": {
+              "median": 3341.5,
+              "min": 1532,
+              "max": 3779
+            },
+            "vehiclesServed": {
+              "median": 510.5,
+              "min": 497,
+              "max": 522
+            },
+            "pedestriansServed": {
+              "median": 226,
+              "min": 196,
+              "max": 244
+            },
+            "vehicleBacklog": {
+              "median": 172.5,
+              "min": 114,
+              "max": 206
+            },
+            "pedestrianBacklog": {
+              "median": 4.5,
+              "min": 0,
+              "max": 6
+            },
+            "expeditedWalks": {
+              "median": 23,
+              "min": 22,
+              "max": 24
+            },
+            "fallbackPhases": {
+              "median": 16.5,
+              "min": 14,
+              "max": 20
+            },
+            "falseEmptySamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "unavailableSamples": {
+              "median": 2400,
+              "min": 2400,
+              "max": 2400
+            }
           }
         }
       },
@@ -12447,6 +16517,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 181335,
+                "pedestrianDelay": 6897,
+                "meanObservedVehicleDelay": 260.9136690647482,
+                "meanObservedPedestrianDelay": 29.348936170212767,
+                "longestVehicleWait": 1008,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 185,
+                "peakByApproach": [
+                  19,
+                  124,
+                  20,
+                  52
+                ],
+                "spillbackApproachSeconds": 2816,
+                "vehiclesServed": 512,
+                "pedestriansServed": 230,
+                "vehicleBacklog": 183,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 15,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 181335,
                 "pedestrianDelay": 6897,
                 "meanObservedVehicleDelay": 260.9136690647482,
@@ -12543,6 +16637,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 21,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 101356,
+                "pedestrianDelay": 7720,
+                "meanObservedVehicleDelay": 162.1696,
+                "meanObservedPedestrianDelay": 31.382113821138212,
+                "longestVehicleWait": 712,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 118,
+                "peakByApproach": [
+                  15,
+                  83,
+                  16,
+                  25
+                ],
+                "spillbackApproachSeconds": 1326,
+                "vehiclesServed": 508,
+                "pedestriansServed": 242,
+                "vehicleBacklog": 117,
+                "pedestrianBacklog": 4,
+                "expeditedWalks": 23,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 21,
+                "unavailableSamples": 0
               }
             }
           },
@@ -12595,6 +16713,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 169638,
+                "pedestrianDelay": 6124,
+                "meanObservedVehicleDelay": 248.00877192982455,
+                "meanObservedPedestrianDelay": 26.97797356828194,
+                "longestVehicleWait": 764,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 164,
+                "peakByApproach": [
+                  34,
+                  71,
+                  31,
+                  57
+                ],
+                "spillbackApproachSeconds": 4336,
+                "vehiclesServed": 524,
+                "pedestriansServed": 221,
+                "vehicleBacklog": 160,
+                "pedestrianBacklog": 6,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 9,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 169638,
                 "pedestrianDelay": 6124,
                 "meanObservedVehicleDelay": 248.00877192982455,
@@ -12691,6 +16833,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 14,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 141693,
+                "pedestrianDelay": 7582,
+                "meanObservedVehicleDelay": 208.0660792951542,
+                "meanObservedPedestrianDelay": 30.449799196787147,
+                "longestVehicleWait": 712,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 170,
+                "peakByApproach": [
+                  23,
+                  96,
+                  30,
+                  48
+                ],
+                "spillbackApproachSeconds": 2345,
+                "vehiclesServed": 515,
+                "pedestriansServed": 245,
+                "vehicleBacklog": 166,
+                "pedestrianBacklog": 4,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 14,
+                "unavailableSamples": 0
               }
             }
           },
@@ -12743,6 +16909,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 156813,
+                "pedestrianDelay": 6096,
+                "meanObservedVehicleDelay": 236.87764350453173,
+                "meanObservedPedestrianDelay": 27.093333333333334,
+                "longestVehicleWait": 922,
+                "longestPedestrianWait": 80,
+                "peakTotalQueue": 149,
+                "peakByApproach": [
+                  30,
+                  93,
+                  29,
+                  37
+                ],
+                "spillbackApproachSeconds": 2792,
+                "vehiclesServed": 514,
+                "pedestriansServed": 218,
+                "vehicleBacklog": 148,
+                "pedestrianBacklog": 7,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 2,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 156813,
                 "pedestrianDelay": 6096,
                 "meanObservedVehicleDelay": 236.87764350453173,
@@ -12839,6 +17029,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 15,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 160425,
+                "pedestrianDelay": 6113,
+                "meanObservedVehicleDelay": 230.8273381294964,
+                "meanObservedPedestrianDelay": 30.718592964824122,
+                "longestVehicleWait": 843,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 168,
+                "peakByApproach": [
+                  24,
+                  115,
+                  24,
+                  38
+                ],
+                "spillbackApproachSeconds": 2492,
+                "vehiclesServed": 532,
+                "pedestriansServed": 195,
+                "vehicleBacklog": 163,
+                "pedestrianBacklog": 4,
+                "expeditedWalks": 22,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 15,
+                "unavailableSamples": 0
               }
             }
           },
@@ -12891,6 +17105,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 159716,
+                "pedestrianDelay": 6922,
+                "meanObservedVehicleDelay": 225.2693935119887,
+                "meanObservedPedestrianDelay": 31.04035874439462,
+                "longestVehicleWait": 803,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 187,
+                "peakByApproach": [
+                  20,
+                  109,
+                  27,
+                  60
+                ],
+                "spillbackApproachSeconds": 2854,
+                "vehiclesServed": 524,
+                "pedestriansServed": 223,
+                "vehicleBacklog": 185,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 23,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 20,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 159716,
                 "pedestrianDelay": 6922,
                 "meanObservedVehicleDelay": 225.2693935119887,
@@ -12987,6 +17225,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 0,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 146704,
+                "pedestrianDelay": 6964,
+                "meanObservedVehicleDelay": 220.60751879699248,
+                "meanObservedPedestrianDelay": 32.09216589861751,
+                "longestVehicleWait": 881,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 156,
+                "peakByApproach": [
+                  36,
+                  85,
+                  25,
+                  35
+                ],
+                "spillbackApproachSeconds": 2753,
+                "vehiclesServed": 519,
+                "pedestriansServed": 213,
+                "vehicleBacklog": 146,
+                "pedestrianBacklog": 4,
+                "expeditedWalks": 23,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 0,
+                "unavailableSamples": 0
               }
             }
           },
@@ -13039,6 +17301,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 186271,
+                "pedestrianDelay": 6525,
+                "meanObservedVehicleDelay": 270.3497822931785,
+                "meanObservedPedestrianDelay": 29.260089686098656,
+                "longestVehicleWait": 918,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 187,
+                "peakByApproach": [
+                  33,
+                  109,
+                  23,
+                  49
+                ],
+                "spillbackApproachSeconds": 3702,
+                "vehiclesServed": 509,
+                "pedestriansServed": 218,
+                "vehicleBacklog": 180,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 19,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 186271,
                 "pedestrianDelay": 6525,
                 "meanObservedVehicleDelay": 270.3497822931785,
@@ -13135,6 +17421,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 5,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 155645,
+                "pedestrianDelay": 6593,
+                "meanObservedVehicleDelay": 225.24602026049203,
+                "meanObservedPedestrianDelay": 27.131687242798353,
+                "longestVehicleWait": 799,
+                "longestPedestrianWait": 83,
+                "peakTotalQueue": 175,
+                "peakByApproach": [
+                  21,
+                  94,
+                  24,
+                  61
+                ],
+                "spillbackApproachSeconds": 2689,
+                "vehiclesServed": 525,
+                "pedestriansServed": 232,
+                "vehicleBacklog": 166,
+                "pedestrianBacklog": 11,
+                "expeditedWalks": 23,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 5,
+                "unavailableSamples": 0
               }
             }
           },
@@ -13209,6 +17519,30 @@
                 "fallbackPhases": 0,
                 "falseEmptySamples": 14,
                 "unavailableSamples": 0
+              },
+              "selective": {
+                "vehicleDelay": 157737,
+                "pedestrianDelay": 6965,
+                "meanObservedVehicleDelay": 228.60434782608695,
+                "meanObservedPedestrianDelay": 30.021551724137932,
+                "longestVehicleWait": 802,
+                "longestPedestrianWait": 84,
+                "peakTotalQueue": 165,
+                "peakByApproach": [
+                  21,
+                  98,
+                  19,
+                  61
+                ],
+                "spillbackApproachSeconds": 2625,
+                "vehiclesServed": 526,
+                "pedestriansServed": 232,
+                "vehicleBacklog": 164,
+                "pedestrianBacklog": 0,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 14,
+                "unavailableSamples": 0
               }
             }
           },
@@ -13261,6 +17595,30 @@
                 "unavailableSamples": 0
               },
               "zeroFill": {
+                "vehicleDelay": 178808,
+                "pedestrianDelay": 8027,
+                "meanObservedVehicleDelay": 249.731843575419,
+                "meanObservedPedestrianDelay": 32.76326530612245,
+                "longestVehicleWait": 915,
+                "longestPedestrianWait": 85,
+                "peakTotalQueue": 199,
+                "peakByApproach": [
+                  28,
+                  125,
+                  23,
+                  43
+                ],
+                "spillbackApproachSeconds": 3226,
+                "vehiclesServed": 517,
+                "pedestriansServed": 240,
+                "vehicleBacklog": 199,
+                "pedestrianBacklog": 5,
+                "expeditedWalks": 24,
+                "fallbackPhases": 0,
+                "falseEmptySamples": 54,
+                "unavailableSamples": 0
+              },
+              "selective": {
                 "vehicleDelay": 178808,
                 "pedestrianDelay": 8027,
                 "meanObservedVehicleDelay": 249.731843575419,
@@ -13438,6 +17796,88 @@
             }
           },
           "zeroFill": {
+            "vehicleDelay": {
+              "median": 158726.5,
+              "min": 101356,
+              "max": 186271
+            },
+            "pedestrianDelay": {
+              "median": 6909.5,
+              "min": 6096,
+              "max": 8027
+            },
+            "meanObservedVehicleDelay": {
+              "median": 229.71584297779168,
+              "min": 162.1696,
+              "max": 270.3497822931785
+            },
+            "meanObservedPedestrianDelay": {
+              "median": 30.235675460462538,
+              "min": 26.97797356828194,
+              "max": 32.76326530612245
+            },
+            "longestVehicleWait": {
+              "median": 823,
+              "min": 712,
+              "max": 1008
+            },
+            "longestPedestrianWait": {
+              "median": 84,
+              "min": 80,
+              "max": 85
+            },
+            "peakTotalQueue": {
+              "median": 169,
+              "min": 118,
+              "max": 199
+            },
+            "spillbackApproachSeconds": {
+              "median": 2772.5,
+              "min": 1326,
+              "max": 4336
+            },
+            "vehiclesServed": {
+              "median": 518,
+              "min": 508,
+              "max": 532
+            },
+            "pedestriansServed": {
+              "median": 226.5,
+              "min": 195,
+              "max": 245
+            },
+            "vehicleBacklog": {
+              "median": 165,
+              "min": 117,
+              "max": 199
+            },
+            "pedestrianBacklog": {
+              "median": 4.5,
+              "min": 0,
+              "max": 11
+            },
+            "expeditedWalks": {
+              "median": 24,
+              "min": 22,
+              "max": 24
+            },
+            "fallbackPhases": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            },
+            "falseEmptySamples": {
+              "median": 14.5,
+              "min": 0,
+              "max": 54
+            },
+            "unavailableSamples": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "selective": {
             "vehicleDelay": {
               "median": 158726.5,
               "min": 101356,

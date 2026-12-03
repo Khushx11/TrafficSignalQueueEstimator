@@ -56,9 +56,11 @@ function simulate(input, policy, sensor = null) {
         if (count === 0 && queues[i].length) falseEmptySamples++;
       });
     }
-    const unavailable = sensor?.fallback && counts.includes(null);
+    const missing = sensor?.fallback ? counts.map((count, i) => count === null ? i : -1).filter(i => i >= 0) : [];
+    const unavailable = missing.length > 0 && (sensor.fallback !== "selective" || missing.length === storage.length);
+    const blindGreen = sensor?.fallback === "selective" && counts[lane] === null;
     const observed = counts.map(count => count ?? 0);
-    if (stage === "green" && !fixed && !unavailable && time - started >= 8 && !observed[lane]) until = time;
+    if (stage === "green" && !fixed && !unavailable && !blindGreen && time - started >= 8 && !observed[lane]) until = time;
     if (time >= until) {
       if (stage === "green" || stage === "walk") {
         until = time + (stage === "walk" ? 16 : 5);
@@ -68,19 +70,25 @@ function simulate(input, policy, sensor = null) {
         const expedited = policy === "protectedQueueAware" && pedestrians.length &&
           time - pedestrians[0] >= 45 && time - lastWalk >= 30;
         const waitingLanes = observed.map((_, i) => i).filter(i => observed[i]);
+        const blindDue = !unavailable && missing.length
+          ? missing.filter(i => !waitingLanes.length || time - lastGreen[i] >= 45)
+            .sort((a, b) => lastGreen[a] - lastGreen[b] || (a - cursor + storage.length) % storage.length -
+              (b - cursor + storage.length) % storage.length)[0]
+          : undefined;
         if (pedestrians.length && (regularlyDue || expedited || (!fixed && !unavailable && !waitingLanes.length))) {
           if (expedited && !regularlyDue) interrupted++;
           stage = "walk";
           until = time + 7;
           lastWalk = time;
           vehiclePhases = 0;
-        } else if (!fixed && !unavailable && !waitingLanes.length) {
+        } else if (!fixed && !unavailable && blindDue === undefined && !waitingLanes.length) {
           until = time + 1;
         } else {
           const roundRobin = queues.map((_, i) => (i + cursor) % queues.length);
           const candidates = roundRobin.filter(i => observed[i]);
           const overdue = candidates.filter(i => time - (sensor ? lastGreen[i] : queues[i][0]) >= 90);
           if (fixed || unavailable) lane = cursor;
+          else if (blindDue !== undefined) lane = blindDue;
           else if (overdue.length) lane = overdue.reduce((a, b) => (sensor ? lastGreen[a] <= lastGreen[b] : queues[a][0] <= queues[b][0]) ? a : b);
           else if (aware) lane = candidates.reduce((a, b) => observed[a] >= observed[b] ? a : b);
           else lane = candidates[0];
@@ -88,8 +96,9 @@ function simulate(input, policy, sensor = null) {
           stage = "green";
           started = time;
           lastGreen[lane] = time;
-          if (unavailable) fallbackPhases++;
-          until = time + (fixed || unavailable || !aware ? 18 : Math.max(8, Math.min(36, 2 * observed[lane] + 4)));
+          const fallbackGreen = unavailable || blindDue !== undefined;
+          if (fallbackGreen) fallbackPhases++;
+          until = time + (fixed || fallbackGreen || !aware ? 18 : Math.max(8, Math.min(36, 2 * observed[lane] + 4)));
           vehiclePhases++;
         }
       }
