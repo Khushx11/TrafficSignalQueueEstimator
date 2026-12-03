@@ -1,6 +1,6 @@
 # Traffic Signal Queue Estimator
 
-Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University MAAIM.
+Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University (Australia) MAAIM.
 
 A local research prototype for estimating per-lane queues from fixed-camera
 recordings of signalised intersections. The research question is whether lane
