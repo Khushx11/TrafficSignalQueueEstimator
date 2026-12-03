@@ -163,14 +163,15 @@
       <div><h2 id="wall-title">Camera layouts</h2><p id="wall-count" role="status"></p></div>
       <fieldset class="wall-options" aria-label="Camera layout">
         <legend class="sr-only">Camera layout</legend>
-        <label><input name="wall-layout" type="radio" value="grid" checked> Grid</label>
+        <label><input name="wall-layout" type="radio" value="auto" checked> Auto</label>
+        <label><input name="wall-layout" type="radio" value="grid"> Grid</label>
         <label><input name="wall-layout" type="radio" value="sidebar"> Sidebar</label>
         <label><input name="wall-layout" type="radio" value="filmstrip"> Filmstrip</label>
         <label><input name="wall-layout" type="radio" value="spotlight"> Spotlight</label>
       </fieldset>
       <button id="close-layouts" type="button">Back to monitor</button>
     </header>
-    <div id="wall-feeds" data-layout="grid" aria-label="Camera feeds"></div>
+    <div id="wall-feeds" data-layout="single" aria-label="Camera feeds"></div>
   </section>
   <p id="view-error" class="panel" role="alert" hidden></p>
 </main>

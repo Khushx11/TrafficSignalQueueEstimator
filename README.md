@@ -38,7 +38,8 @@ withholds estimates until the lane layout is saved for that view.
 [Live setup and phone pairing](docs/live-camera.md).
 
 Open additional monitor tabs for simultaneous camera views. **Layouts**
-offers Grid, Sidebar, Filmstrip and Spotlight for up to four feeds.
+adapts to one to four feeds in Auto mode. Grid, Sidebar, Filmstrip
+and Spotlight are available for manual selection.
 Independently configured approaches are available under
 **Intersection**. Calibrate a **Pedestrian waiting zone** to surface a
 waiting-track call in the simulator. A [Peachtree demand-calibrated

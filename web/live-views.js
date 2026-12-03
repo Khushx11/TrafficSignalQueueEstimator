@@ -123,9 +123,21 @@ function renderWall() {
   }
   const limit = views.slice(0, 4);
   if (!limit.some(view => view.id === pinnedView)) pinnedView = limit[0]?.id;
-  const layout = wall.querySelector("input[name='wall-layout']:checked").value;
+  const selected = wall.querySelector("input[name='wall-layout']:checked").value;
+  const layout = limit.length < 2 ? "single" :
+    selected === "auto" ? ["single", "single", "split", "trio", "grid"][limit.length] : selected;
+  const pinned = ["sidebar", "filmstrip", "trio"].includes(layout);
   const visible = layout === "spotlight" ? limit.filter(view => view.id === pinnedView) :
-    layout === "grid" ? limit : [...limit].sort((a, b) => Number(b.id === pinnedView) - Number(a.id === pinnedView));
+    pinned ? [...limit].sort((a, b) => Number(b.id === pinnedView) - Number(a.id === pinnedView)) : limit;
+  const signature = JSON.stringify([layout, visible.map(view => view.id)]);
+  const animateLayout = wallFeeds.dataset.signature !== signature &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const previous = new Map();
+  if (animateLayout) for (const [id, tile] of wallTiles) {
+    previous.set(id, tile.figure.getBoundingClientRect());
+    tile.animation?.cancel();
+  }
+  wallFeeds.dataset.signature = signature;
   wallFeeds.dataset.layout = layout;
   wallFeeds.dataset.count = String(visible.length);
   wallFeeds.style.setProperty("--wall-columns", visible.length > 1 ? 2 : 1);
@@ -191,11 +203,22 @@ function renderWall() {
     }
     tile.label.textContent = `${view.name || "Camera"} · ${view.local ? "Local feed" : "Remote preview"}`;
     tile.figure.classList.toggle("primary-feed", view.id === pinnedView);
-    tile.pin.hidden = layout === "grid" || layout === "spotlight";
+    tile.pin.hidden = !pinned;
     tile.pin.textContent = view.id === pinnedView ? "Primary" : "Make primary";
     tile.pin.setAttribute("aria-pressed", String(view.id === pinnedView));
     if (wallFeeds.children[index] !== tile.figure) wallFeeds.insertBefore(tile.figure, wallFeeds.children[index] || null);
   });
+  if (animateLayout) for (const view of visible) {
+    const tile = wallTiles.get(view.id);
+    const prior = previous.get(view.id);
+    const next = tile.figure.getBoundingClientRect();
+    if (!next.width || !next.height) continue;
+    const first = prior && prior.width && prior.height
+      ? {transform: `translate(${prior.x - next.x}px, ${prior.y - next.y}px) scale(${prior.width / next.width}, ${prior.height / next.height})`}
+      : {transform: "translateY(8px) scale(.985)", opacity: 0};
+    tile.animation = tile.figure.animate([first, {transform: "none", opacity: 1}],
+      {duration: 240, easing: "cubic-bezier(.2,.75,.25,1)"});
+  }
 }
 
 byId("open-layouts").addEventListener("click", () => setWall(true));

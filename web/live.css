@@ -337,3 +337,21 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
   .wall-toolbar { align-content: flex-start; }
   .wall-options label { padding-inline: .45rem; }
 }
+
+#wall-feeds[data-layout="split"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#wall-feeds[data-layout="trio"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+#wall-feeds[data-layout="trio"] .primary-feed { grid-column: 1 / -1; }
+.wall-feed { transform-origin: top left; }
+@media (orientation: portrait) {
+  #wall-feeds[data-layout="split"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #view-wall:not([hidden]) { animation: camera-wall-in 180ms ease-out; }
+  @keyframes camera-wall-in { from { opacity: 0; } }
+}

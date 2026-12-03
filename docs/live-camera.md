@@ -142,6 +142,9 @@ or waiting-call accuracy on continuous labelled footage.
 
 Choose **Layouts** on the monitor to see the active feeds together.
 
+- **Auto** fills the view with one camera, splits two side by side (or
+  stacks them in portrait), gives three a large primary and two previews,
+  and uses a 2 × 2 grid for four. It responds as sources join or leave.
 - **Grid** gives each camera the same tile size, with a 2 × 2 grid for four.
 - **Sidebar** puts the pinned feed beside the other previews.
 - **Filmstrip** puts the pinned feed above the other previews.
@@ -151,4 +154,5 @@ Use **Make primary** from Sidebar or Filmstrip. Choose **Back to monitor**
 or press Escape to return to calibration and track overlays. The wall
 plays the current tab's local video and shows previews from the other
 tabs at approximately one frame per second. Changing layout does not
-change the active sources or reset tracker state.
+change the active sources or reset tracker state. Tile changes animate
+when reduced motion is off.
