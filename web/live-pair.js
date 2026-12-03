@@ -21,7 +21,8 @@ async function receivePhone(generation) {
   pairRequest = new AbortController();
   const deadline = setTimeout(() => pairRequest?.abort(), 4000);
   try {
-    const response = await fetch("/pair-latest", {method: "POST", signal: pairRequest.signal});
+    const response = await fetch("/pair-latest", {method: "POST", signal: pairRequest.signal,
+      headers: {"X-Last-Frame-Sequence": String(pairedSequence)}});
     if (!response.ok) throw new Error("Phone connection unavailable.");
     const state = response.headers.get("X-Pairing-Status");
     if (state === "expired" || state === "disconnected") throw new Error("Pairing ended. Create a new code to reconnect.");
@@ -48,7 +49,7 @@ async function receivePhone(generation) {
     } else if (generation === pairGeneration && state === "waiting" && stream) {
       byId("pair-status").textContent = "Phone connected · waiting for frames.";
     }
-    if (generation === pairGeneration) pairTimer = setTimeout(() => receivePhone(generation), 120);
+    if (generation === pairGeneration) pairTimer = setTimeout(() => receivePhone(generation), state === "connected" ? 60 : 120);
   } catch (error) {
     if (generation !== pairGeneration) return;
     stop();

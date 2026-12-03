@@ -96,3 +96,9 @@ horizontally, confirms that the warning stays latched, and verifies
 that starting a new calibration session clears the warning. Queue
 accuracy remains unscored because the smoke-test region has no
 independent count reference.
+
+The phone aims for up to ten frame uploads per second, with one upload
+in flight. The desktop requests only newer frame sequences and checks
+for analysis work every 150 ms, with one inference request in flight.
+The displayed inference delay measures model processing. It excludes
+camera capture, Wi-Fi transport, JPEG handling and overlay presentation.

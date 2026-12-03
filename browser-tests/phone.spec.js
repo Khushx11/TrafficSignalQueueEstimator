@@ -43,6 +43,15 @@ test("Android-style phone shares a camera with the desktop over HTTPS", async ({
     await expect(phone.locator("#phone-status")).toContainText("Phone camera connected");
     await expect(page.locator("#source-name")).toHaveText("Paired phone");
     await expect.poll(() => page.locator("#camera").evaluate(video => video.videoWidth)).toBe(640);
+    await expect.poll(() => page.evaluate(async () => {
+      const first = await fetch("/pair-latest", {method: "POST"});
+      const sequence = first.headers.get("X-Frame-Sequence");
+      const second = await fetch("/pair-latest", {method: "POST",
+        headers: {"X-Last-Frame-Sequence": sequence}});
+      return first.headers.get("X-Pairing-Status") === "connected" &&
+        second.headers.get("X-Frame-Sequence") === sequence &&
+        (await second.arrayBuffer()).byteLength === 0;
+    })).toBe(true);
     await phone.getByRole("button", {name: "Disconnect"}).tap();
     await expect(page.locator("#pair-status")).toContainText("Pairing ended");
     await expect(page.locator("#source-name")).toHaveText("Camera off");

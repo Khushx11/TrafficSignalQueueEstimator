@@ -45,6 +45,7 @@ async function sendFrame() {
     return;
   }
   frameTime = video.currentTime;
+  const frameStarted = performance.now();
   const scale = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
   image.width = Math.round(video.videoWidth * scale);
   image.height = Math.round(video.videoHeight * scale);
@@ -57,7 +58,7 @@ async function sendFrame() {
     const response = await fetch("/frame", {method: "POST", body: frame, signal: request.signal,
       headers: {Authorization: "Bearer " + token}});
     if (!response.ok) throw new Error("Pairing ended. Create a new code on the Mac.");
-    if (stream) timer = setTimeout(sendFrame, 120);
+    if (stream) timer = setTimeout(sendFrame, Math.max(0, 100 - (performance.now() - frameStarted)));
   } catch (error) {
     if (stream) stop(error.name === "AbortError" ? "The connection timed out." : error.message);
   } finally {

@@ -112,8 +112,8 @@ class Workspace(SimpleHTTPRequestHandler):
         else:
             status, sequence, frame, device = pairing.latest()
             headers = {"X-Pairing-Status": status, "X-Frame-Sequence": str(sequence), "X-Phone-Device": device}
-            body = frame or b""
-            media_type = "image/jpeg" if frame else "application/octet-stream"
+            body = frame if frame and self.headers.get("X-Last-Frame-Sequence") != str(sequence) else b""
+            media_type = "image/jpeg" if body else "application/octet-stream"
         self.send_response(200)
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Type", media_type)

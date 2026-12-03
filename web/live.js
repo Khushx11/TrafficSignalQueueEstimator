@@ -466,7 +466,7 @@ function attachCamera(input, key, name, reconnect) {
   renderCoverage();
   draw();
   byId("status").textContent = "Camera on · open Calibrate to mark a lane.";
-  timer = setInterval(sample, 300);
+  timer = setInterval(sample, 150);
   updateStatus();
   byId("view-error").hidden = true;
 }
