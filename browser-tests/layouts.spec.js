@@ -85,9 +85,33 @@ test("remote recommendation expires without another local inference result", asy
   await page.evaluate(() => {
     const channel = new BroadcastChannel("traffic-live-views-v1");
     channel.postMessage({id: "east-feed", device: "remote", name: "Remote", timestamp: Date.now(),
+      evidenceUntil: Date.now() + 5000,
       preview: document.createElement("canvas").toDataURL("image/jpeg"),
       approaches: [{name: "East", minimum: 12, priorityEligible: true}]});
   });
   await expect(page.locator("#priority")).toContainText("recommend East");
   await expect(page.locator("#priority")).not.toContainText("recommend East");
+});
+
+test("source evidence expires while the remote camera preview stays live", async ({page}) => {
+  await page.goto("/live.html");
+  await page.getByRole("button", {name: "Intersection", exact: true}).click();
+  await page.evaluate(() => {
+    const channel = new BroadcastChannel("traffic-live-views-v1");
+    const evidenceUntil = Date.now() + 1300;
+    const preview = document.createElement("canvas").toDataURL("image/jpeg");
+    const publish = () => channel.postMessage({
+      id: "source", device: "remote", name: "Remote", timestamp: Date.now(), evidenceUntil,
+      preview, waiting: true, approaches: [{name: "East", minimum: 12, priorityEligible: true}],
+    });
+    publish();
+    setInterval(publish, 250);
+  });
+  await expect(page.locator("#priority")).toContainText("recommend East");
+  await expect(page.locator("#pedestrian-evidence")).toContainText("Automatic pedestrian call");
+  await expect(page.locator("#priority")).not.toContainText("recommend East");
+  await expect(page.locator("#pedestrian-evidence")).not.toContainText("Automatic pedestrian call");
+  await expect(page.locator("#camera-views img")).toBeVisible();
+  await page.getByRole("button", {name: "Preview cycle"}).click();
+  await expect(page.locator("#cycle-status")).toContainText("Wait for a fresh result");
 });

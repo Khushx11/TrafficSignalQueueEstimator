@@ -3,6 +3,30 @@
 const sharedViews = typeof BroadcastChannel === "function" ? new BroadcastChannel("traffic-live-views-v1") : null;
 const peers = new Map();
 const preview = document.createElement("canvas");
+const previewLifetime = 2500;
+let evidenceTimer;
+
+function peerEvidenceDeadline(peer) {
+  return Math.min(peer.timestamp + previewLifetime, peer.evidenceUntil);
+}
+
+function freshPeerEvidence(peer) {
+  return Number.isFinite(peer.evidenceUntil) && Date.now() < peerEvidenceDeadline(peer);
+}
+
+function scheduleEvidenceExpiry() {
+  clearTimeout(evidenceTimer);
+  const next = Math.min(...[...peers.values()].filter(freshPeerEvidence).map(peerEvidenceDeadline));
+  if (Number.isFinite(next)) {
+    evidenceTimer = setTimeout(refreshRemoteEvidence, Math.max(1, next - Date.now()));
+  }
+}
+
+function refreshRemoteEvidence() {
+  renderCameraViews();
+  renderPedestrians();
+  scheduleEvidenceExpiry();
+}
 
 function localFresh() {
   return freshAt && performance.now() - freshAt <= freshnessLimit();
@@ -13,13 +37,13 @@ function waitingHere() {
 }
 
 function waitingAcrossViews() {
-  return waitingHere() || [...peers.values()].some(peer => Date.now() - peer.timestamp <= 2500 && peer.waiting);
+  return waitingHere() || [...peers.values()].some(peer => freshPeerEvidence(peer) && peer.waiting);
 }
 
 function approachesAcrossViews() {
   const groups = new Map();
   const sources = [localFresh() ? liveApproaches : [],
-    ...[...peers.values()].filter(peer => Date.now() - peer.timestamp <= 2500).map(peer => peer.approaches)];
+    ...[...peers.values()].filter(freshPeerEvidence).map(peer => peer.approaches)];
   for (const [index, source] of sources.entries()) for (const group of source) {
     if (index && !["North", "East", "South", "West"].includes(group.name)) continue;
     if (groups.has(group.name)) groups.set(group.name, {name: group.name, minimum: 0, priorityEligible: false, incomplete: true, overlapping: true});
@@ -82,21 +106,20 @@ sharedViews?.addEventListener("message", ({data}) => {
   if (!data || data.id === cameraClient || typeof data.id !== "string") return;
   if (data.closed || data.device === cameraKey) peers.delete(data.id);
   else if (Array.isArray(data.approaches)) peers.set(data.id, data);
-  renderCameraViews();
-  renderPedestrians();
+  refreshRemoteEvidence();
 });
 
 setInterval(() => {
   const timestamp = Date.now();
-  for (const [id, peer] of peers) if (timestamp - peer.timestamp > 2500) peers.delete(id);
-  renderCameraViews();
-  renderPedestrians();
+  for (const [id, peer] of peers) if (timestamp - peer.timestamp > previewLifetime) peers.delete(id);
+  refreshRemoteEvidence();
   if (!sharedViews || !stream || video.readyState < 2) return;
   preview.width = 320;
   preview.height = Math.round(video.videoHeight * 320 / video.videoWidth);
   preview.getContext("2d").drawImage(video, 0, 0, preview.width, preview.height);
   sharedViews.postMessage({id: cameraClient, device: cameraKey, name: cameraName, timestamp,
     preview: preview.toDataURL("image/jpeg", .55),
+    evidenceUntil: freshAt ? performance.timeOrigin + freshAt + freshnessLimit() : null,
     approaches: localFresh() ? liveApproaches : [], waiting: waitingHere()});
 }, 1000);
 function publishCameraStopped() {
@@ -131,7 +154,7 @@ function renderWall() {
   const views = [];
   if (stream) views.push({id: cameraClient, name: cameraName, local: true});
   for (const peer of peers.values()) {
-    if (Date.now() - peer.timestamp <= 2500 && peer.device !== cameraKey) views.push(peer);
+    if (Date.now() - peer.timestamp <= previewLifetime && peer.device !== cameraKey) views.push(peer);
   }
   const limit = views.slice(0, 4);
   if (!limit.some(view => view.id === pinnedView)) pinnedView = limit[0]?.id;

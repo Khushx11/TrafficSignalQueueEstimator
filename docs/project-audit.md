@@ -62,3 +62,10 @@ or the tab closes. A disconnected tab that cannot reach the server is
 still reclaimed by the idle timeout. Late frames from a released client
 are rejected during that window. At capacity the monitor shows a
 four-slot warning and retries as new frames arrive.
+
+Remote queue counts and pedestrian calls now carry the source analysis
+deadline. The receiving tab expires them at the earlier of that
+deadline and its own preview timeout. A preview can remain visible
+after its evidence has expired. The regression test keeps publishing
+preview images and checks that priority, automatic calls and the phase
+planner all drop the expired evidence.
