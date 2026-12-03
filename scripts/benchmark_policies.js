@@ -27,7 +27,7 @@ function arrivals(load, seed) {
   }));
 }
 
-function simulate(input, policy) {
+function simulate(input, policy, sensor = null) {
   const queues = storage.map(() => []);
   const upstream = storage.map(() => []);
   const pedestrians = [];
@@ -37,7 +37,8 @@ function simulate(input, policy) {
   let spillbackApproachSeconds = 0, peakTotalQueue = 0, vehicleDelay = 0, pedestrianDelay = 0;
   let stage = "clearance", lane = -1, cursor = 0, started = 0, until = 0;
   let lastWalk = -Infinity, vehiclePhases = 0;
-  let interrupted = 0;
+  let interrupted = 0, fallbackPhases = 0, falseEmptySamples = 0, unavailableSamples = 0;
+  const lastGreen = storage.map(() => 0);
   const fixed = policy === "fixed";
   const aware = policy === "queueAware" || policy === "protectedQueueAware";
 
@@ -48,7 +49,16 @@ function simulate(input, policy) {
     });
     if (event.pedestrian) pedestrians.push(time);
 
-    if (stage === "green" && !fixed && time - started >= 8 && !queues[lane].length) until = time;
+    const counts = queues.map((queue, i) => sensor ? sensor.observe(queue.length, time, i) : queue.length);
+    if (sensor) {
+      counts.forEach((count, i) => {
+        if (count === null) unavailableSamples++;
+        if (count === 0 && queues[i].length) falseEmptySamples++;
+      });
+    }
+    const unavailable = sensor?.fallback && counts.includes(null);
+    const observed = counts.map(count => count ?? 0);
+    if (stage === "green" && !fixed && !unavailable && time - started >= 8 && !observed[lane]) until = time;
     if (time >= until) {
       if (stage === "green" || stage === "walk") {
         until = time + (stage === "walk" ? 16 : 5);
@@ -57,27 +67,29 @@ function simulate(input, policy) {
         const regularlyDue = vehiclePhases >= 4;
         const expedited = policy === "protectedQueueAware" && pedestrians.length &&
           time - pedestrians[0] >= 45 && time - lastWalk >= 30;
-        const waitingLanes = queues.map((queue, i) => i).filter(i => queues[i].length);
-        if (pedestrians.length && (regularlyDue || expedited || (!fixed && !waitingLanes.length))) {
+        const waitingLanes = observed.map((_, i) => i).filter(i => observed[i]);
+        if (pedestrians.length && (regularlyDue || expedited || (!fixed && !unavailable && !waitingLanes.length))) {
           if (expedited && !regularlyDue) interrupted++;
           stage = "walk";
           until = time + 7;
           lastWalk = time;
           vehiclePhases = 0;
-        } else if (!fixed && !waitingLanes.length) {
+        } else if (!fixed && !unavailable && !waitingLanes.length) {
           until = time + 1;
         } else {
           const roundRobin = queues.map((_, i) => (i + cursor) % queues.length);
-          const candidates = roundRobin.filter(i => queues[i].length);
-          const overdue = candidates.filter(i => time - queues[i][0] >= 90);
-          if (fixed) lane = cursor;
-          else if (overdue.length) lane = overdue.reduce((a, b) => queues[a][0] <= queues[b][0] ? a : b);
-          else if (aware) lane = candidates.reduce((a, b) => queues[a].length >= queues[b].length ? a : b);
+          const candidates = roundRobin.filter(i => observed[i]);
+          const overdue = candidates.filter(i => time - (sensor ? lastGreen[i] : queues[i][0]) >= 90);
+          if (fixed || unavailable) lane = cursor;
+          else if (overdue.length) lane = overdue.reduce((a, b) => (sensor ? lastGreen[a] <= lastGreen[b] : queues[a][0] <= queues[b][0]) ? a : b);
+          else if (aware) lane = candidates.reduce((a, b) => observed[a] >= observed[b] ? a : b);
           else lane = candidates[0];
           cursor = (lane + 1) % queues.length;
           stage = "green";
           started = time;
-          until = time + (fixed ? 18 : aware ? Math.max(8, Math.min(36, 2 * queues[lane].length + 4)) : 18);
+          lastGreen[lane] = time;
+          if (unavailable) fallbackPhases++;
+          until = time + (fixed || unavailable || !aware ? 18 : Math.max(8, Math.min(36, 2 * observed[lane] + 4)));
           vehiclePhases++;
         }
       }
@@ -107,7 +119,8 @@ function simulate(input, policy) {
     peakTotalQueue, peakByApproach, spillbackApproachSeconds,
     vehiclesServed: servedVehicles.length, pedestriansServed: servedPedestrians.length,
     vehicleBacklog: unfinished.length, pedestrianBacklog: pedestrians.length,
-    expeditedWalks: interrupted};
+    expeditedWalks: interrupted,
+    ...(sensor ? {fallbackPhases, falseEmptySamples, unavailableSamples} : {})};
 }
 
 function summarise(runs, policy) {
@@ -119,26 +132,30 @@ function summarise(runs, policy) {
   }));
 }
 
-const scenarios = Object.fromEntries(Object.entries(loads).map(([name, load]) => {
-  const runs = seeds.map(seed => {
-    const input = arrivals(load, seed);
-    const demand = input.reduce((counts, row) => ({
-      vehicles: counts.vehicles + row.vehicles.filter(Boolean).length,
-      pedestrians: counts.pedestrians + Number(row.pedestrian),
-    }), {vehicles: 0, pedestrians: 0});
-    const results = Object.fromEntries(policies.map(policy => {
-      const result = simulate(input, policy);
-      assert.equal(result.vehiclesServed + result.vehicleBacklog, demand.vehicles);
-      assert.equal(result.pedestriansServed + result.pedestrianBacklog, demand.pedestrians);
-      return [policy, result];
-    }));
-    return {seed, arrivals: demand, policies: results};
-  });
-  return [name, {load, runs, summary: Object.fromEntries(policies.map(policy => [policy, summarise(runs, policy)])),
-    protectedImprovesBoth: Object.fromEntries(["fixed", "actuated", "queueAware"].map(baseline =>
-      [baseline, runs.filter(({policies: p}) =>
-        p.protectedQueueAware.vehicleDelay < p[baseline].vehicleDelay &&
-        p.protectedQueueAware.pedestrianDelay < p[baseline].pedestrianDelay).length]))}];
-}));
-console.log(JSON.stringify({duration, seeds, storage, approachOrder: ["North", "East", "South", "West"],
-  calibrated: false, scenarios}, null, 2));
+if (require.main === module) {
+  const scenarios = Object.fromEntries(Object.entries(loads).map(([name, load]) => {
+    const runs = seeds.map(seed => {
+      const input = arrivals(load, seed);
+      const demand = input.reduce((counts, row) => ({
+        vehicles: counts.vehicles + row.vehicles.filter(Boolean).length,
+        pedestrians: counts.pedestrians + Number(row.pedestrian),
+      }), {vehicles: 0, pedestrians: 0});
+      const results = Object.fromEntries(policies.map(policy => {
+        const result = simulate(input, policy);
+        assert.equal(result.vehiclesServed + result.vehicleBacklog, demand.vehicles);
+        assert.equal(result.pedestriansServed + result.pedestrianBacklog, demand.pedestrians);
+        return [policy, result];
+      }));
+      return {seed, arrivals: demand, policies: results};
+    });
+    return [name, {load, runs, summary: Object.fromEntries(policies.map(policy => [policy, summarise(runs, policy)])),
+      protectedImprovesBoth: Object.fromEntries(["fixed", "actuated", "queueAware"].map(baseline =>
+        [baseline, runs.filter(({policies: p}) =>
+          p.protectedQueueAware.vehicleDelay < p[baseline].vehicleDelay &&
+          p.protectedQueueAware.pedestrianDelay < p[baseline].pedestrianDelay).length]))}];
+  }));
+  console.log(JSON.stringify({duration, seeds, storage, approachOrder: ["North", "East", "South", "West"],
+    calibrated: false, scenarios}, null, 2));
+}
+
+module.exports = {arrivals, duration, loads, seeds, simulate, summarise};

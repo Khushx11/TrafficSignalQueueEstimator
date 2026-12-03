@@ -218,3 +218,33 @@ TrafficCAM transfer. Keep the existing checkpoints as comparators.
 
 [Raw checkpoint scores and provenance](../results/offline-yolo-checkpoint-benchmark.json)
 include validation history, all six conditions and checkpoint hashes.
+
+## Signal policies with detector faults
+
+Run `node scripts/benchmark_policy_sensor_faults.js` for the
+[matched fault results](../results/signal-policy-sensor-faults.json).
+It adds 12 matched seeds each for balanced, asymmetric and pedestrian-surge
+demand. The observations are synthetic. An explicit dropout withholds the
+east approach or all four approaches for 60 seconds every 180 seconds.
+A separate stress case reports 40% of the true east queue, rounded down,
+for 75 seconds every 120 seconds. Reported zero with a real vehicle
+waiting is counted separately from an unavailable reading.
+
+Both adaptive variants use time since the last green as the available
+vehicle fairness signal. One treats unavailable counts as zero. The
+other uses round-robin vehicle service whenever any approach lacks a
+count at phase selection. Both retain pedestrian protection and normal
+clearance. The fault benchmark's clear case uses the same observation
+interface and fairness signal as its degraded runs.
+
+In balanced demand with all feeds down intermittently, fallback lowered
+median observed vehicle delay from 280.4 to 102.1 seconds and spillback
+exposure from 4,155 to 609.5 approach-seconds versus zero-fill. The
+trade-off was greater pedestrian delay, 35.1 versus 24.5 seconds.
+Under a balanced east-only outage, fallback instead raised vehicle
+delay from 88.8 to 102.1 seconds. Silent undercount never activated the
+fallback. Under balanced demand it produced a median 58.5 false-empty
+approach samples per run. Missing data and false-zero estimates require
+different checks. These results evaluate policy sensitivity to
+synthetic faults. They do not measure phone reliability, estimate
+actual detector fault rates, or change the monitor's simulator.
