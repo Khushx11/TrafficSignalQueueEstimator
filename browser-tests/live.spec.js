@@ -31,9 +31,9 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   page.on("dialog", dialog => dialog.accept());
   await page.setViewportSize({width: 1100, height: 720});
   await page.goto("/live.html");
-  await expect(page.locator("video")).toHaveCSS("height", "720px");
+  await expect(page.locator("#camera")).toHaveCSS("height", "720px");
   await page.locator("#welcome-start").click();
-  await expect.poll(() => page.locator("video").evaluate(video => video.videoWidth)).toBe(640);
+  await expect.poll(() => page.locator("#camera").evaluate(video => video.videoWidth)).toBe(640);
   await page.getByRole("button", {name: "Calibrate"}).click();
   const overlay = page.locator("#overlay");
   for (const [x, y] of [[250, 500], [600, 500], [550, 280], [300, 280]]) {
@@ -63,7 +63,7 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   await expect(page.locator("#priority")).toContainText("recommend North");
   await page.getByRole("button", {name: "Intersection", exact: true}).click();
   await expect(page.locator("#approach-counts")).toHaveText("North · 25");
-  await page.getByLabel("Pedestrian crossing request").check();
+  await page.getByLabel("Request walk manually").check();
   await page.getByRole("button", {name: "Preview cycle"}).click();
   await expect(page.locator("#cycle-list li")).toHaveText([
     "0 s · Pedestrian crossing · Walk (7 s)",
@@ -85,6 +85,9 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   const download = page.waitForEvent("download");
   await page.getByRole("button", {name: "Export JSON"}).click();
   expect((await download).suggestedFilename()).toBe("traffic-session.json");
+  const manifest = page.waitForEvent("download");
+  await page.getByRole("button", {name: "Session manifest"}).click();
+  expect((await manifest).suggestedFilename()).toBe("traffic-session-manifest.json");
   await page.locator("#review-events button").first().click();
   await expect(page.locator("#review-frame")).toBeVisible();
   await page.getByRole("button", {name: "Return live"}).click();
@@ -105,14 +108,14 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
   }));
   await expect(page.locator("#priority")).toContainText("camera shifted");
   await page.route("**/live-frame", route => route.fulfill({status: 429}));
-  await expect(page.locator("#health")).toHaveText("Camera limit reached");
+  await expect(page.locator("#health")).toHaveText("Camera limit reached · 4 of 4 active");
   await expect(page.locator("#paused")).toContainText("All four analysis slots");
   await page.route("**/live-frame", route => route.abort());
   await expect(page.locator("#paused")).toBeVisible({timeout: 6500});
-  await expect(page.locator("#freshness")).toContainText("Analysis stale");
+  await expect(page.locator("#freshness")).toContainText("Result stale");
   await page.evaluate(() => window.activeMockTrack.dispatchEvent(new Event("ended")));
-  await expect(page.locator("#health")).toHaveText("Reconnecting");
-  await expect(page.locator("#health")).toHaveText("Poor");
+  await expect(page.locator("#source-pill")).toHaveAccessibleName("Camera disconnected");
+  await expect(page.locator("#health")).toHaveText("Analysis paused");
   await expect(page.getByRole("button", {name: /Lane 2 · Uncertain/})).toBeVisible();
   await page.setViewportSize({width: 1050, height: 690});
   await expect(page.getByRole("button", {name: /Lane 2 · Uncertain/})).toBeVisible();
@@ -150,9 +153,9 @@ test.describe("touch monitor", () => {
   await page.goto("/live.html");
   await page.getByRole("button", {name: "Start monitoring"}).tap();
   await expect(page.locator("#view-error")).toContainText("Camera access is off");
-  await expect(page.locator("#health")).toHaveText("Offline");
+  await expect(page.locator("#health")).toHaveText("Analysis off");
   await page.setViewportSize({width: 844, height: 390});
-  await expect(page.locator("video")).toHaveCSS("height", "390px");
+  await expect(page.locator("#camera")).toHaveCSS("height", "390px");
   await expect(page.locator("#monitor-toggle")).toBeInViewport();
   await page.locator("#view-error").evaluate(node => { node.hidden = true; });
   await page.locator("#source-pill").tap();
@@ -163,4 +166,19 @@ test.describe("touch monitor", () => {
   await sheet.locator(".sheet-detent").tap();
   await expect(sheet).toHaveAttribute("data-detent", "compact");
 });
+});
+
+
+test("demo feed plays supplied evidence without opening a camera", async ({page}) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = () => { throw new Error("Demo must not request a camera"); };
+  });
+  await page.goto("/live.html");
+  await page.getByRole("button", {name: "Try demo feed"}).click();
+  await expect(page.getByText("Synthetic video · Precomputed evidence")).toBeVisible();
+  await expect(page.locator("#demo-count")).toContainText("Estimate");
+  await expect.poll(() => page.locator("#demo-video").evaluate(video => video.videoWidth)).toBe(640);
+  await page.getByRole("button", {name: "Back to monitor"}).click();
+  await expect(page.locator("#demo-feed")).toBeHidden();
+  await expect(page.getByRole("button", {name: "Try demo feed"})).toBeFocused();
 });

@@ -18,17 +18,24 @@ function updateStatus() {
     offline: ["Offline", ""],
     connecting: ["Connecting", "warn"],
     disconnected: ["Reconnecting", "bad"],
-    live: cameraAtCapacity ? ["Camera limit reached", "warn"] : layoutWarning ? ["Calibration needed", "warn"] : paused ? ["Poor", "warn"] : unusable ? ["View unusable", "warn"] : age === null ? ["Video live", "good"] :
+    live: cameraAtCapacity ? ["Camera limit reached · 4 of 4 active", "warn"] : layoutWarning ? ["Calibration needed", "warn"] : paused ? ["Poor", "warn"] : unusable ? ["View unusable", "warn"] : age === null ? ["Video live", "good"] :
       lastLatency > 500 ? ["Fair", "warn"] : ["Excellent", "good"],
   }[cameraState];
   monitor.dataset.camera = cameraState;
   byId("source-name").textContent = cameraName || "Camera off";
+  byId("camera-connected").hidden = cameraState !== "live";
+  const sourceLabel = {offline: "Camera off", connecting: "Connecting camera", disconnected: "Camera disconnected",
+    live: `${cameraName || "Camera"} · Connected`}[cameraState];
+  byId("source-pill").setAttribute("aria-label", sourceLabel);
   const health = byId("health");
-  if (health.textContent !== state[0]) health.textContent = state[0];
+  const analysis = cameraState !== "live" ? "Analysis off" : state[0] === "Poor" ? "Analysis paused" :
+    state[0] === "Video live" ? "Analysis idle" : ["Excellent", "Fair"].includes(state[0]) ? "Analysis running" : state[0];
+  if (health.textContent !== analysis) health.textContent = analysis;
   health.dataset.tone = state[1];
-  byId("freshness").textContent = stale ? `Analysis stale · ${age.toFixed(1)} s` :
-    age === null ? "Analysis idle" :
-    `${lastLatency === null ? "Delay unavailable" : lastLatency + " ms"} · ${age.toFixed(1)} s ago`;
+  byId("freshness").textContent = stale ? `Result stale · ${age.toFixed(1)} s` :
+    age === null ? "No result" : `Result fresh · ${age.toFixed(1)} s ago`;
+  byId("perf-inference").textContent = age !== null && lastLatency !== null ? `${lastLatency} ms` : "—";
+  byId("perf-request").textContent = age !== null && lastRoundTrip !== null ? `${Math.round(lastRoundTrip)} ms` : "—";
   byId("freshness").dataset.tone = stale ? "warn" : "";
   byId("paused").hidden = !paused && !layoutWarning && !cameraAtCapacity;
   const warning = cameraAtCapacity ? "All four analysis slots are in use. Stop another camera to free a slot." :
@@ -41,7 +48,7 @@ function updateStatus() {
 
 function displayCount(result) {
   if (lastResult && !freshAt) return `Stale · ${((performance.now() - lastResult) / 1000).toFixed(1)} s`;
-  if (result?.state === "lower_bound") return `${result.count}+ vehicles · beyond view`;
+  if (result?.state === "lower_bound") return `Lower bound · At least ${result.count} vehicles`;
   if (result?.reason === "camera_moved") return "Uncertain · recalibrate camera";
   if (result?.reason === "view_unusable") return "Uncertain · camera view unusable";
   if (result?.count == null) return "Uncertain · insufficient evidence";
@@ -93,7 +100,10 @@ function renderLaneLabels() {
     const label = lane.kind === "pedestrian" ? pedestrian?.state === "waiting" && freshAt
       ? "Waiting detected" : "Pedestrian zone" : displayCount(result);
     button.textContent = `${laneLabel(index)} · ${label}`;
+    button.dataset.stale = String(!!lastResult && !freshAt);
     button.dataset.tone = result?.state === "estimate" && freshAt ? "" : "warn";
+    if (result?.state === "lower_bound" && freshAt) button.title = "Queue reaches the calibrated view edge.";
+    else button.removeAttribute("title");
     button.setAttribute("aria-pressed", String(index === inspectedLane && !byId("lane-inspector").hidden));
   });
   for (const [index, button] of laneButtons) {
@@ -147,6 +157,11 @@ function renderInspector() {
   if (byId("lane-inspector").hidden || inspectedLane < 0) return;
   const lane = laneLayouts()[inspectedLane];
   if (!lane) { setDrawer(null); return; }
+  const started = aboveSince.get(lane.id);
+  const dwell = started !== undefined && freshAt ? Math.min(1.5, (performance.now() - started) / 1000) : 0;
+  byId("dwell-status").hidden = !dwell || lane.kind === "pedestrian";
+  byId("dwell-meter").value = dwell;
+  byId("dwell-label").textContent = dwell >= 1.5 ? "Threshold sustained" : `Sustaining ${dwell.toFixed(1)} s / 1.5 s`;
   if (lane.kind === "pedestrian") {
     byId("inspect-title").textContent = laneLabel(inspectedLane);
     byId("inspect-count").textContent = freshAt && latestPedestrians[lane.id]?.state === "waiting" ? "Waiting detected" : "No confirmed call";
@@ -168,7 +183,7 @@ function renderInspector() {
   byId("inspect-reason").textContent = !freshAt ? "Withheld · waiting for fresh analysis." :
     result?.reason === "camera_moved" ? "Withheld · the view shifted. Check the lane marks and save the layout again." :
     result?.reason === "view_unusable" ? "Withheld · camera view is too dark or featureless." :
-    result?.state === "lower_bound" ? "Withheld · the queue extends beyond the calibrated view." :
+    result?.state === "lower_bound" ? "Withheld · queue reaches the calibrated view edge." :
     result?.state !== "estimate" ? "Withheld · evidence is insufficient for a count." :
     group?.incomplete ? "Withheld · another lane in this approach has incomplete evidence." :
     group?.priorityEligible ? "Approach eligible for simulated priority. Check Intersection for phase order." :
@@ -211,7 +226,9 @@ function renderCoverage() {
       !assigned.length && group ? `${name} · Remote camera · ${group.incomplete ? "Incomplete evidence" : "Count available"}` :
       !assigned.length ? `${name} · No camera coverage` :
       `${name} · ${assigned.length} lane${assigned.length === 1 ? "" : "s"} · ${group && !group.incomplete ? "Count available" : "Incomplete evidence"}`;
+    row.dataset.approach = name.toLowerCase();
     row.classList.toggle("uncovered", !assigned.length && !group);
+    row.classList.toggle("overlap", !!group?.overlapping);
     return row;
   }));
 }
@@ -226,7 +243,9 @@ function recordEvidence(state) {
       label: lane.name || lane.id, state: result?.state || "uncertain", count: result?.count ?? null,
       reason: result?.reason ?? null, threshold: lane.threshold, model: state.model ?? null};
   });
-  const frame = {time, camera: cameraKey, rows, preview: image.toDataURL("image/jpeg", .45)};
+  const configuration = {camera: cameraKey, input: cameraKey.startsWith("paired-phone:") ? "https-phone" : "browser-camera",
+    model: state.model ?? null, freshnessMs: freshnessLimit(), lanes: laneLayouts().filter(ready)};
+  const frame = {time, camera: cameraKey, rows, configuration, preview: image.toDataURL("image/jpeg", .45)};
   samples.push(frame);
   if (samples.length > 180) {
     samples.shift();
@@ -246,6 +265,13 @@ function recordEvidence(state) {
   if (!byId("review-settings").hidden && !replayFrame) renderReview();
 }
 
+function recordPolicyEvent(label) {
+  const frame = samples.at(-1);
+  if (!frame) return;
+  events.push({frame, label, at: Date.now()});
+  if (events.length > 180) events.shift();
+}
+
 function renderReview() {
   const slider = byId("review-seek");
   slider.disabled = !samples.length;
@@ -258,7 +284,7 @@ function renderReview() {
     const li = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = `${new Date(event.frame.time).toLocaleTimeString()} · ${event.label}`;
+    button.textContent = `${new Date(event.at ?? event.frame.time).toLocaleTimeString()} · ${event.label}`;
     button.addEventListener("click", () => seekFrame(event.frame));
     li.append(button);
     return li;
@@ -285,9 +311,13 @@ function exportRows(format) {
   };
   const data = format === "csv" ? [fields.join(","), ...rows.map(row => fields.map(field => quote(row[field])).join(","))].join("\r\n")
     : JSON.stringify(rows, null, 2);
+  downloadEvidence(`traffic-session.${format}`, data, format === "csv" ? "text/csv" : "application/json");
+}
+
+function downloadEvidence(filename, data, type) {
   const link = document.createElement("a");
-  link.download = `traffic-session.${format}`;
-  link.href = URL.createObjectURL(new Blob([data], {type: format === "csv" ? "text/csv" : "application/json"}));
+  link.download = filename;
+  link.href = URL.createObjectURL(new Blob([data], {type}));
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
@@ -317,6 +347,21 @@ byId("review").addEventListener("click", () => {
 });
 byId("review-seek").addEventListener("input", event => seekFrame(samples[Number(event.target.value)]));
 byId("review-live").addEventListener("click", () => seekFrame(null));
+byId("export-manifest").addEventListener("click", () => {
+  if (!samples.length) { byId("review-position").textContent = "There are no sampled configurations yet."; return; }
+  const configurations = [];
+  const lastByCamera = new Map();
+  for (const {time, configuration} of samples) {
+    const key = JSON.stringify(configuration);
+    if (lastByCamera.get(configuration.camera) === key) continue;
+    lastByCamera.set(configuration.camera, key);
+    configurations.push({observedAt: new Date(time).toISOString(), ...configuration});
+  }
+  downloadEvidence("traffic-session-manifest.json", JSON.stringify({
+    schemaVersion: 1, exportedAt: new Date().toISOString(), scope: "current tab’s retained evidence",
+    configurations,
+  }, null, 2), "application/json");
+});
 for (const format of ["json", "csv"]) byId("export-" + format).addEventListener("click", () => exportRows(format));
 byId("inspect-threshold").addEventListener("input", event => { byId("inspect-value").value = event.target.value; });
 byId("apply-threshold").addEventListener("click", () => {

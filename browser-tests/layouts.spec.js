@@ -115,3 +115,30 @@ test("source evidence expires while the remote camera preview stays live", async
   await page.getByRole("button", {name: "Preview cycle"}).click();
   await expect(page.locator("#cycle-status")).toContainText("Wait for a fresh result");
 });
+
+test("operator can hold and cancel a simulated automatic walk", async ({page}) => {
+  await page.goto("/live.html");
+  await page.getByRole("button", {name: "Intersection", exact: true}).click();
+  await page.evaluate(() => {
+    const channel = new BroadcastChannel("traffic-live-views-v1");
+    const preview = document.createElement("canvas").toDataURL("image/jpeg");
+    const publish = () => channel.postMessage({id: "walk-source", device: "remote", name: "Remote",
+      timestamp: Date.now(), evidenceUntil: Date.now() + 2500, preview, waiting: true,
+      approaches: [{name: "East", minimum: 12, priorityEligible: true}]});
+    publish();
+    setInterval(publish, 250);
+  });
+  await expect(page.locator("#pedestrian-evidence")).toContainText("Automatic pedestrian call");
+  const build = page.getByRole("button", {name: "Preview cycle"});
+  await build.click();
+  await expect(page.locator("#cycle-list li").first()).toContainText("Walk");
+  const hold = page.getByLabel("Hold walk requests");
+  await hold.check();
+  await build.click();
+  await expect(page.locator("#cycle-list li").first()).toContainText("East");
+  await hold.uncheck();
+  await page.getByRole("button", {name: "Cancel pending call"}).click();
+  await expect(page.locator("#walk-control-status")).toContainText("cancelled");
+  await build.click();
+  await expect(page.locator("#cycle-list li").first()).toContainText("East");
+});

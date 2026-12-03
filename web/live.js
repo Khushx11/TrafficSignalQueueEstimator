@@ -7,7 +7,7 @@ const image = document.createElement("canvas");
 const points = [];
 const redoPoints = [];
 let cameraKey = "", cameraName = "", cameraState = "offline", reconnectTimer;
-let lastResult = 0, lastLatency = null;
+let lastResult = 0, lastLatency = null, lastRoundTrip = null;
 let sourceAspect = 0, layoutWarning = "";
 const aspectMatches = (a, b) => Number.isFinite(a) && Math.abs(a / b - 1) <= .02;
 
@@ -68,6 +68,24 @@ function currentLane() {
 function ready(lane) {
   return !!lane && lane.points.length === 4 && lane.width >= 1 && lane.width <= 15 &&
     lane.depth >= 5 && lane.depth <= 150;
+}
+
+function calibrationProblem(lane) {
+  const corners = lane.points;
+  const turns = corners.map(([x, y], i) => {
+    const [bx, by] = corners[(i + 1) % 4];
+    const [cx, cy] = corners[(i + 2) % 4];
+    return (bx - x) * (cy - by) - (by - y) * (cx - bx);
+  });
+  if (!turns.every(turn => turn > 1e-5) && !turns.every(turn => turn < -1e-5)) {
+    return "Place four distinct corners around the perimeter.";
+  }
+  const area = Math.abs(corners.reduce((sum, [x, y], i) => {
+    const [nx, ny] = corners[(i + 1) % 4];
+    return sum + x * ny - y * nx;
+  }, 0)) / 2;
+  if (area < .001) return "This region covers too little of the image. Check the lane marks.";
+  return "";
 }
 
 function laneLayouts() {
@@ -389,7 +407,7 @@ async function sample() {
     draw();
   }
   if (!stream || request || !sourceAspect || layoutWarning || video.readyState < 2) return;
-  const layouts = laneLayouts().filter(ready).map(({id, points, width, depth, kind}) => ({id, points, width, depth, kind}));
+  const layouts = laneLayouts().filter(lane => ready(lane) && !calibrationProblem(lane)).map(({id, points, width, depth, kind}) => ({id, points, width, depth, kind}));
   if (!layouts.length) return;
   if (video.currentTime === frameTime) return;
   frameTime = video.currentTime;
@@ -412,7 +430,11 @@ async function sample() {
     if (cameraAtCapacity) return;
     if (!response.ok) throw new Error("Camera analysis failed. Check the lane marks and local server.");
     const state = await response.json();
-    if (revision === generation && performance.now() - sentAt <= freshnessLimit()) show(state);
+    const roundTrip = performance.now() - sentAt;
+    if (revision === generation && roundTrip <= freshnessLimit()) {
+      lastRoundTrip = roundTrip;
+      show(state);
+    }
   } catch (error) {
     if (revision === generation) {
       byId("status").textContent = error.name === "AbortError" ? "Camera analysis timed out." : error.message;
@@ -531,7 +553,7 @@ video.addEventListener("resize", () => {
 });
 function setDrawer(id) {
   byId("lane-menu").hidden = true;
-  for (const [button, panel] of [["calibrate", "setup"], ["display", "view-settings"], ["source", "camera-settings"], ["phases", "phase-settings"], ["pair", "pair-settings"], ["settings", "monitor-settings"], ["review", "review-settings"]]) {
+  for (const [button, panel] of [["freshness", "performance-settings"], ["calibrate", "setup"], ["display", "view-settings"], ["source", "camera-settings"], ["phases", "phase-settings"], ["pair", "pair-settings"], ["settings", "monitor-settings"], ["review", "review-settings"]]) {
     byId(panel).hidden = id !== panel;
     byId(button).setAttribute("aria-expanded", String(id === panel));
   }
@@ -550,13 +572,14 @@ function placePoint(u, v) {
   if (points.length === 4 && document.activeElement === overlay) byId("width").focus();
 }
 
+byId("freshness").addEventListener("click", () => setDrawer(byId("performance-settings").hidden ? "performance-settings" : null));
 byId("welcome-start").addEventListener("click", () => byId("start").click());
 byId("phases").addEventListener("click", () => setDrawer(byId("phase-settings").hidden ? "phase-settings" : null));
 for (const id of ["walk-call", "walk-length"]) byId(id).addEventListener("input", clearCycle);
 byId("build-cycle").addEventListener("click", () => {
   clearCycle();
   const status = byId("cycle-status");
-  const requested = byId("walk-call").checked || waitingAcrossViews();
+  const requested = walkRequested();
   const approaches = approachesAcrossViews();
   const metres = byId("walk-length").valueAsNumber;
   if (requested && !(metres >= 1 && metres <= 100)) {
@@ -601,6 +624,10 @@ byId("done").addEventListener("click", () => {
   if (!laneLayouts().every(ready) || !stream || !sourceAspect) {
     byId("layout-feedback").textContent = "Mark four points and enter dimensions for every lane before saving.";
     return;
+  }
+  for (const [index, lane] of laneLayouts().entries()) {
+    const problem = calibrationProblem(lane);
+    if (problem) { byId("layout-feedback").textContent = laneLabel(index) + " · " + problem; return; }
   }
   try { saveLayout(); }
   catch { byId("layout-feedback").textContent = "Browser storage is unavailable."; return; }

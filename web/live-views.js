@@ -52,7 +52,20 @@ function approachesAcrossViews() {
   return [...groups.values()];
 }
 
+let suppressAutomaticWalk = false;
+let previousAutomaticWalk = false;
+
 function renderPedestrians() {
+  const automatic = waitingAcrossViews();
+  if (!automatic) suppressAutomaticWalk = false;
+  if (automatic !== previousAutomaticWalk) {
+    previousAutomaticWalk = automatic;
+    recordPolicyEvent(automatic ? "Simulator · pedestrian waiting detected" : "Simulator · automatic pedestrian evidence expired or cleared");
+  }
+  byId("cancel-walk").disabled = !byId("walk-call").checked && (!automatic || suppressAutomaticWalk);
+  byId("walk-control-status").textContent = byId("hold-walk").checked ? "Walk requests held in this preview." :
+    suppressAutomaticWalk ? "Pending automatic call cancelled until this waiting evidence clears." :
+    automatic ? "Triggered by a sustained person track inside a waiting zone." : "";
   byId("pedestrian-evidence").textContent = waitingAcrossViews() ? "Automatic pedestrian call · waiting track detected." :
     Object.values(latestPedestrians).some(item => item.state === "unsupported") ? "This checkpoint has no person class." :
     Object.keys(latestPedestrians).length ? "No confirmed pedestrian call." : "Add a pedestrian waiting zone in calibration.";
@@ -69,7 +82,10 @@ function renderPriorityRecommendation(groups = approachesAcrossViews()) {
     reasons.includes("view_unusable") ? "Withheld · camera view is too dark or featureless." :
     lastResult && !localFresh() ? "Withheld · analysis result expired." :
     "Simulation only · no priority recommendation.";
-  if (byId("priority").textContent !== message) byId("priority").textContent = message;
+  if (byId("priority").textContent !== message) {
+    byId("priority").textContent = message;
+    recordPolicyEvent(message);
+  }
 }
 
 function renderCameraViews() {
@@ -88,7 +104,7 @@ function renderCameraViews() {
     photo.alt = "Remote camera view";
     const caption = document.createElement("figcaption");
     const names = peer.approaches.map(group => group.name).join(", ");
-    caption.textContent = peer.name + (names ? " · " + names : "");
+    caption.textContent = peer.name + " · Preview · 1 s" + (names ? " · " + names : "");
     figure.append(photo, caption);
     root.append(figure);
   }
@@ -236,7 +252,7 @@ function renderWall() {
       tile.media.src = view.preview;
       tile.frame = view.preview;
     }
-    tile.label.textContent = `${view.name || "Camera"} · ${view.local ? "Local feed" : "Remote preview"}`;
+    tile.label.textContent = `${view.name || "Camera"} · ${view.local ? "Local feed" : "Preview · 1 s"}`;
     tile.figure.classList.toggle("primary-feed", view.id === pinnedView);
     tile.pin.hidden = !pinned;
     tile.pin.textContent = view.id === pinnedView ? "Primary" : "Make primary";
@@ -261,4 +277,21 @@ byId("close-layouts").addEventListener("click", () => setWall(false));
 wall.addEventListener("change", renderWall);
 document.addEventListener("keydown", event => {
   if (!wall.hidden && event.key === "Escape") setWall(false);
+});
+
+function walkRequested() {
+  return !byId("hold-walk").checked &&
+    (byId("walk-call").checked || (waitingAcrossViews() && !suppressAutomaticWalk));
+}
+
+byId("cancel-walk").addEventListener("click", () => {
+  byId("walk-call").checked = false;
+  suppressAutomaticWalk = waitingAcrossViews();
+  clearCycle();
+  recordPolicyEvent("Simulator · operator cancelled the pending walk request");
+  renderPedestrians();
+});
+for (const id of ["walk-call", "hold-walk"]) byId(id).addEventListener("input", () => {
+  clearCycle();
+  renderPedestrians();
 });

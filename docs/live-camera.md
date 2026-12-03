@@ -156,3 +156,29 @@ plays the current tab's local video and shows previews from the other
 tabs at approximately one frame per second. Changing layout does not
 change the active sources or reset tracker state. Tile changes animate
 when reduced motion is off.
+
+### Demo, status and exports
+
+Choose **Try demo feed** with the camera off to play the bundled
+synthetic recording and inspect its precomputed queue evidence.
+The demo does not request camera access or run inference.
+
+Camera connection, analysis activity and result freshness have
+separate labels. Tap freshness to open **Performance**. It shows
+server analysis and local frame request time where available.
+Neither value measures phone capture-to-overlay latency. Remote
+tiles are labelled **Preview · 1 s**. A stale lane label is
+desaturated and its queue tail is cleared.
+
+Use **Session manifest** in Review to export the calibration,
+thresholds, input type, checkpoint and freshness limit associated
+with the current tab's retained samples. The exported timestamp
+and configuration observation times accompany the JSON. It contains
+configuration and evidence metadata without video frames.
+
+The Intersection drawer maps covered, uncovered and overlapping
+approaches. It also lets the operator request a simulated walk
+manually, hold walk requests or cancel the pending call. The
+automatic-call explanation describes the trigger. Review records
+priority changes and pedestrian events when a sampled frame is
+available.

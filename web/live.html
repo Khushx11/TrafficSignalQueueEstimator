@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Traffic Signal Queue Estimator · Live Monitor</title>
-<link rel="stylesheet" href="live.css?v=phone-actions">
+<link rel="stylesheet" href="live.css?v=status-demo">
 <script src="priority.js" defer></script>
 <script src="live.js" defer></script>
-<script src="live-evidence.js?v=phone-actions" defer></script>
+<script src="live-evidence.js?v=status-demo" defer></script>
 <script src="live-pair.js" defer></script>
 <script src="live-views.js" defer></script>
+<script src="live-demo.js" defer></script>
 </head>
 <body>
 <main id="monitor" class="stage">
@@ -20,9 +21,9 @@
   <p class="project-mark">Traffic Signal Queue Estimator</p>
   <p class="creator-mark">Project by Khush Maru</p>
   <header class="status-row" aria-label="Monitor status">
-    <button id="source-pill" class="panel" type="button"><span class="status-dot"></span><span id="source-name">Camera off</span></button>
+    <button id="source-pill" class="panel" type="button"><span class="status-dot"></span><span id="source-name">Camera off</span><span id="camera-connected" hidden>Connected</span></button>
     <span id="health" class="panel" role="status">Offline</span>
-    <span id="freshness" class="panel">Analysis idle</span>
+    <button id="freshness" class="panel" type="button" aria-controls="performance-settings" aria-expanded="false" title="Performance">No result</button>
   </header>
   <p id="paused" class="panel" role="alert" hidden>Video live · Analysis paused</p>
   <p id="status" class="sr-only" role="status">Camera off</p>
@@ -31,6 +32,7 @@
     <h2>Start the live feed</h2>
     <p>Use a fixed camera view to mark a lane and monitor its queue.</p>
     <button id="welcome-start" class="primary" type="button">Start camera</button>
+    <button id="try-demo" type="button">Try demo feed</button>
   </section>
   <section id="queue-panel" class="queue panel" aria-label="Queue and priority">
     <span class="label" id="queue-label">Lane queue</span>
@@ -59,7 +61,7 @@
   </nav>
   <section id="pair-settings" class="drawer panel" hidden>
     <h2>Phone camera</h2>
-    <p>Scan the QR code on Android or iPhone, or open the pairing link and enter the six-digit code.</p>
+    <p>Scan the QR code on Android or iPhone, or open the pairing link and enter the six-digit code. The phone sends video to this computer over private HTTPS.</p>
     <div class="row"><button id="pair-start" type="button">Create pairing code</button><button id="pair-stop" type="button" hidden>Disconnect</button></div>
     <p id="pair-status" role="status"></p>
     <div id="pair-invite" hidden><img id="pair-qr" alt="Phone camera pairing QR code"><strong id="pair-code"></strong><a id="pair-url" target="_blank" rel="noopener noreferrer">Manual pairing link</a></div>
@@ -68,11 +70,28 @@
       <button id="continuity-setup" type="button">Continuity Camera setup</button>
     </div>
   </section>
+  <section id="performance-settings" class="drawer panel" hidden>
+    <h2>Performance</h2>
+    <dl class="performance-list">
+      <dt>Server analysis</dt><dd id="perf-inference">—</dd>
+      <dt>Local frame request</dt><dd id="perf-request">—</dd>
+      <dt>Camera-to-overlay latency</dt><dd>Not measured</dd>
+      <dt>Capture, upload, render and dropped frames</dt><dd>Not measured separately</dd>
+    </dl>
+    <p>The server timing includes detection, tracking and queue estimation.</p>
+  </section>
   <section id="monitor-settings" class="drawer panel" hidden>
     <h2>Monitor settings</h2>
     <label>Freshness limit (seconds) <input id="fresh-limit" type="number" min="1" max="10" value="2.5" step=".5"></label>
     <p id="model-version">Model checkpoint appears after analysis.</p>
     <p>Distance units · metres</p>
+    <details><summary>This build</summary>
+      <ul><li>iPhone and Android connectivity verified individually.</li>
+      <li>Layouts browser-tested. Four physical cameras remain untested.</li>
+      <li>Remote previews update about once per second.</li>
+      <li>Field queue and pedestrian-call accuracy remain unmeasured.</li>
+      <li>Signal recommendations are simulated.</li></ul>
+    </details>
     <a href="/">Recording workspace</a>
   </section>
   <div id="lane-menu" class="panel" hidden aria-label="Lane actions">
@@ -90,12 +109,13 @@
     <button id="apply-threshold" type="button">Apply threshold</button>
     <h3>Last 60 seconds</h3><canvas id="sparkline" width="300" height="64" aria-label="Recent lane queue trend"></canvas>
     <p id="inspect-reason"></p>
+    <label id="dwell-status" hidden><progress id="dwell-meter" max="1.5" value="0"></progress><span id="dwell-label"></span></label>
   </section>
   <section id="review-settings" class="drawer panel" hidden>
     <h2>Session review</h2>
     <label>Evidence replay <input id="review-seek" type="range" min="0" max="0" value="0" disabled></label>
     <p id="review-position">Waiting for results.</p>
-    <div class="row"><button id="review-live" type="button">Return live</button><button id="export-json" type="button">Export JSON</button><button id="export-csv" type="button">Export CSV</button></div>
+    <div class="row"><button id="review-live" type="button">Return live</button><button id="export-json" type="button">Export JSON</button><button id="export-csv" type="button">Export CSV</button><button id="export-manifest" type="button">Session manifest</button></div>
     <ol id="review-events" aria-label="Queue events"></ol>
   </section>
   <section id="camera-settings" class="drawer panel" aria-labelledby="source-title" hidden>
@@ -139,11 +159,15 @@
   </section>
   <section id="phase-settings" class="drawer panel" aria-labelledby="phase-title" hidden>
     <h2 id="phase-title">Intersection simulation</h2>
+    <p class="simulation-label">Simulated recommendation · No live controller connection</p>
     <section id="camera-views" aria-label="Concurrent camera views"></section>
     <p id="pedestrian-evidence">Add a pedestrian waiting zone in calibration.</p>
     <ul id="coverage-list" aria-label="Approach coverage"></ul>
     <p id="approach-counts">Waiting for fresh queue evidence.</p>
-    <label><input id="walk-call" type="checkbox"> Pedestrian crossing request</label>
+    <label><input id="walk-call" type="checkbox"> Request walk manually</label>
+    <label><input id="hold-walk" type="checkbox"> Hold walk requests</label>
+    <button id="cancel-walk" type="button">Cancel pending call</button>
+    <p id="walk-control-status" role="status"></p>
     <label>Crossing length (m) <input id="walk-length" type="number" min="1" max="100" value="14"></label>
     <button id="build-cycle" type="button">Preview cycle</button>
     <p id="cycle-status" role="status"></p>
@@ -174,6 +198,13 @@
       <button id="close-layouts" type="button">Back to monitor</button>
     </header>
     <div id="wall-feeds" data-layout="single" aria-label="Camera feeds"></div>
+  </section>
+  <section id="demo-feed" class="demo-feed" aria-labelledby="demo-title" hidden>
+    <header><div><h2 id="demo-title">Demo feed</h2><p>Synthetic video · Precomputed evidence</p></div>
+      <button id="close-demo" type="button">Back to monitor</button>
+    </header>
+    <video id="demo-video" controls playsinline muted loop preload="metadata"></video>
+    <footer class="demo-readout"><strong id="demo-count">Loading demo…</strong><p id="demo-phase"></p><p id="demo-priority"></p></footer>
   </section>
   <p id="view-error" class="panel" role="alert" hidden></p>
 </main>

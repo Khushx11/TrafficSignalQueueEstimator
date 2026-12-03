@@ -355,3 +355,30 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
   #view-wall:not([hidden]) { animation: camera-wall-in 180ms ease-out; }
   @keyframes camera-wall-in { from { opacity: 0; } }
 }
+
+#freshness { pointer-events: auto; }
+#lane-labels button[data-stale="true"] { filter: saturate(.15); border-color: #75828e; }
+.performance-list { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; }
+.performance-list dd { margin: 0; text-align: right; color: #cbd9e7; }
+.simulation-label { background: #1c2c3d; color: #dceafa; border-radius: 8px; padding: .5rem .7rem; }
+.demo-feed { z-index: 15; position: absolute; inset: 0; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; background: #101922; }
+.demo-feed header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.demo-feed video { position: static; object-fit: contain; background: #080e14; border-radius: 12px; min-height: 0; }
+.demo-readout { background: #1c2c3d; border-radius: 10px; padding: 12px; }
+.demo-readout p, .demo-feed header p { color: #cbd9e7; }
+#camera-connected { font-size: .72rem; color: #affece; }
+#dwell-status { display: flex; align-items: center; gap: .5rem; font-size: .8rem; }
+#dwell-meter { width: 64px; accent-color: #84baff; }
+#coverage-list {
+  display: grid;
+  grid-template: "north north" auto "west east" auto "south south" auto / minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  padding: 0;
+}
+#coverage-list li { list-style: none; padding: 7px; border: 1px solid #6686a6; background: #1c354e; border-radius: 8px; text-align: center; }
+#coverage-list [data-approach="north"] { grid-area: north; }
+#coverage-list [data-approach="east"] { grid-area: east; }
+#coverage-list [data-approach="south"] { grid-area: south; }
+#coverage-list [data-approach="west"] { grid-area: west; }
+#coverage-list .uncovered { border-style: dashed; border-color: #657482; background: #17232d; }
+#coverage-list .overlap { border-color: #d1a454; background: #3c3020; }
