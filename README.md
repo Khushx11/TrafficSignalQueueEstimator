@@ -37,8 +37,9 @@ export session evidence. Changing the camera frame's aspect ratio
 withholds estimates until the lane layout is saved for that view.
 [Live setup and phone pairing](docs/live-camera.md).
 
-Open additional monitor tabs for simultaneous camera views. Their
-previews and independently configured approaches are available under
+Open additional monitor tabs for simultaneous camera views. **Layouts**
+offers Grid, Sidebar, Filmstrip and Spotlight for up to four feeds.
+Independently configured approaches are available under
 **Intersection**. Calibrate a **Pedestrian waiting zone** to surface a
 waiting-track call in the simulator. A [Peachtree demand-calibrated
 benchmark](results/peachtree-policy-benchmark.json) compares four policies

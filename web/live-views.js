@@ -35,6 +35,7 @@ function renderPedestrians() {
 }
 
 function renderCameraViews() {
+  renderWall();
   const root = byId("camera-views");
   const groups = approachesAcrossViews();
   if (groups.some(group => group.overlapping) && byId("priority").textContent.startsWith("Simulation only · recommend")) {
@@ -89,3 +90,117 @@ setInterval(() => {
     approaches: localFresh() ? liveApproaches : [], waiting: waitingHere()});
 }, 1000);
 window.addEventListener("pagehide", () => sharedViews?.postMessage({id: cameraClient, closed: true}));
+
+const wall = byId("view-wall");
+const wallFeeds = byId("wall-feeds");
+const wallTiles = new Map();
+const spotlightPicker = document.createElement("div");
+spotlightPicker.className = "wall-spotlight";
+spotlightPicker.setAttribute("aria-label", "Choose spotlight camera");
+wall.querySelector(".wall-toolbar").append(spotlightPicker);
+let pinnedView = null;
+
+function setWall(open) {
+  wall.hidden = !open;
+  for (const child of monitor.children) if (child !== wall) child.inert = open;
+  byId("open-layouts").setAttribute("aria-expanded", String(open));
+  if (open) {
+    renderWall();
+    byId("close-layouts").focus();
+  } else {
+    const local = wallTiles.get(cameraClient);
+    if (local) local.media.srcObject = null;
+    byId("open-layouts").focus();
+  }
+}
+
+function renderWall() {
+  if (wall.hidden) return;
+  const views = [];
+  if (stream) views.push({id: cameraClient, name: cameraName, local: true});
+  for (const peer of peers.values()) {
+    if (Date.now() - peer.timestamp <= 2500 && peer.device !== cameraKey) views.push(peer);
+  }
+  const limit = views.slice(0, 4);
+  if (!limit.some(view => view.id === pinnedView)) pinnedView = limit[0]?.id;
+  const layout = wall.querySelector("input[name='wall-layout']:checked").value;
+  const visible = layout === "spotlight" ? limit.filter(view => view.id === pinnedView) :
+    layout === "grid" ? limit : [...limit].sort((a, b) => Number(b.id === pinnedView) - Number(a.id === pinnedView));
+  wallFeeds.dataset.layout = layout;
+  wallFeeds.dataset.count = String(visible.length);
+  wallFeeds.style.setProperty("--wall-columns", visible.length > 1 ? 2 : 1);
+  wallFeeds.style.setProperty("--wall-rows", visible.length > 2 ? 2 : 1);
+  wallFeeds.style.setProperty("--wall-previews", Math.max(1, visible.length - 1));
+  const count = `${limit.length} active camera${limit.length === 1 ? "" : "s"}`;
+  if (byId("wall-count").textContent !== count) byId("wall-count").textContent = count;
+
+  const existingChoices = [...spotlightPicker.children].map(button => button.dataset.id);
+  const choiceIds = layout === "spotlight" ? limit.map(view => view.id) : [];
+  if (existingChoices.join(",") !== choiceIds.join(",")) {
+    spotlightPicker.replaceChildren(...(layout === "spotlight" ? limit.map(view => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.id = view.id;
+      button.addEventListener("click", () => { pinnedView = view.id; renderWall(); });
+      return button;
+    }) : []));
+  }
+  for (const button of spotlightPicker.children) {
+    const view = limit.find(item => item.id === button.dataset.id);
+    button.textContent = view.name || "Camera";
+    button.setAttribute("aria-pressed", String(view.id === pinnedView));
+  }
+
+  for (const [id, tile] of wallTiles) {
+    if (visible.some(view => view.id === id)) continue;
+    if (tile.media.tagName === "VIDEO") tile.media.srcObject = null;
+    tile.figure.remove();
+    wallTiles.delete(id);
+  }
+  wallFeeds.querySelector(".wall-empty")?.remove();
+  if (!visible.length) {
+    const empty = document.createElement("p");
+    empty.className = "wall-empty";
+    empty.textContent = "Start a camera in this monitor or another monitor tab.";
+    wallFeeds.append(empty);
+  }
+  visible.forEach((view, index) => {
+    let tile = wallTiles.get(view.id);
+    if (!tile) {
+      const figure = document.createElement("figure");
+      figure.className = "wall-feed";
+      const media = document.createElement(view.local ? "video" : "img");
+      if (view.local) {
+        media.autoplay = media.muted = media.playsInline = true;
+      } else media.alt = "Camera preview";
+      const caption = document.createElement("figcaption");
+      const label = document.createElement("span");
+      const pin = document.createElement("button");
+      pin.type = "button";
+      pin.addEventListener("click", () => { pinnedView = view.id; renderWall(); });
+      caption.append(label, pin);
+      figure.append(media, caption);
+      tile = {figure, media, label, pin, frame: null};
+      wallTiles.set(view.id, tile);
+    }
+    if (view.local) {
+      if (tile.media.srcObject !== stream) tile.media.srcObject = stream;
+    } else if (tile.frame !== view.preview) {
+      tile.media.src = view.preview;
+      tile.frame = view.preview;
+    }
+    tile.label.textContent = `${view.name || "Camera"} · ${view.local ? "Local feed" : "Remote preview"}`;
+    tile.figure.classList.toggle("primary-feed", view.id === pinnedView);
+    tile.pin.hidden = layout === "grid" || layout === "spotlight";
+    tile.pin.textContent = view.id === pinnedView ? "Primary" : "Make primary";
+    tile.pin.setAttribute("aria-pressed", String(view.id === pinnedView));
+    if (wallFeeds.children[index] !== tile.figure) wallFeeds.insertBefore(tile.figure, wallFeeds.children[index] || null);
+  });
+}
+
+byId("open-layouts").addEventListener("click", () => setWall(true));
+byId("close-layouts").addEventListener("click", () => setWall(false));
+wall.addEventListener("change", renderWall);
+document.addEventListener("keydown", event => {
+  if (!wall.hidden && event.key === "Escape") setWall(false);
+});

@@ -335,6 +335,7 @@ video.addEventListener("click", () => {
   }
 });
 document.addEventListener("keydown", event => {
+  if (!byId("view-wall").hidden) return;
   if (event.key === "Escape") {
     setDrawer(null);
     collapseChrome(false);

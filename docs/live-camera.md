@@ -137,3 +137,18 @@ submitted a recorded U.S. DOT image repeatedly to two independent
 camera clients. Both moved from no call to waiting. The repeated
 image tests the stationary-track path. It does not score detection
 or waiting-call accuracy on continuous labelled footage.
+
+### Camera layout switcher
+
+Choose **Layouts** on the monitor to see the active feeds together.
+
+- **Grid** gives each camera the same tile size, with a 2 × 2 grid for four.
+- **Sidebar** puts the pinned feed beside the other previews.
+- **Filmstrip** puts the pinned feed above the other previews.
+- **Spotlight** shows one chosen camera with a picker to switch feeds.
+
+Use **Make primary** from Sidebar or Filmstrip. Choose **Back to monitor**
+or press Escape to return to calibration and track overlays. The wall
+plays the current tab's local video and shows previews from the other
+tabs at approximately one frame per second. Changing layout does not
+change the active sources or reset tracker state.

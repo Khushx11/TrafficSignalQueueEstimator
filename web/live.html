@@ -53,6 +53,7 @@
   <button id="restore" type="button" hidden>Restore controls</button>
   <button id="expand-controls" type="button" hidden>Controls</button>
   <nav class="dock" aria-label="Analysis">
+    <button id="open-layouts" type="button" aria-controls="view-wall" aria-expanded="false">Layouts</button>
     <button id="phases" type="button" aria-expanded="false" aria-controls="phase-settings">Intersection</button>
     <button id="review" type="button" aria-expanded="false" aria-controls="review-settings">Review</button>
   </nav>
@@ -156,6 +157,20 @@
     <button id="restore-lane-labels" type="button">Restore hidden lane labels</button>
     <label><input id="show-labels" type="checkbox" checked> Lane labels</label>
     <label><input id="show-queue" type="checkbox" checked> Queue and priority</label>
+  </section>
+  <section id="view-wall" aria-labelledby="wall-title" hidden>
+    <header class="wall-toolbar">
+      <div><h2 id="wall-title">Camera layouts</h2><p id="wall-count" role="status"></p></div>
+      <fieldset class="wall-options" aria-label="Camera layout">
+        <legend class="sr-only">Camera layout</legend>
+        <label><input name="wall-layout" type="radio" value="grid" checked> Grid</label>
+        <label><input name="wall-layout" type="radio" value="sidebar"> Sidebar</label>
+        <label><input name="wall-layout" type="radio" value="filmstrip"> Filmstrip</label>
+        <label><input name="wall-layout" type="radio" value="spotlight"> Spotlight</label>
+      </fieldset>
+      <button id="close-layouts" type="button">Back to monitor</button>
+    </header>
+    <div id="wall-feeds" data-layout="grid" aria-label="Camera feeds"></div>
   </section>
   <p id="view-error" class="panel" role="alert" hidden></p>
 </main>
