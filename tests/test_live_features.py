@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from live_camera import LiveCameraPool, WaitingPedestrians
+from live_camera import CameraCapacityError, CameraReleasedError, LiveCameraPool, WaitingPedestrians
 
 
 class LiveFeaturesTest(unittest.TestCase):
@@ -15,8 +15,18 @@ class LiveFeaturesTest(unittest.TestCase):
         self.assertIsNot(first, second)
         self.assertIs(first, pool.get("camera-one"))
         self.assertIs(second, pool.get("camera-two"))
-        with self.assertRaises(RuntimeError):
+        with self.assertRaises(CameraCapacityError):
             pool.get("camera-three")
+
+    def test_stopped_client_frees_slot_and_late_frame_cannot_reclaim_it(self):
+        pool = LiveCameraPool(Path("detector.pt"), capacity=1)
+        pool.get("camera-one")
+        pool.release("camera-one")
+        with self.assertRaises(CameraReleasedError):
+            pool.get("camera-one")
+        second = pool.get("camera-two")
+        pool.release("camera-one")
+        self.assertIs(second, pool.get("camera-two"))
 
     def test_waiting_requires_continuous_stationary_track(self):
         waiting = WaitingPedestrians()

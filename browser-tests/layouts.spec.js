@@ -78,3 +78,16 @@ test("Auto reflows as cameras connect and disconnect", async ({page}) => {
   expect(first.x).toBe(second.x);
   expect(second.y).toBeGreaterThan(first.y);
 });
+
+
+test("remote recommendation expires without another local inference result", async ({page}) => {
+  await page.goto("/live.html");
+  await page.evaluate(() => {
+    const channel = new BroadcastChannel("traffic-live-views-v1");
+    channel.postMessage({id: "east-feed", device: "remote", name: "Remote", timestamp: Date.now(),
+      preview: document.createElement("canvas").toDataURL("image/jpeg"),
+      approaches: [{name: "East", minimum: 12, priorityEligible: true}]});
+  });
+  await expect(page.locator("#priority")).toContainText("recommend East");
+  await expect(page.locator("#priority")).not.toContainText("recommend East");
+});

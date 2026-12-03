@@ -31,6 +31,7 @@ function syncSourceGeometry() {
 let latestStates = {};
 let latestPedestrians = {};
 const cameraClient = crypto.randomUUID();
+let inferenceClient, cameraAtCapacity = false;
 const freshnessLimit = () => Math.max(1, Math.min(10, byId("fresh-limit").valueAsNumber || 2.5)) * 1000;
 const layoutKey = () => `traffic-monitor-layout-v1:${cameraKey}`;
 
@@ -281,6 +282,13 @@ function drawLane(ctx, points, {w, h, x, y}, index) {
 }
 
 function stop() {
+  const stoppedClient = inferenceClient;
+  inferenceClient = undefined;
+  cameraAtCapacity = false;
+  if (stoppedClient) fetch("/live-stop", {method: "POST", keepalive: true,
+    headers: {"X-Camera-Client": stoppedClient}}).catch(() => {});
+  if (typeof publishCameraStopped === "function") publishCameraStopped();
+
   sourceAspect = 0;
   layoutWarning = "";
   if (typeof stopPairedCamera === "function") stopPairedCamera();
@@ -354,15 +362,7 @@ function show(state) {
   byId("approach-counts").textContent = liveApproaches.map(group =>
     `${group.name} · ${group.incomplete ? group.minimum ? group.minimum + "+" : "unknown" : group.minimum}`
   ).join(" / ");
-  const candidate = approachesAcrossViews().filter(group => group.priorityEligible)
-    .sort((a, b) => b.minimum - a.minimum)[0];
-  byId("priority").textContent = candidate
-    ? `Simulation only · recommend ${candidate.name} next.`
-    : counts.some(result => result.reason === "camera_moved")
-      ? "Withheld · camera shifted. Check and save the lane layout."
-      : counts.some(result => result.reason === "view_unusable")
-      ? "Withheld · camera view is too dark or featureless."
-      : "Simulation only · no priority recommendation.";
+  renderPriorityRecommendation();
   renderCoverage();
   recordEvidence(state);
   renderInspector();
@@ -405,7 +405,11 @@ async function sample() {
     if (revision !== generation || !body) return;
     const sentAt = performance.now();
     const response = await fetch("/live-frame", {method: "POST", body, signal: request.signal,
-      headers: {"X-Live-Layout": encodeURIComponent(JSON.stringify({camera: cameraClient, session, lanes: layouts}))}});
+      headers: {"X-Live-Layout": encodeURIComponent(JSON.stringify({camera: inferenceClient, session, lanes: layouts}))}});
+    if (revision !== generation) return;
+    cameraAtCapacity = response.status === 429;
+    updateStatus();
+    if (cameraAtCapacity) return;
     if (!response.ok) throw new Error("Camera analysis failed. Check the lane marks and local server.");
     const state = await response.json();
     if (revision === generation && performance.now() - sentAt <= freshnessLimit()) show(state);
@@ -439,6 +443,7 @@ async function refreshCameras(preferred = cameraDevice.value) {
 }
 
 function attachCamera(input, key, name, reconnect) {
+  inferenceClient = crypto.randomUUID();
   stream = input;
   session = crypto.randomUUID();
   video.srcObject = stream;

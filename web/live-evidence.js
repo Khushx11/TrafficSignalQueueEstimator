@@ -18,7 +18,7 @@ function updateStatus() {
     offline: ["Offline", ""],
     connecting: ["Connecting", "warn"],
     disconnected: ["Reconnecting", "bad"],
-    live: layoutWarning ? ["Calibration needed", "warn"] : paused ? ["Poor", "warn"] : unusable ? ["View unusable", "warn"] : age === null ? ["Video live", "good"] :
+    live: cameraAtCapacity ? ["Camera limit reached", "warn"] : layoutWarning ? ["Calibration needed", "warn"] : paused ? ["Poor", "warn"] : unusable ? ["View unusable", "warn"] : age === null ? ["Video live", "good"] :
       lastLatency > 500 ? ["Fair", "warn"] : ["Excellent", "good"],
   }[cameraState];
   monitor.dataset.camera = cameraState;
@@ -30,8 +30,9 @@ function updateStatus() {
     age === null ? "Analysis idle" :
     `${lastLatency === null ? "Delay unavailable" : lastLatency + " ms"} · ${age.toFixed(1)} s ago`;
   byId("freshness").dataset.tone = stale ? "warn" : "";
-  byId("paused").hidden = !paused && !layoutWarning;
-  const warning = layoutWarning || "Video live · Analysis paused";
+  byId("paused").hidden = !paused && !layoutWarning && !cameraAtCapacity;
+  const warning = cameraAtCapacity ? "All four analysis slots are in use. Stop another camera to free a slot." :
+    layoutWarning || "Video live · Analysis paused";
   if (byId("paused").textContent !== warning) byId("paused").textContent = warning;
   byId("monitor-toggle").textContent = stream ? "Stop monitoring" : "Start monitoring";
   byId("monitor-toggle").dataset.active = String(!!stream);

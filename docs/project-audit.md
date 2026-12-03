@@ -53,3 +53,12 @@ reproduced their checked-in JSON byte for byte. The working copy also
 contains a separate replay redesign draft. Its sample-loading test
 failed while the same test passed in the isolated feature-branch
 snapshot.
+
+## Multi-camera follow-up
+
+Priority now recomputes when remote evidence arrives, disconnects or
+expires. The monitor releases an inference slot when its camera stops
+or the tab closes. A disconnected tab that cannot reach the server is
+still reclaimed by the idle timeout. Late frames from a released client
+are rejected during that window. At capacity the monitor shows a
+four-slot warning and retries as new frames arrive.

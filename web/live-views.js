@@ -34,15 +34,25 @@ function renderPedestrians() {
     Object.keys(latestPedestrians).length ? "No confirmed pedestrian call." : "Add a pedestrian waiting zone in calibration.";
 }
 
+function renderPriorityRecommendation(groups = approachesAcrossViews()) {
+  const candidate = groups.filter(group => group.priorityEligible)
+    .sort((a, b) => b.minimum - a.minimum)[0];
+  const reasons = localFresh() ? Object.values(latestStates).map(result => result.reason) : [];
+  const message = candidate ? `Simulation only · recommend ${candidate.name} next.` :
+    groups.some(group => group.overlapping) ? "Withheld · overlapping approach assignments." :
+    layoutWarning ? "Withheld · " + layoutWarning :
+    reasons.includes("camera_moved") ? "Withheld · camera shifted. Check and save the lane layout." :
+    reasons.includes("view_unusable") ? "Withheld · camera view is too dark or featureless." :
+    lastResult && !localFresh() ? "Withheld · analysis result expired." :
+    "Simulation only · no priority recommendation.";
+  if (byId("priority").textContent !== message) byId("priority").textContent = message;
+}
+
 function renderCameraViews() {
   renderWall();
   const root = byId("camera-views");
   const groups = approachesAcrossViews();
-  if (groups.some(group => group.overlapping) && byId("priority").textContent.startsWith("Simulation only · recommend")) {
-    const recommendation = groups.filter(group => group.priorityEligible).sort((a, b) => b.minimum - a.minimum)[0];
-    byId("priority").textContent = recommendation ? `Simulation only · recommend ${recommendation.name} next.` :
-      "Withheld · overlapping approach assignments.";
-  }
+  renderPriorityRecommendation(groups);
   if (byId("phase-settings").hidden) return;
   renderCoverage();
   const overlap = groups.filter(group => group.overlapping).map(group => group.name);
@@ -63,9 +73,9 @@ function renderCameraViews() {
     warning.textContent = "Priority withheld for overlapping camera assignments: " + overlap.join(", ");
     root.append(warning);
   }
-  if (peers.size) byId("approach-counts").textContent = groups.map(group =>
+  byId("approach-counts").textContent = groups.map(group =>
     `${group.name} · ${group.incomplete ? group.minimum ? group.minimum + "+" : "unknown" : group.minimum}`
-  ).join(" / ");
+  ).join(" / ") || "Waiting for fresh queue evidence.";
 }
 
 sharedViews?.addEventListener("message", ({data}) => {
@@ -89,7 +99,9 @@ setInterval(() => {
     preview: preview.toDataURL("image/jpeg", .55),
     approaches: localFresh() ? liveApproaches : [], waiting: waitingHere()});
 }, 1000);
-window.addEventListener("pagehide", () => sharedViews?.postMessage({id: cameraClient, closed: true}));
+function publishCameraStopped() {
+  sharedViews?.postMessage({id: cameraClient, closed: true});
+}
 
 const wall = byId("view-wall");
 const wallFeeds = byId("wall-feeds");

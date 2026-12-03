@@ -104,6 +104,9 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
     }, tracks: []},
   }));
   await expect(page.locator("#priority")).toContainText("camera shifted");
+  await page.route("**/live-frame", route => route.fulfill({status: 429}));
+  await expect(page.locator("#health")).toHaveText("Camera limit reached");
+  await expect(page.locator("#paused")).toContainText("All four analysis slots");
   await page.route("**/live-frame", route => route.abort());
   await expect(page.locator("#paused")).toBeVisible({timeout: 6500});
   await expect(page.locator("#freshness")).toContainText("Analysis stale");
@@ -130,7 +133,9 @@ test("viewport monitor calibrates a lane and renders a live result", async ({pag
     video: {deviceId: {exact: "phone"}}, audio: false,
   });
   await expect(page.locator("#queue")).toHaveText("Uncertain");
+  const stopped = page.waitForRequest(request => request.url().endsWith("/live-stop"));
   await page.getByRole("button", {name: "Stop camera"}).click();
+  expect((await stopped).headers()["x-camera-client"]).toMatch(/^[a-f0-9-]{36}$/);
   await expect(page.getByRole("heading", {name: "Start the live feed"})).toBeVisible();
 });
 

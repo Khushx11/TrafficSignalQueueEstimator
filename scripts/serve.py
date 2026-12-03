@@ -14,7 +14,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from traffic_queue.consensus import combine
-from live_camera import LiveCameraPool
+from live_camera import CameraCapacityError, CameraReleasedError, LiveCameraPool
 from phone_pair import start_phone_ingress
 
 MAX_BYTES = 150 * 1024 * 1024
@@ -27,7 +27,7 @@ class Workspace(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT / "web"), **kwargs)
 
     def do_POST(self):
-        if self.path not in {"/analyze", "/live-frame", "/pair-start", "/pair-latest", "/pair-stop"}:
+        if self.path not in {"/analyze", "/live-frame", "/live-stop", "/pair-start", "/pair-latest", "/pair-stop"}:
             self.send_error(404)
             return
         if self.headers.get("Origin") != f"http://127.0.0.1:{self.server.server_port}":
@@ -35,6 +35,15 @@ class Workspace(SimpleHTTPRequestHandler):
             return
         if self.path.startswith("/pair-"):
             self.handle_pairing()
+            return
+        if self.path == "/live-stop":
+            try:
+                self.live_camera.release(self.headers.get("X-Camera-Client"))
+            except ValueError:
+                self.send_error(400, "Invalid camera client")
+                return
+            self.send_response(204)
+            self.end_headers()
             return
         if self.path == "/live-frame":
             self.handle_live_frame()
@@ -133,12 +142,19 @@ class Workspace(SimpleHTTPRequestHandler):
             if not 0 < size <= 500_000:
                 raise ValueError("Camera frame exceeds the upload limit")
             data = json.loads(unquote(self.headers["X-Live-Layout"]))
+            frame = self.rfile.read(size)
             camera = self.live_camera.get(data.get("camera", "legacy"))
             state = camera.analyze(data["session"], data.get("points"), data.get("width"), data.get("depth"),
-                                             self.rfile.read(size), lanes=data.get("lanes"))
+                                             frame, lanes=data.get("lanes"))
             body = json.dumps(state, allow_nan=False).encode()
         except (ValueError, TypeError, KeyError, AttributeError):
             self.send_error(400, "Invalid camera frame or lane layout")
+            return
+        except CameraCapacityError:
+            self.send_error(429, "All four camera slots are in use")
+            return
+        except CameraReleasedError:
+            self.send_error(409, "Camera already stopped")
             return
         except (OSError, RuntimeError, ImportError):
             self.send_error(503, "The local model is unavailable")

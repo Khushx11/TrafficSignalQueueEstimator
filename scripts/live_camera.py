@@ -34,6 +34,14 @@ def lane_geometry(points, width, depth, w, h):
     return corners, layout["image_to_ground"]
 
 
+class CameraCapacityError(RuntimeError):
+    pass
+
+
+class CameraReleasedError(RuntimeError):
+    pass
+
+
 class LiveCameraPool:
     """Give concurrent camera clients independent trackers and calibration state."""
 
@@ -42,6 +50,7 @@ class LiveCameraPool:
         self.capacity = capacity
         self.lock = Lock()
         self.clients = {}
+        self.released = {}
 
     def get(self, camera):
         if not isinstance(camera, str) or not 1 <= len(camera) <= 64:
@@ -49,14 +58,26 @@ class LiveCameraPool:
         now = monotonic()
         with self.lock:
             self.clients = {key: value for key, value in self.clients.items() if now - value[0] < 30}
+            self.released = {key: time for key, time in self.released.items() if now - time < 30}
+            if camera in self.released:
+                raise CameraReleasedError("Camera already stopped")
             if camera in self.clients:
                 engine = self.clients[camera][1]
             elif len(self.clients) < self.capacity:
                 engine = LiveCamera(self.weights)
             else:
-                raise RuntimeError("All live camera slots are in use")
+                raise CameraCapacityError("All live camera slots are in use")
             self.clients[camera] = (now, engine)
             return engine
+
+    def release(self, camera):
+        if not isinstance(camera, str) or not 1 <= len(camera) <= 64 or camera == "legacy":
+            raise ValueError("Invalid camera client")
+        now = monotonic()
+        with self.lock:
+            self.clients.pop(camera, None)
+            self.released = {key: time for key, time in self.released.items() if now - time < 30}
+            self.released[camera] = now
 
 
 class WaitingPedestrians:
