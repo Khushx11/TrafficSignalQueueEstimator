@@ -43,3 +43,19 @@ class EvaluationTests(unittest.TestCase):
         evidence = dict(reference=2, state="estimate", count=1, confidence=1)
         groups = subgroup_scores([dict(evidence, phase=None), dict(evidence, phase="red")], "phase")
         self.assertEqual(list(groups), ["(unknown)", "red"])
+
+
+class RealHoldoutTests(unittest.TestCase):
+    def test_same_video_cannot_cross_sites(self):
+        from traffic_queue.evaluation import validate_real_holdout
+
+        dev = dict(intersection="A", recording="a", split="development", video_sha256="1" * 64)
+        test = dict(intersection="B", recording="b", split="test", video_sha256="2" * 64,
+                    reference=2, queue_tail_visible=True, annotation_source="reviewed video")
+        validate_real_holdout([dev, test], [test])
+        duplicate = dict(test, video_sha256=dev["video_sha256"])
+        with self.assertRaisesRegex(ValueError, "same video"):
+            validate_real_holdout([dev, duplicate], [duplicate])
+        occluded = dict(test, queue_tail_visible=False)
+        with self.assertRaisesRegex(ValueError, "full queue visibility"):
+            validate_real_holdout([dev, occluded], [occluded])

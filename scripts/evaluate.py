@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from traffic_queue.evaluation import coverage_curve, cycle_peaks, score, subgroup_scores, validate_split
+from traffic_queue.evaluation import coverage_curve, cycle_peaks, score, subgroup_scores, validate_real_holdout, validate_split
 
 
 def key(row, clock):
@@ -47,16 +47,23 @@ def main():
     parser.add_argument("--allow-reviewed-empty", action="store_true",
                         help="Report operator-assisted results separately")
     parser.add_argument("--join-clock", choices=("playback", "capture"), default="playback")
+    parser.add_argument("--require-held-out-real", action="store_true",
+                        help="Enforce recorded development sites, video identity, and reference eligibility")
     args = parser.parse_args()
+    if args.require_held_out_real and args.allow_reviewed_empty:
+        parser.error("The real-video holdout requires unassisted estimates.")
     references = json.loads(args.reference.read_text())
     validate_split(references)
     selected = [row for row in references if row["split"] == args.split]
     if not selected:
         parser.error("No reference rows found for this split")
+    if args.require_held_out_real:
+        validate_real_holdout(references, selected)
     rows = join(json.loads(args.predictions.read_text()), selected,
                 allow_reviewed_empty=args.allow_reviewed_empty, clock=args.join_clock)
     report = {
         "split": args.split,
+        "heldout_reference_checks_requested": args.require_held_out_real,
         "join_clock": args.join_clock,
         "mode": "operator-assisted" if args.allow_reviewed_empty else "unassisted",
         "empty_lane": score([row for row in rows if row["reference"] == 0]),
