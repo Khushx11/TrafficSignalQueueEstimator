@@ -1,5 +1,9 @@
 # Traffic Signal Queue Estimator
 
+<!-- hosted-project-site -->
+[Open the hosted project preview](https://khushx11.github.io/TrafficSignalQueueEstimator/) · GitHub Pages
+<!-- /hosted-project-site -->
+
 Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University (Australia) MAAIM.
 
 A local research prototype for estimating per-lane queues from fixed-camera
