@@ -1,7 +1,7 @@
 # Traffic Signal Queue Estimator
 
 <!-- hosted-project-site -->
-[Open the hosted app](https://khushx11-traffic-queue.vercel.app/) · Original review workspace · replay and simulation
+[Open the hosted app](https://khushx11-traffic-queue.vercel.app/) · Review workspace · device camera and replay
 <!-- /hosted-project-site -->
 
 Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University (Australia) MAAIM.
