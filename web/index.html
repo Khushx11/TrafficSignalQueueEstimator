@@ -33,7 +33,7 @@
 <section class="work-panel camera-panel" aria-labelledby="recording">
 <h2 id="recording">Camera recording</h2><p class="panel-intro">Watch the frame at the selected playback time. Track outlines appear when the loaded data includes vehicle positions.</p>
 <div class="stage"><video id="video" controls playsinline aria-label="Intersection recording"></video><canvas id="overlay" aria-hidden="true"></canvas><div id="placeholder">Choose a local recording</div></div>
-<div class="import-zone"><h3>Use your own footage</h3><p>Load a recording and its predictions, or pair it with a camera configuration to run local inference.</p><div class="inputs">
+<div class="import-zone"><div class="inputs"><button type="button" id="sample-video">Load sample recording</button><button type="button" id="device-camera">Start device camera</button></div><p>The sample is a synthetic recording. The device camera shows a local preview after permission and does not estimate counts.</p><h3>Use your own footage</h3><p>Load a recording and its predictions, or pair it with a camera configuration to run local inference.</p><div class="inputs">
 <label>Local recording <input id="recording-file" type="file" accept="video/*"></label>
 <label>Prediction JSON <input id="predictions" type="file" accept=".json,application/json"></label>
 </div>

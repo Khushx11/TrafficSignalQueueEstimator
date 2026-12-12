@@ -10,6 +10,32 @@ const seek = element("seek");
 let records = [];
 let objectUrl;
 let pendingSeek;
+let capture;
+let sourceVersion = 0;
+
+function stopCamera() {
+  if (!capture) return;
+  capture.getTracks().forEach(track => track.stop());
+  capture = undefined;
+  video.srcObject = null;
+  video.muted = false;
+  element("device-camera").textContent = "Start device camera";
+}
+
+function clearPlayback() {
+  if (objectUrl) URL.revokeObjectURL(objectUrl);
+  objectUrl = undefined;
+  pendingSeek = undefined;
+  video.removeAttribute("src");
+  video.load();
+  records = [];
+  lane.replaceChildren();
+  context.clearRect(0, 0, chart.width, chart.height);
+  paintOverlay(null);
+  element("readout").textContent = "";
+  element("model-evidence").textContent = "";
+}
+
 
 function load(rows, label) {
   if (!Array.isArray(rows) || !rows.length || rows.some(row =>
@@ -134,24 +160,19 @@ function exportRows(format) {
 element("recording-file").addEventListener("change", event => {
   const file = event.target.files[0];
   if (!file) return;
-  if (objectUrl) URL.revokeObjectURL(objectUrl);
+  sourceVersion++;
+  stopCamera();
+  clearPlayback();
   objectUrl = URL.createObjectURL(file);
-  pendingSeek = undefined;
   video.src = objectUrl;
   element("placeholder").hidden = true;
   element("status").textContent = "Local video loaded. Import predictions for this recording to compare.";
-  records = [];
-  lane.replaceChildren();
-  context.clearRect(0, 0, chart.width, chart.height);
-  paintOverlay(null);
-  element("readout").textContent = "";
-  element("model-evidence").textContent = "";
   element("source").textContent = "Local recording · awaiting predictions";
 });
 video.addEventListener("error", () => { element("status").textContent = "This recording could not be played."; });
 element("predictions").addEventListener("change", async event => {
   const file = event.target.files[0];
-  if (!file) return;
+  if (!file || capture) return;
   try {
     load(JSON.parse(await file.text()), "Imported predictions · " + file.name);
     element("status").textContent = "Predictions loaded.";
@@ -186,6 +207,7 @@ for (const format of ["csv", "json"]) {
   });
 }
 async function loadSample() {
+  const version = ++sourceVersion;
   try {
     const [predictions, recording] = await Promise.all([
       fetch("illustrative-cycle.json"),
@@ -193,8 +215,11 @@ async function loadSample() {
     ]);
     if (!predictions.ok || !recording.ok) throw new Error("Sample unavailable");
     const [sampleRows, sampleVideo] = await Promise.all([predictions.json(), recording.blob()]);
-    if (objectUrl) return;
-    if (!records.length) load(sampleRows, "Synthetic signal cycle · track-state fixture");
+    if (version !== sourceVersion) return;
+    stopCamera();
+    clearPlayback();
+    load(sampleRows, "Synthetic signal cycle · track-state fixture");
+    element("status").textContent = "Sample recording ready. Select Play to watch it.";
 
     // Serve the small bundled recording from memory so seeking works on static
     // servers that respond to byte-range requests with the entire file.
@@ -202,9 +227,53 @@ async function loadSample() {
     video.src = objectUrl;
     element("placeholder").hidden = true;
   } catch (error) {
-    if (!objectUrl) element("status").textContent = error.message;
+    if (version === sourceVersion) element("status").textContent = error.message;
   }
 }
+
+element("sample-video").addEventListener("click", loadSample);
+element("device-camera").addEventListener("click", async () => {
+  if (capture) {
+    stopCamera();
+    await loadSample();
+    return;
+  }
+  const version = ++sourceVersion;
+  const button = element("device-camera");
+  button.disabled = true;
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera access is unavailable in this browser.");
+    const stream = await navigator.mediaDevices.getUserMedia({video: true, audio: false});
+    if (version !== sourceVersion) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+    clearPlayback();
+    capture = stream;
+    video.muted = true;
+    video.srcObject = stream;
+    element("placeholder").hidden = true;
+    element("source").textContent = "Live device camera · preview only";
+    element("status").textContent = "Camera preview stays in this browser. Queue analysis is unavailable in this mode.";
+    button.textContent = "Stop device camera";
+    await video.play();
+  } catch (error) {
+    if (version === sourceVersion) {
+      const started = Boolean(capture);
+      stopCamera();
+      if (started) await loadSample();
+      element("status").textContent = error.name === "NotAllowedError"
+        ? "Camera permission was denied. You can still play the sample or choose a recording."
+        : "The device camera could not start. You can still use a recording.";
+    }
+  } finally {
+    button.disabled = false;
+  }
+});
+window.addEventListener("pagehide", () => {
+  sourceVersion++;
+  stopCamera();
+});
 
 loadSample();
 
