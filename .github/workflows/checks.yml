@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test browser-tests/detector-check.cjs browser-tests/camera-session.cjs
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test

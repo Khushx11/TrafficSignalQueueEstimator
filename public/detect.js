@@ -36,16 +36,28 @@ if(typeof document!=="undefined") {
   }
   const button=element("analyze"), statusNode=element("status");
   function stop(){if(active) active.cancelled=true;}
+  button.addEventListener("finish-camera",()=>{
+    if(active && active.live){
+      active.cancelled=true;
+      if(active.rows.length) publish(active.rows);
+    }
+  });
+  function publish(rows){
+    load(rows,"Browser detector · stationary vehicle estimates");
+    seek.value=rows[rows.length-1].time;
+    render();
+  }
   for(const id of ["device-camera","sample-video","recording-file","predictions","mark-camera"])
     element(id).addEventListener(id==="recording-file"||id==="predictions"?"change":"click",stop);
   button.addEventListener("click",async()=>{
     if(active){active.save=true;stop();return;}
-    if(!video.videoWidth || video.readyState<2){statusNode.textContent="Play or load a recording or start the camera first.";return;}
-    const run=active={cancelled:false}, version=sourceVersion;
+    if(stoppedCamera || !video.videoWidth || video.readyState<2){statusNode.textContent="Play or load a recording or start the camera first.";return;}
+    const run=active={cancelled:false,live:!!capture,rows:[]}, version=sourceVersion;
     const current=()=>!run.cancelled && version===sourceVersion;
-    const live=!!capture, start=video.currentTime;
+    const live=run.live;
+    let start=video.currentTime;
     let tracks=[], id=0;
-    const rows=[];
+    const rows=run.rows;
     button.textContent="Stop detection";
     try{
       const config=element("camera-config").files[0];
@@ -53,9 +65,11 @@ if(typeof document!=="undefined") {
       if(!Array.isArray(lanes)||!lanes.length||lanes.some(l=>!l?.id||(config&&
         (!Array.isArray(l.polygon)||l.polygon.length<3||l.polygon.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite))))))
         throw Error("Choose a camera JSON with lane IDs and pixel polygons.");
+      if(!current())return;
       if(!live)video.pause();
       statusNode.textContent="Loading SSD Lite MobileNet v2…";
       model ||= await detector();
+      if(live) start=video.currentTime;
       for(let n=0;n<60 && current();n++){
         if(!live && start+n>=video.duration)break;
         if(!live && Math.abs(video.currentTime-start-n)>.01){
@@ -65,7 +79,7 @@ if(typeof document!=="undefined") {
           if(video.seeking||video.readyState<2)throw Error("Cannot seek this recording. Try another format.");
         }
         if(!current()||video.currentTime-start>60)break;
-        const time=video.currentTime;
+        const time=live ? Math.round((video.currentTime-start)*10)/10 : video.currentTime;
         const found=await model.detect(video,60,.45);
         if(!current())break;
         tracks=trackVehicles(found,tracks,()=>++id);
@@ -80,10 +94,9 @@ if(typeof document!=="undefined") {
         if(live)await new Promise(r=>setTimeout(r,900));
       }
       if(version===sourceVersion && rows.length && (!run.cancelled||run.save)){
-        load(rows,"Browser detector · stationary vehicle estimates");
-        seek.value=rows[rows.length-1].time; render();
+        publish(rows);
         statusNode.textContent="Review the counts and export JSON or CSV. The first two observations are uncertain.";
-      }else if(run.save) statusNode.textContent="Detection stopped.";
+      }else if(run.save && version===sourceVersion) statusNode.textContent="Detection stopped.";
       else if(current())statusNode.textContent="Rewind the recording and try again.";
     }catch(e){if(current())statusNode.textContent=e.message || "Analysis failed. Retry with a shorter clip.";}
     finally {active=null;button.textContent="Run detector";}

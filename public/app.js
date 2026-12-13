@@ -12,6 +12,12 @@ let objectUrl;
 let pendingSeek;
 let capture;
 let sourceVersion = 0;
+let stoppedCamera = false;
+
+function resetPlan(){
+  element("priority-order").replaceChildren();
+  element("priority-summary").textContent = "Select a time and run the simulation to update the plan.";
+}
 
 function stopCamera() {
   if (!capture) return;
@@ -23,6 +29,17 @@ function stopCamera() {
 }
 
 function clearPlayback() {
+  stoppedCamera = false;
+  resetPlan();
+  element("phase-state").textContent = "Signal phase unavailable";
+  element("phase-state").dataset.phase = "unknown";
+  seek.value=0;
+  marking=false;
+  marks.length=0;
+  overlay.style.pointerEvents="";
+  overlay.style.cursor="";
+  calibrationStatus.textContent="";
+  element("placeholder").textContent="Choose a local recording";
   if (objectUrl) URL.revokeObjectURL(objectUrl);
   objectUrl = undefined;
   pendingSeek = undefined;
@@ -47,6 +64,7 @@ function load(rows, label) {
   )) {
     throw new Error("Expected rows with time, lane, state and count.");
   }
+  resetPlan();
   records = [...rows].sort((a, b) => a.time - b.time);
   lane.replaceChildren(...[...new Set(records.map(row => row.lane))].map(id => new Option(id, id)));
   seek.max = Math.max(1, records[records.length - 1].time);
@@ -110,7 +128,7 @@ function render() {
 function paintOverlay(row) {
   overlay.width = overlay.clientWidth;
   overlay.height = overlay.clientHeight;
-  if (!video.videoWidth || !row || !Array.isArray(row.tracks)) return;
+  if (stoppedCamera || !video.videoWidth || !row || !Array.isArray(row.tracks)) return;
   const ctx = overlay.getContext("2d");
   const ratio = Math.min(overlay.width / video.videoWidth, overlay.height / video.videoHeight);
   const x = (overlay.width - video.videoWidth * ratio) / 2;
@@ -131,6 +149,7 @@ function paintOverlay(row) {
 
 function move(time) {
   seek.value = time;
+  if (stoppedCamera || capture) { render(); return; }
   if (Number.isFinite(video.duration) && video.readyState >= 1) {
     video.currentTime = Math.min(Number(seek.value), video.duration);
   } else {
@@ -173,22 +192,25 @@ video.addEventListener("error", () => { element("status").textContent = "This re
 element("predictions").addEventListener("change", async event => {
   const file = event.target.files[0];
   if (!file || capture) return;
+  const version=++sourceVersion;
   try {
-    load(JSON.parse(await file.text()), "Imported predictions · " + file.name);
+    const parsed=JSON.parse(await file.text());
+    if(version!==sourceVersion)return;
+    load(parsed, "Imported predictions · " + file.name);
     element("status").textContent = "Predictions loaded.";
   } catch (error) {
     element("status").textContent = error.message;
   }
 });
 video.addEventListener("loadedmetadata", () => {
-  if (pendingSeek !== undefined) {
+  if (!capture && !stoppedCamera && pendingSeek !== undefined) {
     const time = pendingSeek;
     pendingSeek = undefined;
     move(time);
   }
 });
 video.addEventListener("timeupdate", () => {
-  if (pendingSeek === undefined && !video.seeking) {
+  if (!capture && !stoppedCamera && pendingSeek === undefined && !video.seeking) {
     seek.value = video.currentTime;
     render();
   }
@@ -234,8 +256,18 @@ async function loadSample() {
 element("sample-video").addEventListener("click", loadSample);
 element("device-camera").addEventListener("click", async () => {
   if (capture) {
+    // Finish synchronously before detaching the stream. Never substitute fixture rows.
+    element("analyze").dispatchEvent(new Event("finish-camera"));
+    stoppedCamera=true;
+    sourceVersion++;
     stopCamera();
-    await loadSample();
+    pendingSeek=undefined;
+    element("source").textContent="Stopped camera · counts only";
+    element("placeholder").hidden=false;
+    element("placeholder").textContent="Camera off · no video stored";
+    element("status").textContent=records.length
+      ? "Camera stopped. Review and export your counts before changing sources."
+      : "Camera stopped without observations. Start the camera and run detection to collect counts.";
     return;
   }
   const version = ++sourceVersion;
@@ -300,7 +332,7 @@ function showMarks() {
 }
 
 element("mark-camera").addEventListener("click", () => {
-  if (!video.videoWidth || !element("recording-file").files.length) {
+  if (capture || stoppedCamera || !video.videoWidth || !element("recording-file").files.length) {
     calibrationStatus.textContent = "Load a local recording before marking its camera geometry.";
     return;
   }

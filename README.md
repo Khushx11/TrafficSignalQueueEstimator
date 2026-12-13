@@ -4,7 +4,7 @@
 [Open the hosted app](https://khushx11-traffic-queue.vercel.app/) · Browser vehicle detection and replay
 <!-- /hosted-project-site -->
 
-Select a real fixed-camera video or start the camera. Optionally load a camera layout, then select **Run detector**. The hosted edition runs TensorFlow.js COCO SSD Lite MobileNet v2 on the device. It samples up to 60 observations, matches nearby detections and counts vehicles moving less than the pixel tolerance across three observations. Optional lane polygons filter ground contact points. Review the timeline and export JSON or CSV. The synthetic animation demonstrates replay only.
+Select a real fixed-camera video or start the camera. Optionally load a camera layout, then select **Run detector**. The hosted edition runs TensorFlow.js COCO SSD Lite MobileNet v2 on the device. It samples up to 60 observations, matches nearby detections and counts vehicles moving less than the pixel tolerance across three observations. Optional lane polygons filter ground contact points. Stop the camera to release it and keep completed observations in the tab. Review the timeline and export JSON or CSV before changing sources. The synthetic animation demonstrates replay only.
 
 The browser estimate is experimental. It does not use the Python tracker's perspective calibration or occlusion recovery and has no independent accuracy claim. Camera motion, small vehicles, low light and occlusion can distort counts. Use the local research workflow below for benchmark reproduction. Run `node browser-tests/detector-check.cjs` to test tracking and lane geometry. See [model provenance](public/detector/NOTICE.txt).
 
