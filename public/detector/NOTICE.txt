@@ -1,0 +1,5 @@
+TensorFlow.js 4.22.0 and @tensorflow-models/coco-ssd 2.2.3. Google LLC / TensorFlow Authors, Apache License 2.0.
+https://github.com/tensorflow/tfjs
+https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd
+Unmodified SSD Lite MobileNet v2 COCO weights and graph
+https://storage.googleapis.com/tfjs-models/savedmodel/ssdlite_mobilenet_v2/model.json

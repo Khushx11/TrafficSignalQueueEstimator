@@ -166,7 +166,7 @@ element("recording-file").addEventListener("change", event => {
   objectUrl = URL.createObjectURL(file);
   video.src = objectUrl;
   element("placeholder").hidden = true;
-  element("status").textContent = "Local video loaded. Import predictions for this recording to compare.";
+  element("status").textContent = "Local video loaded. Run detection or import predictions.";
   element("source").textContent = "Local recording · awaiting predictions";
 });
 video.addEventListener("error", () => { element("status").textContent = "This recording could not be played."; });
@@ -253,8 +253,8 @@ element("device-camera").addEventListener("click", async () => {
     video.muted = true;
     video.srcObject = stream;
     element("placeholder").hidden = true;
-    element("source").textContent = "Live device camera · preview only";
-    element("status").textContent = "Camera preview stays in this browser. Queue analysis is unavailable in this mode.";
+    element("source").textContent = "Live device camera";
+    element("status").textContent = "Camera preview stays in this browser. Select Run detector for estimated counts.";
     button.textContent = "Stop device camera";
     await video.play();
   } catch (error) {
@@ -276,33 +276,6 @@ window.addEventListener("pagehide", () => {
 });
 
 loadSample();
-
-element("analyze").addEventListener("click", async () => {
-  const button = element("analyze");
-  const videoFile = element("recording-file").files[0];
-  const configFile = element("camera-config").files[0];
-  const status = element("status");
-  if (!videoFile || !configFile) {
-    status.textContent = "Choose a local recording and its camera configuration.";
-    return;
-  }
-  button.disabled = true;
-  status.textContent = "Analysing the recording locally…";
-  try {
-    const camera = JSON.stringify(JSON.parse(await configFile.text()));
-    const response = await fetch("/analyze", {method: "POST", headers: {"X-Camera-Config": encodeURIComponent(camera)}, body: videoFile});
-    if (!response.ok) throw new Error("Analysis failed. Check the local server, video and camera configuration.");
-    const rows = await response.json();
-    if (videoFile === element("recording-file").files[0]) {
-      load(rows, "Local inference · " + videoFile.name);
-      status.textContent = "Analysis complete.";
-    }
-  } catch (error) {
-    status.textContent = error.message;
-  } finally {
-    button.disabled = false;
-  }
-});
 
 const calibrationStatus = element("calibration-status");
 const marks = [];
